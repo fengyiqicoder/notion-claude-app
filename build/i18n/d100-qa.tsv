@@ -1,8 +1,6 @@
 {n} blocks selected	已选中 {n} 个块
 AI can see the text you selected	AI 能看到你选中的文字
 AI said it made a change, but nothing in your workspace changed.	AI 说它做了修改，但你的工作空间里什么都没有变。
-Starts a meeting notes page (no recording here).	新建会议记录页面（这里不能录音）。
-There is one author and one workspace here, so this filter isn't needed.	这里只有一位作者、一个工作空间，用不到这个筛选。
 Created by	创建者
 In	位于
 1 change made	做了 1 处修改
@@ -31,5 +29,6 @@ Document Hub	文档中心
 Meeting Notes	会议记录
 Docs with category and owner, in one place.	按类别和负责人集中管理文档。
 One page per meeting, with date and type.	每场会议一页，带日期和类型。
-Start transcribing	开始转录
-Recording needs a microphone this app doesn't have.	录音需要麦克风，这个应用没有麦克风权限。
+Inserts meeting notes: agenda, notes, action items.	插入会议记录：议程、笔记、待办事项。
+Your meeting notes pages.	你的会议记录页面。
+Filter ({n})	筛选（{n}）

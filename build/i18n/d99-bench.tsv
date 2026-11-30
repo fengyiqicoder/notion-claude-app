@@ -163,8 +163,6 @@ Add an image from this computer	从这台电脑添加图片
 For example: Write in British English. Keep answers short.	例如：用简体中文，回答简短一些。
 Custom instructions	自定义指令
 Sent with every Ask AI request. Saved on this device.	每次万事问 AI 都会带上这些指令，保存在这台设备上。
-AI Meeting Notes	AI 速记
-AI Notetaker	AI 速记
 Ask AI lists your open to-dos and tasks.	由 AI 列出你还没完成的待办和任务。
 Attach a video file from this computer.	从这台电脑附加一个视频文件。
 Attach an audio file from this computer.	从这台电脑附加一个音频文件。
@@ -178,23 +176,17 @@ Documentation	文档
 Download backup of this workspace	下载这个工作空间的备份
 Emoji	表情符号
 Heading 4	标题4
-Inserts meeting notes: agenda, notes, action items. Recording needs a microphone this app doesn't have.	插入会议记录：议程、记录和待办。录音需要麦克风，这个应用用不了。
 Inserts the smallest heading here (Heading 3).	插入这里最小的标题（标题3）。
 Links to this page here.	链接到这里的这个页面。
 Marketplace	模板市场
-Meeting notes pages (no recording here).	会议记录页面（这里不能录音）。
 Meeting notes you create show up here	你建的会议记录会显示在这里
 Meetings	会议
 My Tasks	我的任务
 New meeting notes	新会议记录
 New workspace	新工作空间
-No audio capture in this app	这个应用不能录音
-Not available in this app.	这个应用里不可用。
 Not available: just you here	不可用：这里只有你
 Opens the Welcome page with the basics.	打开介绍基本用法的欢迎页面。
 Paste a link	粘贴链接
-Recording and transcription need a microphone this app doesn't have.	录音和转写需要麦克风，这个应用用不了。
-Recording and transcription need a microphone this app doesn't have. Use the Meeting notes template instead.	录音和转写需要麦克风，这个应用用不了。请改用会议记录模板。
 Rename page	重命名页面
 Restore another from backup	从备份恢复另一个
 Show in sidebar	在侧边栏显示
@@ -275,7 +267,6 @@ Horizontal bar chart	横向条形图
 Inline equation	行内公式
 Insert left	在左侧插入
 Insert right	在右侧插入
-Inserts meeting notes (no recording here).	插入会议记录（这里不能录音）。
 Keeps the link. Live embeds can't run in this app.	保留链接。这个应用里不能运行嵌入内容。
 Kept as a LaTeX code block.	保存为 LaTeX 代码块。
 Kept as inline code.	保存为行内代码。

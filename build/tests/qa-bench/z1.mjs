@@ -22,7 +22,7 @@ await pop('#top .tbtn','share');await page.keyboard.press('Escape');
 const blk=await page.locator('.pbody .blk').first().boundingBox();await page.mouse.move(blk.x+60,blk.y+blk.height/2);await sleep(200);await mitems('.gh','block menu');
 await page.keyboard.press('Meta+k');await sleep(300);await page.keyboard.type('zzqq');await sleep(300);await scan('search');await page.keyboard.press('Escape');
 // db
-await page.keyboard.press('Meta+n');await sleep(300);const ch=page.locator('#view .gsw .chip').nth(2);await ch.click();await sleep(300);await scan('new db card');
+await page.keyboard.press('Meta+n');await sleep(300);const ch=page.locator('#view .gsw .chip').nth(1);await ch.click();await sleep(300);await scan('new db card');
 await page.locator('.modal .mi, .modal button').nth(1).click();await sleep(500);
 for(const t of ['Filter','Sort','View settings','More ways to add','Add a property','Automations','AI autofill']){const L=ZH?null:null;}
 const tb=await page.locator('.pbody .dbtools button, .pbody button.ib').all();for(const b of tb.slice(0,12)){const bb=await b.boundingBox();if(!bb)continue;await page.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2);await sleep(250);await scan('db toolbar');await page.keyboard.press('Escape');await page.keyboard.press('Escape');await sleep(80)}

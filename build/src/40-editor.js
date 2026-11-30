@@ -39,14 +39,13 @@ function isBlankPage(p){const b=p.blocks;return !b.length||(b.length===1&&b[0].t
 /* Notion's "Get started with" row on an empty page, mapped to what exists here */
 function getStarted(p){const first=()=>{let b=P.get(p.id).blocks[0];if(!b){b=mkBlock("text");tx("New block",()=>{M(p.id).blocks.push(b)});renderView()}return b};
   const chip=(icon,label,fn)=>h("button.chip",{type:"button",onclick:fn},ic(icon),L(label));
-  const WHY_REC="Recording needs a microphone this app doesn't have.";
-  return h("div.gsw",h("span.lbl",L("Get started with")),h("button.chip.off",{type:"button","aria-disabled":"true",title:L(WHY_REC),onclick:()=>toast(L(WHY_REC))},ic("clock"),L("Start transcribing")),
+  return h("div.gsw",h("span.lbl",L("Get started with")),
     sample?chip("spark","Ask AI",()=>{const b=first();focusBlock(b.id,0);openAIBar(b.id)}):null,
     chip("table","Database",()=>newDbCard(p.id,()=>{const b=first();let d;tx("New database",()=>{const pg=M(p.id);d=makeDb(pg.id,"table",L("New database"));const ff=findBlock(pg,b.id);const nb=mkBlock("db",{page:d.id});if(ff)ff.arr.splice(ff.i,1,nb);else pg.blocks.push(nb)});refresh(true)})),
     chip("tpl","Templates",()=>openTemplates(p.id)),
     /* Notion's row ends with "…"; the extras live there */
     h("button.chip.more",{type:"button",title:L("More"),"aria-label":L("More"),"aria-haspopup":"menu",onclick:e=>menu(e.currentTarget,[{label:"Meeting notes",icon:"text",hint:"Agenda, notes and action items.",on:()=>fillMeetingNotes(p.id)},{label:"Import",icon:"up2",on:()=>openImport()}])},ic("dots")))}
-/* fill an empty page with the meeting notes template (empty-page "…" menu, sidebar AI Notetaker / Meetings) */
+/* fill an empty page with the meeting notes template (empty-page "…" menu, sidebar New page › Meeting notes / Meetings) */
 function fillMeetingNotes(pid){const md=TEMPLATES[0].ops()[0].md;const bs=aiBlocks(md);tx("Meeting notes",()=>{const pg=M(pid);pg.blocks=bs;if(!pg.title)pg.title=T("Meeting notes","会议记录")+" "+fmtDate(today());if(!pg.icon)pg.icon="📝"});refresh(true);bs[0]&&focusBlock(bs[0].id,"end")}
 function renderStatic(p){const body=h("div.pbody");body.append(renderBlocks(p.blocks,p,true));return h("div"+(p.font?".f-"+p.font:"")+(p.small?".small":""),body)}
 function renderBlocks(arr,page,ro){const f=document.createDocumentFragment();for(const b of arr)f.append(renderBlock(b,page,ro));return f}
@@ -207,7 +206,7 @@ function slashItems(b){const page=curPage();const mk=(type,extra)=>()=>{applySla
   const its=[];const B=k=>({label:BT[k][0],icon:BT[k][1],hint:BT[k][2],kbd:MDK[k]||null,kw:k+" "+(k==="todo"?"task checkbox":k==="bul"?"bullet":k==="num"?"ordered":""),on:mk(k)});
   if(sample)its.push({head:L("Suggested")},{label:"Ask AI",icon:"spark",hint:"Write, edit or answer with AI.",kw:"ai ask claude write",on:()=>{ipop=null;stripTrigger(b.id,"/");openAIBar(b.id)}});
   if(!sample)its.push({head:L("Suggested")});
-  its.push({label:"AI Notetaker",icon:"text",hint:"Inserts meeting notes: agenda, notes, action items. Recording needs a microphone this app doesn't have.",kw:"meeting notes notetaker",on:mk("meeting")});
+  its.push({label:"Meeting notes",icon:"text",hint:"Inserts meeting notes: agenda, notes, action items.",kw:"meeting notes notetaker",on:mk("meeting")});
   its.push({head:L("Basic blocks")},...["text","h1","h2","h3"].map(B),{label:"Heading 4",icon:"hash",hint:"Inserts the smallest heading here (Heading 3).",kbd:"####",kw:"h4 heading",on:mk("h3")},...["bul","num","todo","toggle"].map(B),
     {label:"Page",icon:"page",hint:"Embed a sub-page inside this page.",kw:"page sub",on:mk("page")},B("callout"),B("quote"),
     {label:"Table",icon:"table",hint:"Add a simple table.",kw:"table grid",on:mk("table")},{label:"Divider",icon:"minus",hint:"Visually divide blocks.",kbd:"---",kw:"hr line div",on:mk("div")},
@@ -228,7 +227,7 @@ function slashItems(b){const page=curPage();const mk=(type,extra)=>()=>{applySla
     {label:"Tabs",icon:"toggle",hint:"Shown as toggle lists here.",kw:"tabs",on:mk("toggle")},{label:"Synced block",icon:"link",hint:"Links to the page that holds the original.",kw:"synced sync",on:mk("link")},
     ...[1,2,3,4].map(n=>({label:"Toggle heading "+n,icon:"toggle",hint:"Shown as a toggle list here.",kw:"toggle heading h"+n,kbd:"#".repeat(n)+" >",on:mk("toggle")})),
     ...[2,3,4,5].map(n=>({label:n+" columns",icon:"cols",hint:"Create "+n+" columns of blocks.",kw:"columns",on:mk("columns",n)})),
-    {label:"AI Notetaker",icon:"text",hint:"Inserts meeting notes (no recording here).",kw:"meeting notes notetaker",on:mk("meeting")},{label:"Code - Mermaid",icon:"code",hint:"A Mermaid code block (diagrams aren't drawn here).",kw:"mermaid diagram",on:mk("codelang","Mermaid")},
+    {label:"Code - Mermaid",icon:"code",hint:"A Mermaid code block (diagrams aren't drawn here).",kw:"mermaid diagram",on:mk("codelang","Mermaid")},
     {label:"AI Block",icon:"spark",hint:"Write with AI here.",kw:"ai block",on:()=>{ipop=null;stripTrigger(b.id,"/");if(!sample){toast(NOAI());return}openAIBar(b.id)}});
   if(sample)its.push({head:L("AI")},{label:"Continue writing",icon:"spark",kw:"ai continue",on:()=>{ipop=null;stripTrigger(b.id,"/");openAIBar(b.id,"continue")}});
 

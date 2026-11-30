@@ -131,7 +131,7 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
   const newPage=()=>{const n=createPage({});go(n.id,{focusTitle:true})};
   const newChatGo=()=>{newChat();go("chat");const t=$("#aiin textarea");t&&t.focus()};
   const newMenu=e=>menu(e.currentTarget,[{label:"Page",icon:"page",kbd:MODK+(MAC?"N":"Alt+N"),on:newPage},{label:"Chat",icon:"chat",kbd:MODK+"J",on:newChatGo},
-    {label:"AI Notetaker",icon:"text",hint:"Starts a meeting notes page (no recording here).",on:()=>{const n=createPage({});go(n.id);fillMeetingNotes(n.id)}},
+    {label:"Meeting notes",icon:"text",hint:"Agenda, notes and action items.",on:()=>{const n=createPage({});go(n.id);fillMeetingNotes(n.id)}},
     {label:"Database",icon:"table",on:()=>newDbCard(null,()=>{const d=newDatabase(null);go(d.id,{focusTitle:true})})}]);
   const tab=S.stab==="chat"||S.stab==="meet"?S.stab:"home";const nav=h("div#snav");const hide=S.hideSec||{};
   if(tab==="home"){
@@ -149,8 +149,7 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
     tree.addEventListener("drop",e=>{if(e.target!==tree)return;const id=e.dataTransfer.getData("text/x-page");if(okId(id)&&P.has(id)&&P.get(id).parent){movePage(id,null);refresh(true)}})}
   else if(tab==="meet"){nav.append(h("button.si",{onclick:()=>{const n=createPage({});go(n.id);fillMeetingNotes(n.id)}},ic("edit"),L("New meeting notes")));
     const ms=[...P.values()].filter(p=>!inTrash(p)&&p.kind==="page"&&(p.icon==="📝"||/^(Meeting notes|会议记录)/.test(p.title))).sort((a,b)=>b.updated-a.updated);tree.append(h("div.sh",L("Meeting notes")));
-    if(!ms.length)tree.append(h("div.tnone.tup",h("span",L("Meeting notes you create show up here"))));ms.slice(0,40).forEach(p=>tree.append(h("div.tr"+(cur===p.id?".on":""),{role:"treeitem","data-id":p.id,style:{paddingLeft:"4px"},onclick:()=>go(p.id)},h("span.tw0"),h("span.ti",pageIcon(p)),U(titleOf(p),"tt"),h("span.tdate",ago(p.updated)))));
-    tree.append(h("div.tnone.tup",{title:L("No audio capture in this app")},h("small.why",L("Recording and transcription need a microphone this app doesn't have."))))}
+    if(!ms.length)tree.append(h("div.tnone.tup",h("span",L("Meeting notes you create show up here"))));ms.slice(0,40).forEach(p=>tree.append(h("div.tr"+(cur===p.id?".on":""),{role:"treeitem","data-id":p.id,style:{paddingLeft:"4px"},onclick:()=>go(p.id)},h("span.tw0"),h("span.ti",pageIcon(p)),U(titleOf(p),"tt"),h("span.tdate",ago(p.updated)))));}
   else{nav.append(h("button.si"+(cur==="home"&&HM==="chat"&&!CHAT.length?".on":""),{onclick:newChatGo},ic("edit"),L("New chat"),h("kbd",MODK+"J")));
     const cs=loadChats();tree.append(h("div.sh",L("Recent chats")));
     if(!cs.length)tree.append(h("div.tnone.tup",h("span",L("No chats yet"))));
@@ -158,7 +157,7 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
   const stabBtn=(k,icon,label,extra)=>h("button.ib.stab"+(tab===k?".on":"")+(k==="home"?".pill":""),{title:L(label),"aria-label":L(label),"aria-pressed":String(tab===k),onclick:()=>{S.stab=k;saveS();renderSide()}},ic(icon),k==="home"?h("span",L(label)):null);
   const wsMenu=e=>menu(e.currentTarget,[{head:wsn,user:true},{head:L("Saved on this device")},{label:"Settings",icon:"gear",on:openSettings},{sep:1},{label:"Rename workspace",icon:"text",on:async()=>{const v=await promptDlg("Rename workspace","Workspace name",S.ws||L("My Workspace"));if(v!=null){S.ws=v.trim().slice(0,80);saveS();renderSide()}}},
     {label:"New workspace",icon:"plus",sub:[{label:"Download backup of this workspace",icon:"down2",on:()=>backupAll()},{label:"Restore another from backup",icon:"up2",on:()=>restoreBackup()}]},{sep:1},{label:"Download backup",icon:"down2",on:()=>backupAll()},{label:"Restore from backup",icon:"up2",on:()=>restoreBackup()},{label:"Import",icon:"up2",on:()=>openImport()}]);
-  const appsMenu=e=>menu(e.currentTarget,[{label:"Library",icon:"book",on:()=>go("library")},{label:"AI Meeting Notes",icon:"text",hint:"Meeting notes pages (no recording here).",on:()=>{S.stab="meet";saveS();renderSide()}},{label:"Skills",icon:"spark",hint:"Standing instructions for Ask AI.",on:()=>openSettings("ai")},{label:"My Tasks",icon:"check",hint:"Ask AI lists your open to-dos and tasks.",on:()=>aiRun("Find every unchecked to-do and every open task (database rows whose status is not done) across my workspace. Reply with a short list grouped by page, each linked as [Title](page:ID). Do not change anything.")},{label:"Marketplace",icon:"tpl",hint:"Templates made for this app.",on:openTemplates},{label:"Trash",icon:"trash",on:openTrash}]);
+  const appsMenu=e=>menu(e.currentTarget,[{label:"Library",icon:"book",on:()=>go("library")},{label:"Meeting notes",icon:"text",hint:"Your meeting notes pages.",on:()=>{S.stab="meet";saveS();renderSide()}},{label:"Skills",icon:"spark",hint:"Standing instructions for Ask AI.",on:()=>openSettings("ai")},{label:"My Tasks",icon:"check",hint:"Ask AI lists your open to-dos and tasks.",on:()=>aiRun("Find every unchecked to-do and every open task (database rows whose status is not done) across my workspace. Reply with a short list grouped by page, each linked as [Title](page:ID). Do not change anything.")},{label:"Marketplace",icon:"tpl",hint:"Templates made for this app.",on:openTemplates},{label:"Trash",icon:"trash",on:openTrash}]);
   const helpMenu=e=>menu(e.currentTarget,[{label:"Keyboard shortcuts",icon:"help",on:openShortcuts},{label:"Documentation",icon:"book",hint:"Opens the Welcome page with the basics.",on:()=>{let w=[...P.values()].find(p=>p.icon==="👋"&&!inTrash(p));const id=w?w.id:seedWelcome();if(id){refresh(true);go(id)}}}]);
   const custMenu=e=>{const tg=(k,label)=>({label,toggle:!hide[k],keep:true,on:()=>{const x={...(S.hideSec||{})};x[k]=!x[k];S.hideSec=x;saveS();renderSide()}});menu(e.currentTarget,[{head:L("Show in sidebar")},tg("up","Upcoming events")])};
   side.replaceChildren(
@@ -281,14 +280,24 @@ function searchPages(q,limit=40){q=q.trim().toLowerCase();if(!q)return [];const 
   out.sort((a,b)=>b.score-a.score);return out.slice(0,limit)}
 function openSearch(initial){if(MODALS.some(m=>m.o.isSearch)){return}
   const inp=h("input",{type:"text",placeholder:Lf("Search or ask a question in {ws}…",{ws:S.ws||L("My Workspace")}),value:initial||""});const list=h("div.res",{role:"listbox"});let idx=0,rows=[];let titleOnly=false;const prev=h("div.qprev",{"data-no-i18n":""});const tchip=h("button.chip",{type:"button","aria-pressed":"false",onclick:()=>{titleOnly=!titleOnly;tchip.classList.toggle("on",titleOnly);tchip.setAttribute("aria-pressed",String(titleOnly));draw();inp.focus()}},ic("text"),L("Title only"));
+  /* "In" (a page and everything inside it) and "Filter" (type, last edited) narrow the results, as in Notion */
+  let inId=null,fType=null,fDays=0;
+  const passes=p=>(!inId||(p.id!==inId&&pathOf(p.id).some(x=>x.id===inId)))&&(!fType||(fType==="db")===(p.kind==="db"))&&(!fDays||(+p.updated||0)>=Date.now()-fDays*864e5);
+  const inChip=h("button.chip",{type:"button","aria-haspopup":"menu"});const fChip=h("button.chip",{type:"button","aria-haspopup":"menu"});
+  const paintChips=()=>{inChip.replaceChildren(ic("page"),inId&&P.has(inId)?h("span",{"data-no-i18n":""},L("In")+": "+titleOf(P.get(inId))):L("In"));inChip.classList.toggle("on",!!inId);
+    const n=(fType?1:0)+(fDays?1:0);fChip.replaceChildren(ic("filter"),n?Lf("Filter ({n})",{n}):L("Filter"));fChip.classList.toggle("on",!!n)};
+  const reset=()=>{paintChips();draw();inp.focus()};
+  inChip.addEventListener("click",e=>menu(e.currentTarget,[{label:"Anywhere",icon:"home",checked:!inId,on:()=>{inId=null;reset()}},{sep:1},...[...P.values()].filter(p=>!inTrash(p)&&kidsOf(p.id).length).sort((a,b)=>titleOf(a).localeCompare(titleOf(b))).map(p=>({label:titleOf(p),user:true,em:p.icon||"📄",checked:inId===p.id,on:()=>{inId=p.id;reset()}}))],{search:"Search pages…",onclose:()=>setTimeout(()=>inp.isConnected&&inp.focus(),0)}));
+  fChip.addEventListener("click",e=>menu(e.currentTarget,[{head:L("Type")},{label:"Pages",icon:"page",checked:fType==="page",on:()=>{fType=fType==="page"?null:"page";reset()}},{label:"Databases",icon:"table",checked:fType==="db",on:()=>{fType=fType==="db"?null:"db";reset()}},
+    {head:L("Last edited")},...[[1,"Today"],[7,"Past 7 days"],[30,"Past 30 days"]].map(([d,l])=>({label:l,icon:"clock",checked:fDays===d,on:()=>{fDays=fDays===d?0:d;reset()}})),{sep:1},{label:"Clear filters",icon:"x",on:()=>{fType=null;fDays=0;reset()}}],{onclose:()=>setTimeout(()=>inp.isConnected&&inp.focus(),0)}));
   const add=(b,act,pid)=>{rows.push({b,act,pid});list.append(b)};
   const hl=(text,q)=>{const s=h("span.ml",{"data-no-i18n":""});const i=q?text.toLowerCase().indexOf(q.toLowerCase()):-1;if(i<0)s.textContent=text;else s.append(text.slice(0,i),h("mark",text.slice(i,i+q.length)),text.slice(i+q.length));return s};
   const draw=()=>{const q=inp.value.trim();rows=[];list.replaceChildren();
-    if(!q){const rec=S.recent.map(id=>P.get(id)).filter(p=>p&&!inTrash(p)).slice(0,16);const sn=S.seen||{};const d0=new Date();d0.setHours(0,0,0,0);const t0=d0.getTime(),DAY=864e5;let lastG="";
+    if(!q){const filt=inId||fType||fDays;const rec=(filt?[...P.values()].filter(p=>!inTrash(p)).sort((a,b)=>(+b.updated||0)-(+a.updated||0)):S.recent.map(id=>P.get(id))).filter(p=>p&&!inTrash(p)&&passes(p)).slice(0,filt?30:16);const sn=S.seen||{};const d0=new Date();d0.setHours(0,0,0,0);const t0=d0.getTime(),DAY=864e5;let lastG="";
       for(const p of rec){const ts=+sn[p.id]||0;const g=!ts?"Earlier":ts>=t0?"Today":ts>=t0-DAY?"Yesterday":ts>=t0-7*DAY?"Past 7 days":ts>=t0-30*DAY?"Past 30 days":"Earlier";if(g!==lastG){list.append(h("div.mh",L(g)));lastG=g}
         const par=pathOf(p.id).slice(0,-1).map(titleOf).join(" / ");add(h("button.mi",h("span.em",pageIcon(p)),U(titleOf(p),"ml"),h("span.sn",{"data-no-i18n":""},par?"— "+par:"")),()=>go(p.id),p.id)}
       list.append(h("div.mh",L("Actions")));for(const c of commands().slice(0,7))add(h("button.mi",ic(c.icon),h("span.ml",L(c.label)),c.kbd?h("span.mk2",c.kbd):null),c.on)}
-    else{let res=searchPages(q);if(titleOnly)res=res.filter(r=>r.score>=60);if(res.length)list.append(h("div.mh",L("Pages")));
+    else{let res=searchPages(q).filter(r=>passes(r.p));if(titleOnly)res=res.filter(r=>r.score>=60);if(res.length)list.append(h("div.mh",L("Pages")));
       for(const r of res){const par=pathOf(r.p.id).slice(0,-1).map(titleOf).join(" / ");add(h("button.mi",h("span.em",pageIcon(r.p)),hl(titleOf(r.p),q),h("span.sn",{"data-no-i18n":""},r.snip?"— "+r.snip:(par?"— "+par:""))),()=>go(r.p.id),r.p.id)}
       const cm=commands().filter(c=>L(c.label).toLowerCase().includes(q.toLowerCase())||c.label.toLowerCase().includes(q.toLowerCase()));if(cm.length)list.append(h("div.mh",L("Actions")));
       for(const c of cm)add(h("button.mi",ic(c.icon),h("span.ml",L(c.label)),c.kbd?h("span.mk2",c.kbd):null),c.on);
@@ -303,7 +312,7 @@ function openSearch(initial){if(MODALS.some(m=>m.o.isSearch)){return}
   list.addEventListener("click",e=>{const b=e.target.closest(".mi");if(b)run(rows.findIndex(r=>r.b===b))});
   inp.addEventListener("input",draw);
   inp.addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="ArrowDown"){e.preventDefault();idx=Math.min(rows.length-1,idx+1);mark()}else if(e.key==="ArrowUp"){e.preventDefault();idx=Math.max(0,idx-1);mark()}else if(e.key==="Enter"){e.preventDefault();e.stopPropagation();const r=rows[idx];if(mod(e)&&r&&r.pid){m.close();openTab(r.pid)}else run(idx)}});
-  const m=modal({cls:"qs.qwide",isSearch:true,raw:h("div",{style:{display:"flex",flexDirection:"column",minHeight:"0",flex:"1"}},inp,h("div.qsf",tchip,...[["page","In"],["filter","Filter"]].map(([i,l])=>h("button.chip.off",{type:"button","aria-disabled":"true",title:L(l)+" — "+L("There is one author and one workspace here, so this filter isn't needed."),onclick:()=>{toast(L("There is one author and one workspace here, so this filter isn't needed."));inp.focus()}},ic(i),L(l)))),h("div.qbody",list,prev),h("div.qf",h("span","↑↓ "+L("Navigate")),h("span","↵ "+L("Open")),h("span",(MAC?"⌘↵ ":"Ctrl+↵ ")+L("Open in new tab")),h("span","esc "+L("Close")))),focus:inp});draw();inp.select()}
+  const m=modal({cls:"qs.qwide",isSearch:true,raw:h("div",{style:{display:"flex",flexDirection:"column",minHeight:"0",flex:"1"}},inp,h("div.qsf",tchip,inChip,fChip),h("div.qbody",list,prev),h("div.qf",h("span","↑↓ "+L("Navigate")),h("span","↵ "+L("Open")),h("span",(MAC?"⌘↵ ":"Ctrl+↵ ")+L("Open in new tab")),h("span","esc "+L("Close")))),focus:inp});paintChips();draw();inp.select()}
 /* ---------- home ---------- */
 /* ---------- library: every page, newest first ---------- */
 function renderLibrary(v){const q=h("input",{type:"text",placeholder:L("Filter pages…"),"aria-label":L("Filter pages…")});const kind=["recents","favorites","private","db"].includes(S.libKind)?S.libKind:"recents";const body=h("tbody");
@@ -381,12 +390,11 @@ function openSettings(start){const sel=(opts,val,on,label)=>{const s=h("select",
       row("Recent chats","Chats are kept on this device.",h("button.btn",{onclick:async()=>{if(await confirmDlg("Clear chat history?",L("Recent chats on this device will be removed."),"Clear",true)){LS.set("altnotion.chats",[]);renderSide()}}},L("Clear")))]};
   SECT.sidebar=()=>{const hide=S.hideSec||{};const t=(k,l,d)=>row(l,d,sw(!hide[k],()=>{const x={...(S.hideSec||{})};x[k]=!x[k];S.hideSec=x;saveS();renderSide();return !x[k]},l));
     return [h("h3",L("Sidebar")),h("p.setsub",L("Choose what the sidebar shows.")),t("up","Upcoming events","Dates from your databases.")]};
-  const NOS={meet:["Meeting notes","Recording and transcription need a microphone this app doesn't have. Use the Meeting notes template instead."]};
-  for(const k in NOS)SECT[k]=()=>[h("h3",L(NOS[k][0])),h("p.setsub",L("Not available in this app.")),h("p",L(NOS[k][1]))];
-  const NAV=[["Account",[["profile",S.who||L("Profile"),"person"],["prefs","Preferences","tune"]]],["Workspace",[["general","General","gear"],["sidebar","Sidebar","side"],["import","Import","up2"]]],["Features",[["ai","Ask AI","spark"],["meet","Meeting notes","text",1]]]];
+  
+  const NAV=[["Account",[["profile",S.who||L("Profile"),"person"],["prefs","Preferences","tune"]]],["Workspace",[["general","General","gear"],["sidebar","Sidebar","side"],["import","Import","up2"]]],["Features",[["ai","Ask AI","spark"]]]];
   const pane=h("div.setpane");const list=h("div.setnav");let curS=SECT[start]?start:"prefs";
   const show=k=>{curS=k;pane.replaceChildren(...SECT[k]());list.querySelectorAll(".si").forEach(b=>b.classList.toggle("on",b.dataset.k===k));pane.scrollTop=0};
-  for(const [g,items] of NAV){list.append(h("div.sh",L(g)));for(const [k,l,i,off] of items)list.append(h("button.si"+(off?".off":""),{"data-k":k,title:off?L(NOS[k][1]):null,onclick:()=>show(k)},ic(i),k==="profile"?h("span",{"data-no-i18n":""},l):L(l)))}
+  for(const [g,items] of NAV){list.append(h("div.sh",L(g)));for(const [k,l,i] of items)list.append(h("button.si",{"data-k":k,onclick:()=>show(k)},ic(i),k==="profile"?h("span",{"data-no-i18n":""},l):L(l)))}
   const m=modal({cls:"settings",raw:h("div.setwrap",list,pane,h("button.ib.setx",{title:L("Close"),"aria-label":L("Close"),onclick:()=>m.close()},ic("x")))});show(curS)}
 function openShortcuts(){const K=(a,b)=>[h("span",L(a)),h("span",b.split(" ").map(k=>h("kbd",{style:{marginLeft:"3px"}},k)))];const M2=MAC?"⌘":"Ctrl";const A=MAC?"⌥":"Alt";
   modal({title:"Keyboard shortcuts",body:h("div.kbd",
