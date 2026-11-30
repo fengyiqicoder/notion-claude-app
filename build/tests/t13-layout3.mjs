@@ -17,10 +17,10 @@ for(const loc of L0){const zh=loc==='zh-CN';const T=(e,z)=>zh?z:e;
   await page.keyboard.type('h2');await sleep(150);ok(await page.evaluate(()=>!document.activeElement.classList.contains('slq')),loc+' 1 placeholder hides while typing');
   await page.keyboard.press('Enter');await sleep(150);ok(await page.evaluate(()=>P.get(cur).blocks.some(b=>b.type==='h2')),loc+' 1 slash still inserts');
   await page.keyboard.type('Heading');
-  // 3. selection card: Normal Text + Comment label
+  // 3. selection card: Normal Text; the Comment row is removed (networked)
   await page.keyboard.press('Enter');await page.keyboard.type('plain words here');await page.keyboard.press('Shift+Home');await sleep(400);
   ok((await page.locator('#fmt .fturn').innerText()).includes(T('Normal Text','正文')),loc+' 3 Normal Text ›');
-  ok((await page.locator('#fmt .fcom').innerText()).includes(T('Comment','评论')),loc+' 3 Comment row label');
+  ok(await page.locator('#fmt .fcom, #fmt .off').count()===0,loc+' 3 Comment/reaction/suggest row removed (networked; owner rule 2026-11-30)');
   // 2. Turn into list in Notion order, Page in works
   await page.locator('#fmt .fturn').click();await sleep(150);const ti=(await page.locator('.pop').last().innerText()).split('\n').map(s=>s.trim()).filter(Boolean);
   const want=zh?['文本','标题1','标题2','标题3','标题4','页面','页面位于','项目符号列表','编号列表','待办事项列表','折叠列表','代码','引用','标注','公式区块','折叠标题1','折叠标题2','折叠标题3','折叠标题4','2 栏','3 栏','4 栏','5 栏']:['Text','Heading 1','Heading 2','Heading 3','Heading 4','Page','Page in','Bulleted list','Numbered list','To-do list','Toggle list','Code','Quote','Callout','Block equation','Toggle heading 1','Toggle heading 2','Toggle heading 3','Toggle heading 4','2 columns','3 columns','4 columns','5 columns'];

@@ -16,7 +16,7 @@ const phase=page=>page.evaluate(()=>aibar?aibar.phase:null);
   ok(/^Welcome to Notion AI Alt$/.test(st.title),'new user lands on the Welcome starter page: '+st.title);
   ok(st.tabs.length===2&&st.tabs[0]==='home','tab bar restores Home + starter page: '+st.tabs);
   ok(/Search or ask/.test(st.side)&&/Home/.test(st.side)&&/New page/.test(st.side)&&/New chat/.test(st.side)&&/Library/.test(st.side)&&/Upcoming events/.test(st.side)&&/Private/.test(st.side)&&/Welcome to Notion AI Alt/.test(st.side),'sidebar shows Notion items');
-  ok(!/Teamspaces|Notion Mail|Notion Calendar|Log out|Upgrade/.test(st.side)&&/Start collaborating/.test(st.side)&&await page.locator('#side .ib.off[aria-label="Inbox"]').count()===1,'cloud-only items shown disabled (Shared, Inbox), apps not shown');
+  ok(!/Teamspaces|Notion Mail|Notion Calendar|Log out|Upgrade|Start collaborating|Shared/.test(st.side)&&await page.locator('#side [aria-label="Inbox"]').count()===0,'networked items removed (Shared, Inbox; owner rule 2026-11-30)');
   const wl=await page.evaluate(()=>{const p=P.get(cur);return {todo:p.blocks.filter(b=>b.type==='todo').length,callout:p.blocks.some(b=>b.type==='callout'),icon:p.icon,kids:p.blocks.filter(b=>b.type==='todo'&&b.children&&b.children.length).length}});
   ok(wl.todo>=6&&wl.callout&&wl.icon==='👋'&&wl.kids>=6,'starter page: greeting emoji, callout, checklist with explanations '+JSON.stringify(wl));
   ok(await page.locator('.modal').count()===0,'no modal blocks the first launch');
@@ -191,9 +191,9 @@ const phase=page=>page.evaluate(()=>aibar?aibar.phase:null);
   await page.locator('#fmt .fedit').click();await sleep(200);
   ok(await page.evaluate(()=>aibar&&aibar.mode==='sel'&&aibar.phase==='prompt'&&!!document.querySelector('.pbody .aibar')),'Edit with AI opens the inline bar under the selected block');
   await page.keyboard.press('Escape');
-  // disabled cloud items show a reason and do nothing
+  // networked items are removed (owner rule 2026-11-30)
   await page.click('#top .ib[aria-label="Style, export, and more…"]');await sleep(150);
-  const off=await page.locator('.pop .mi.off',{hasText:'Comments'});ok(await off.count()===1&&/other people/.test(await off.getAttribute('title')),'Comments shown disabled with a reason');
+  ok(await page.locator('.pop .mi',{hasText:'Comments'}).count()===0&&await page.locator('.pop .mi.off').count()===0,'networked page-menu items removed, none disabled');
   await page.keyboard.press('Escape');
   console.log('inv errs',errs);await ctx.close()}
 // ---------- 6. round 2: slash preview, New database card, column menu, layout switches ----------

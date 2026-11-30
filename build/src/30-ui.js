@@ -26,6 +26,8 @@ function menu(at,items,opts={}){const el=h("div",{role:"menu"});const level=opts
       b.addEventListener("click",act);b.addEventListener("mouseenter",()=>{setIdx(rows.indexOf(rec));if(it.sub)act();else closePops(level+1)});
       if(opts.nohint&&(it.hint||it.why))b.dataset.hint=L(it.hint||it.why);const rec={b,act,it};rows.push(rec);el.append(b)}
     const ft=el.querySelector(":scope>.mfoot2");if(ft)el.append(ft);
+    /* no orphaned separators: none first, last or doubled (some items are left out) */
+    {let prev=null;for(const c of [...el.children]){if(c.classList.contains("msep")&&(!prev||prev.classList.contains("msep")||prev.classList.contains("pin")))c.remove();else prev=c}const l=el.lastElementChild;if(l&&l.classList.contains("msep"))l.remove()}
     if(q!=null&&rows.length)setIdx(0);
     if(q&&!rows.length&&opts.empty){const e=opts.empty(inp.value);if(e){const b=h("button.mi",{type:"button",onclick:()=>{closePops(0);e.on()}},e.icon?ic(e.icon):null,h("span.ml",{"data-no-i18n":""},e.label));rows.push({b,act:()=>{closePops(0);e.on()},it:e});el.append(b);setIdx(0)}}};
   const setIdx=i=>{rows.forEach((r,k)=>r.b.classList.toggle("on",k===i));idx=i;if(i>=0&&rows[i])rows[i].b.scrollIntoView({block:"nearest"})};
@@ -138,7 +140,6 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
     const up=upcoming(14,3);if(!hide.up)tree.append(h("div.sh",L("Upcoming events")));
     if(hide.up){}else if(up.length)up.forEach(u=>tree.append(h("div.tr"+(cur===u.r.id?".on":""),{role:"treeitem","data-id":u.r.id,style:{paddingLeft:"4px"},onclick:()=>go(u.r.id)},h("span.tw0"),h("span.ti",ic("calendar")),U(titleOf(u.r),"tt"),h("span.tdate",u.day===today()?L("Today"):fmtDate(u.day)))));
     else tree.append(h("div.tnone.tup",ic("calendar"),h("span",L("Dates from your databases show up here"))));
-    if(!hide.shared)tree.append(h("div.sh",L("Shared")),h("div.tnone.tup",{title:L(WHY_PEOPLE)},ic("plus"),h("span",L("Start collaborating"))));
     const favs=[...P.values()].filter(p=>p.fav&&!inTrash(p)).sort((a,b)=>a.title.localeCompare(b.title));
     if(favs.length){tree.append(h("div.sh",L("Favorites")));favs.forEach(p=>row(p,0,"f:"))}
     tree.append(h("div.sh",L("Private"),h("button.ib",{title:L("Add a page"),"aria-label":L("Add a page"),onclick:newPage},ic("plus"))));
@@ -151,19 +152,17 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
     if(!ms.length)tree.append(h("div.tnone.tup",h("span",L("Meeting notes you create show up here"))));ms.slice(0,40).forEach(p=>tree.append(h("div.tr"+(cur===p.id?".on":""),{role:"treeitem","data-id":p.id,style:{paddingLeft:"4px"},onclick:()=>go(p.id)},h("span.tw0"),h("span.ti",pageIcon(p)),U(titleOf(p),"tt"),h("span.tdate",ago(p.updated)))));
     tree.append(h("div.tnone.tup",{title:L("No audio capture in this app")},h("small.why",L("Recording and transcription need a microphone this app doesn't have."))))}
   else{nav.append(h("button.si"+(cur==="home"&&HM==="chat"&&!CHAT.length?".on":""),{onclick:newChatGo},ic("edit"),L("New chat"),h("kbd",MODK+"J")));
-    nav.append(h("button.si.off",{title:L(WHY_SERVER),"aria-disabled":"true",onclick:()=>toast(L(WHY_SERVER))},ic("person"),L("Agents")));
     const cs=loadChats();tree.append(h("div.sh",L("Recent chats")));
     if(!cs.length)tree.append(h("div.tnone.tup",h("span",L("No chats yet"))));
     cs.slice(0,30).forEach(c=>tree.append(h("div.tr"+(cur==="home"&&HM==="chat"&&chatId===c.id?".on":""),{role:"treeitem",style:{paddingLeft:"4px"},title:c.title,onclick:()=>openChat(c.id)},h("span.tw0"),h("span.ti",ic("chat")),h("span.tt",{"data-no-i18n":""},c.title),h("span.tdate",ago(c.ts)))))}
   const stabBtn=(k,icon,label,extra)=>h("button.ib.stab"+(tab===k?".on":"")+(k==="home"?".pill":""),{title:L(label),"aria-label":L(label),"aria-pressed":String(tab===k),onclick:()=>{S.stab=k;saveS();renderSide()}},ic(icon),k==="home"?h("span",L(label)):null);
-  const wsMenu=e=>menu(e.currentTarget,[{head:wsn,user:true},{head:L("Free · saved on this device · 1 member")},{label:"Upgrade",icon:"up2",disabled:true,why:"Everything here is free."},{label:"Settings",icon:"gear",on:openSettings},{label:"Invite members",icon:"person",disabled:true,why:WHY_PEOPLE},{sep:1},{label:"Rename workspace",icon:"text",on:async()=>{const v=await promptDlg("Rename workspace","Workspace name",S.ws||L("My Workspace"));if(v!=null){S.ws=v.trim().slice(0,80);saveS();renderSide()}}},{label:"Add account",icon:"person",disabled:true,why:"There is no account here; your profile lives on this device."},
-    {label:"New workspace",icon:"plus",sub:[{label:"Download backup of this workspace",icon:"down2",on:()=>backupAll()},{label:"Restore another from backup",icon:"up2",on:()=>restoreBackup()}]},{sep:1},{label:"Download backup",icon:"down2",on:()=>backupAll()},{label:"Restore from backup",icon:"up2",on:()=>restoreBackup()},{label:"Import",icon:"up2",on:()=>openImport()},{sep:1},{label:"Log out",icon:"x",disabled:true,why:"Nothing to log out of: no account, no sign-in."}]);
+  const wsMenu=e=>menu(e.currentTarget,[{head:wsn,user:true},{head:L("Saved on this device")},{label:"Settings",icon:"gear",on:openSettings},{sep:1},{label:"Rename workspace",icon:"text",on:async()=>{const v=await promptDlg("Rename workspace","Workspace name",S.ws||L("My Workspace"));if(v!=null){S.ws=v.trim().slice(0,80);saveS();renderSide()}}},
+    {label:"New workspace",icon:"plus",sub:[{label:"Download backup of this workspace",icon:"down2",on:()=>backupAll()},{label:"Restore another from backup",icon:"up2",on:()=>restoreBackup()}]},{sep:1},{label:"Download backup",icon:"down2",on:()=>backupAll()},{label:"Restore from backup",icon:"up2",on:()=>restoreBackup()},{label:"Import",icon:"up2",on:()=>openImport()}]);
   const appsMenu=e=>menu(e.currentTarget,[{label:"Library",icon:"book",on:()=>go("library")},{label:"AI Meeting Notes",icon:"text",hint:"Meeting notes pages (no recording here).",on:()=>{S.stab="meet";saveS();renderSide()}},{label:"Skills",icon:"spark",hint:"Standing instructions for Ask AI.",on:()=>openSettings("ai")},{label:"My Tasks",icon:"check",hint:"Ask AI lists your open to-dos and tasks.",on:()=>aiRun("Find every unchecked to-do and every open task (database rows whose status is not done) across my workspace. Reply with a short list grouped by page, each linked as [Title](page:ID). Do not change anything.")},{label:"Marketplace",icon:"tpl",hint:"Templates made for this app.",on:openTemplates},{label:"Trash",icon:"trash",on:openTrash}]);
-  const helpMenu=e=>menu(e.currentTarget,[{label:"Keyboard shortcuts",icon:"help",on:openShortcuts},{label:"Documentation",icon:"book",hint:"Opens the Welcome page with the basics.",on:()=>{let w=[...P.values()].find(p=>p.icon==="👋"&&!inTrash(p));const id=w?w.id:seedWelcome();if(id){refresh(true);go(id)}}},{label:"Get support",icon:"chat",disabled:true,why:WHY_SERVER},{label:"What's new?",icon:"spark",disabled:true,why:WHY_SERVER}]);
-  const custMenu=e=>{const tg=(k,label)=>({label,toggle:!hide[k],keep:true,on:()=>{const x={...(S.hideSec||{})};x[k]=!x[k];S.hideSec=x;saveS();renderSide()}});menu(e.currentTarget,[{head:L("Show in sidebar")},tg("up","Upcoming events"),tg("shared","Shared")])};
+  const helpMenu=e=>menu(e.currentTarget,[{label:"Keyboard shortcuts",icon:"help",on:openShortcuts},{label:"Documentation",icon:"book",hint:"Opens the Welcome page with the basics.",on:()=>{let w=[...P.values()].find(p=>p.icon==="👋"&&!inTrash(p));const id=w?w.id:seedWelcome();if(id){refresh(true);go(id)}}}]);
+  const custMenu=e=>{const tg=(k,label)=>({label,toggle:!hide[k],keep:true,on:()=>{const x={...(S.hideSec||{})};x[k]=!x[k];S.hideSec=x;saveS();renderSide()}});menu(e.currentTarget,[{head:L("Show in sidebar")},tg("up","Upcoming events")])};
   side.replaceChildren(
     h("div#stop",h("button.ib",{title:L("Close sidebar")+" ("+MODK+"\\)","aria-label":L("Close sidebar"),onclick:toggleSide},ic("side")),h("span.sfill"),
-      h("button.ib.off",{title:L("Inbox")+" — "+L(WHY_PEOPLE),"aria-label":L("Inbox"),"aria-disabled":"true",onclick:()=>toast(L(WHY_PEOPLE))},ic("inbox")),
       h("button.ib",{title:L("New page")+" ("+MODK+(MAC?"N":"Alt+N")+")","aria-label":L("New page"),onclick:newPage},ic("edit"))),
     h("button#sask",{onclick:()=>openSearch()},ic("search"),h("span",L("Search or ask")),h("kbd",MODK+"K")),
     h("div.srow#stabs",stabBtn("home","home","Home"),stabBtn("chat","chat","Chat"),stabBtn("meet","calendar","Meetings")),
@@ -176,13 +175,11 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
 function toggleSide(){S.side=!S.side;saveS();document.body.classList.toggle("nos",!S.side);renderTop()}
 function pageRowMenu(at,p){menu(at,[{head:L(p.kind==="db"?"Database":"Page")},
   {label:p.fav?"Remove from Favorites":"Add to Favorites",icon:"star",on:()=>{tx("Favorite",()=>{M(p.id).fav=!p.fav});refresh()}},
-  {sep:1},{label:"Available offline",icon:"check",toggle:true,disabled:true,why:"Everything is already on this device."},
   {sep:1},{label:"Copy link",icon:"link",on:()=>copyLink(p)},
   {label:"Duplicate",icon:"copy",kbd:MODK+"D",on:()=>{const c=duplicatePage(p.id);if(c){refresh(true);toast(L("Page duplicated"))}}},
   {label:"Rename",icon:"text",kbd:MODK+"⇧R",on:()=>{const r=document.querySelector('#tree .tr[data-id="'+p.id+'"]');renamePop(r||at,p)}},
   {label:"Move to",icon:"move",kbd:MODK+"⇧P",on:()=>pickPage({title:"Move page to",exclude:p.id,allowRoot:true,noDb:p.kind==="db"}).then(t=>{if(t===undefined)return;if(!movePage(p.id,t))toast(L("Can't move a page into itself."));refresh(true)})},
   {label:"Move to Trash",icon:"trash",danger:true,on:()=>trashPage(p.id)},
-  {sep:1},{label:"Turn into wiki",icon:"book",disabled:true,why:WHY_PEOPLE},
   {sep:1},{label:"Open in new tab",icon:"plus",kbd:MODK+"⇧↵",on:()=>openTab(p.id)},{label:"Open in new window",icon:"cols",hint:"Opens in a new tab: this app has one window.",on:()=>openTab(p.id)},{label:"Open in side peek",icon:"side",hint:"Opens beside the chat panel.",on:()=>go(p.id)},
   {label:"Export",icon:"up2",sub:exportItems(p)},
   {sep:1},{head:Lf("Last edited {t}",{t:ago(p.updated)})}])}
@@ -207,7 +204,7 @@ function renamePop(at,p){if(p.locked||inTrash(p)){toast(L(p.locked?"Page is lock
   const save=()=>{const v=inp.value.replace(/\n/g," ").slice(0,2000);if(v!==P.get(p.id).title){tx("Rename page",()=>{M(p.id).title=v});refresh(true)}};
   inp.addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.stopPropagation();save();closePops(0);return}e.stopPropagation()});
   const el=h("div",{style:{display:"flex",gap:"6px",alignItems:"center",padding:"6px",width:"300px"}},icb,inp);popover(at,el,{onclose:save});setTimeout(()=>{inp.focus();inp.select()},0)}
-const WHY_PEOPLE="Needs other people. This app is just you, on this device.",WHY_SERVER="Needs Notion's servers. Everything here stays on this device.";
+
 function renderTop(){const top=$("#top");const p=cur==="home"?null:P.get(cur);const kids=[];
   const cr=h("div#crumbs");
   if(!p)cr.append(h("span.cr",...keyTitle(HM)));
@@ -237,13 +234,8 @@ function pageMenu(at,p){if(POPS.length){closePops(0);return}
     {label:"Duplicate",icon:"copy",kbd:MODK+"D",on:()=>{const c=duplicatePage(p.id);if(c){go(c.id);toast(L("Page duplicated"))}}},
     {label:"Move to",icon:"move",kbd:MODK+"⇧P",on:()=>pickPage({title:"Move page to",exclude:p.id,allowRoot:true,noDb:p.kind==="db"}).then(t=>{if(t===undefined)return;if(!movePage(p.id,t))toast(L("Can't move a page into itself."));refresh(true)})},
     {label:"Version history",icon:"clock",on:()=>openHistory(p.id)},
-    {label:"Updates & analytics",icon:"eye",disabled:true,why:WHY_PEOPLE},
     {label:"Appearance & layout",icon:"text",sub:()=>[{custom:fonts},{sep:1},p.kind==="db"?null:{label:"Small text",icon:"text",toggle:!!p.small,on:()=>{tx("Small text",()=>{M(p.id).small=!p.small});renderView()}},{label:"Full width",icon:"cols",toggle:!!p.wide,on:()=>{tx("Full width",()=>{M(p.id).wide=!p.wide});renderView()}}]},
     {label:"Use with AI",icon:"spark",sub:()=>[{label:p.kind==="db"?"Ask AI about this database":"Ask AI about this page",icon:"spark",on:()=>openAI(true)},p.kind==="db"?null:{label:"Summarize this page",icon:"list",on:()=>aiRun("Summarize this page in a few bullet points under a “Summary” heading at the top of the page.")},p.kind==="db"?null:{label:"Translate",icon:"turn",sub:LANGS.map(([en,nat])=>({label:nat,user:true,on:()=>translatePage(p.id,en)}))}]},
-    {label:"Suggest edits",icon:"edit",disabled:true,why:WHY_PEOPLE},
-    {label:"Notify me",icon:"inbox",disabled:true,why:WHY_PEOPLE},
-    {label:"Comments",icon:"chat",disabled:true,why:WHY_PEOPLE},
-    {label:"Available offline",icon:"check",toggle:true,disabled:true,why:"Everything is already on this device."},
     {label:"Lock page",icon:"lock",toggle:!!p.locked,on:()=>{tx("Lock page",()=>{M(p.id).locked=!p.locked});refresh(true)}},
     inTrash(p)?{label:"Restore",icon:"undo",on:()=>{restorePage(pathOf(p.id).find(x=>x.trashed).id);refresh(true)}}:{label:"Move to Trash",icon:"trash",danger:true,on:()=>trashPage(p.id)},
     {label:"More",icon:"dots",sub:()=>[{label:"Copy page name",icon:"text",on:()=>copyName(p)},{label:"Export",icon:"up2",sub:exportItems(p)},{label:"Import",icon:"down2",on:()=>openImport()},{sep:1},{label:"Undo",icon:"undo",kbd:MODK+"Z",on:undo},{label:"Redo",icon:"redo",kbd:MODK+"⇧Z",on:redo}]},
@@ -311,7 +303,7 @@ function openSearch(initial){if(MODALS.some(m=>m.o.isSearch)){return}
   list.addEventListener("click",e=>{const b=e.target.closest(".mi");if(b)run(rows.findIndex(r=>r.b===b))});
   inp.addEventListener("input",draw);
   inp.addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="ArrowDown"){e.preventDefault();idx=Math.min(rows.length-1,idx+1);mark()}else if(e.key==="ArrowUp"){e.preventDefault();idx=Math.max(0,idx-1);mark()}else if(e.key==="Enter"){e.preventDefault();e.stopPropagation();const r=rows[idx];if(mod(e)&&r&&r.pid){m.close();openTab(r.pid)}else run(idx)}});
-  const m=modal({cls:"qs.qwide",isSearch:true,raw:h("div",{style:{display:"flex",flexDirection:"column",minHeight:"0",flex:"1"}},inp,h("div.qsf",tchip,...[["person","Created by"],["page","In"],["filter","Filter"]].map(([i,l])=>h("button.chip.off",{type:"button","aria-disabled":"true",title:L(l)+" — "+L("There is one author and one workspace here, so this filter isn't needed."),onclick:()=>{toast(L("There is one author and one workspace here, so this filter isn't needed."));inp.focus()}},ic(i),L(l)))),h("div.qbody",list,prev),h("div.qf",h("span","↑↓ "+L("Navigate")),h("span","↵ "+L("Open")),h("span",(MAC?"⌘↵ ":"Ctrl+↵ ")+L("Open in new tab")),h("span","esc "+L("Close")))),focus:inp});draw();inp.select()}
+  const m=modal({cls:"qs.qwide",isSearch:true,raw:h("div",{style:{display:"flex",flexDirection:"column",minHeight:"0",flex:"1"}},inp,h("div.qsf",tchip,...[["page","In"],["filter","Filter"]].map(([i,l])=>h("button.chip.off",{type:"button","aria-disabled":"true",title:L(l)+" — "+L("There is one author and one workspace here, so this filter isn't needed."),onclick:()=>{toast(L("There is one author and one workspace here, so this filter isn't needed."));inp.focus()}},ic(i),L(l)))),h("div.qbody",list,prev),h("div.qf",h("span","↑↓ "+L("Navigate")),h("span","↵ "+L("Open")),h("span",(MAC?"⌘↵ ":"Ctrl+↵ ")+L("Open in new tab")),h("span","esc "+L("Close")))),focus:inp});draw();inp.select()}
 /* ---------- home ---------- */
 /* ---------- library: every page, newest first ---------- */
 function renderLibrary(v){const q=h("input",{type:"text",placeholder:L("Filter pages…"),"aria-label":L("Filter pages…")});const kind=["recents","favorites","private","db"].includes(S.libKind)?S.libKind:"recents";const body=h("tbody");
@@ -388,10 +380,10 @@ function openSettings(start){const sel=(opts,val,on,label)=>{const s=h("select",
       row("Space for AI on an empty line","Off by default, as in current Notion. When on, pressing space on an empty line opens Ask AI.",sw(S.spaceAI,()=>{S.spaceAI=!S.spaceAI;saveS();renderView();return S.spaceAI},"Space for AI on an empty line")),
       row("Recent chats","Chats are kept on this device.",h("button.btn",{onclick:async()=>{if(await confirmDlg("Clear chat history?",L("Recent chats on this device will be removed."),"Clear",true)){LS.set("altnotion.chats",[]);renderSide()}}},L("Clear")))]};
   SECT.sidebar=()=>{const hide=S.hideSec||{};const t=(k,l,d)=>row(l,d,sw(!hide[k],()=>{const x={...(S.hideSec||{})};x[k]=!x[k];S.hideSec=x;saveS();renderSide();return !x[k]},l));
-    return [h("h3",L("Sidebar")),h("p.setsub",L("Choose what the sidebar shows.")),t("up","Upcoming events","Dates from your databases."),t("shared","Shared","Shown as unavailable: there is no one to share with.")]};
-  const NOS={notif:["Notifications",WHY_PEOPLE],mail:["Mail & Calendar",WHY_SERVER],people:["People",WHY_PEOPLE],meet:["Meeting notes","Recording and transcription need a microphone this app doesn't have. Use the Meeting notes template instead."],conn:["Connections",WHY_SERVER],mcp:["Notion MCP",WHY_SERVER],pub:["Public pages","Publishing needs a web server."],emoji:["Emoji","Custom emoji are shared with your team; the emoji picker works as usual."],dev:["Developer",WHY_SERVER],teams:["Teamspaces",WHY_PEOPLE],bill:["Upgrade plan","Everything here is free."]};
+    return [h("h3",L("Sidebar")),h("p.setsub",L("Choose what the sidebar shows.")),t("up","Upcoming events","Dates from your databases.")]};
+  const NOS={meet:["Meeting notes","Recording and transcription need a microphone this app doesn't have. Use the Meeting notes template instead."]};
   for(const k in NOS)SECT[k]=()=>[h("h3",L(NOS[k][0])),h("p.setsub",L("Not available in this app.")),h("p",L(NOS[k][1]))];
-  const NAV=[["Account",[["profile",S.who||L("Profile"),"person"],["prefs","Preferences","tune"],["notif","Notifications","inbox",1],["mail","Mail & Calendar","calendar",1]]],["Workspace",[["general","General","gear"],["people","People","person",1],["sidebar","Sidebar","side"],["import","Import","up2"]]],["Features",[["ai","Ask AI","spark"],["meet","Meeting notes","text",1],["conn","Connections","cols",1],["mcp","Notion MCP","link",1],["pub","Public pages","globe",1],["emoji","Emoji","star",1],["dev","Developer","code",1]]],["Admin",[["teams","Teamspaces","group",1]]],["Access & billing",[["bill","Upgrade plan","up2",1]]]];
+  const NAV=[["Account",[["profile",S.who||L("Profile"),"person"],["prefs","Preferences","tune"]]],["Workspace",[["general","General","gear"],["sidebar","Sidebar","side"],["import","Import","up2"]]],["Features",[["ai","Ask AI","spark"],["meet","Meeting notes","text",1]]]];
   const pane=h("div.setpane");const list=h("div.setnav");let curS=SECT[start]?start:"prefs";
   const show=k=>{curS=k;pane.replaceChildren(...SECT[k]());list.querySelectorAll(".si").forEach(b=>b.classList.toggle("on",b.dataset.k===k));pane.scrollTop=0};
   for(const [g,items] of NAV){list.append(h("div.sh",L(g)));for(const [k,l,i,off] of items)list.append(h("button.si"+(off?".off":""),{"data-k":k,title:off?L(NOS[k][1]):null,onclick:()=>show(k)},ic(i),k==="profile"?h("span",{"data-no-i18n":""},l):L(l)))}

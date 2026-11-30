@@ -86,6 +86,8 @@ $("#aifab").append(ic("spark"));$("#aifab").addEventListener("click",()=>openAI(
 addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
 addEventListener("drop",e=>{if(e.defaultPrevented||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();importFiles(e.dataTransfer.files)});
 const _go=go;go=function(id,o){_go(id,o);if(!(cur==="home"&&HM==="chat"))renderAI()};
+/* the maintainer step data/icons/apply_dock_icons.py adds dockIconArt() (the app icon); without it fall back to the drawn icon */
+if(typeof dockIconArt!=="function")var dockIconArt=()=>Promise.resolve(dockIcon());
 function dockIcon(){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");const r=(X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()};
   x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=14;x.shadowOffsetY=6;r(28,24,200,200,46);x.fillStyle="#fbfaf8";x.fill();x.shadowColor="transparent";x.lineWidth=7;x.strokeStyle="#2f2e2b";r(72,62,112,132,14);x.fillStyle="#fff";x.fill();x.stroke();
   x.lineCap="round";x.lineWidth=9;for(const [y,w] of [[98,64],[124,48],[150,58]]){x.beginPath();x.moveTo(94,y);x.lineTo(94+w,y);x.stroke()}
@@ -103,7 +105,7 @@ function dockIcon(){const c=document.createElement("canvas");c.width=c.height=25
   use("downloads").then(d=>{downloads=d||null});
   use("sample").then(async s=>{sample=s||null;if(sample){try{const lim=await sample.limits();toolsOK=!!(lim&&lim.tools)}catch{toolsOK=false}}window.__aiReady=true});
   use("desktop").then(async d=>{desktop=d||null;if(!d)return;
-    if(d.tray){document.body.classList.add("app");try{d.app.dock.setIcon(dockIcon())}catch{}try{d.window.setOptions({titleBarStyle:"hiddenInset",dragHeight:8,width:1280,height:840,minWidth:420,minHeight:480}).catch(()=>{})}catch{}}})
+    if(d.tray){document.body.classList.add("app");try{dockIconArt().then(u=>d.app.dock.setIcon(u)).catch(()=>{})}catch{}try{d.window.setOptions({titleBarStyle:"hiddenInset",dragHeight:8,width:1280,height:840,minWidth:420,minHeight:480}).catch(()=>{})}catch{}}})
 })();
 setInterval(()=>{if(!document.hidden&&cur!=="home"&&!TX)renderTopTime()},60000);
 function renderTopTime(){const e=$("#edited"),p=curPage();if(e&&p&&!inTrash(p))e.textContent=Lf("Edited {t}",{t:ago(p.updated)})}

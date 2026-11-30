@@ -36,7 +36,7 @@ const step=async(name,fn)=>{if(ONLY&&!name.startsWith('New page')&&!ONLY.some(o=
 let A,B;
 await step('New page (compose)',async()=>{
   const n0=await ev(()=>[...P.values()].filter(p=>!inTrash(p)).length);
-  await click(page.locator('#side button.ib').filter({has:page.locator('svg')}).nth(2));// compose icon (3rd icon button top)
+  await click(page.locator('#stop .ib').last());// compose icon (top right of the sidebar)
   ok(await ev(()=>cur!=='home'&&P.get(cur).title===''),'compose icon creates empty page');
   ok(await ev(()=>document.activeElement.classList.contains('ptitle')),'title focused');
   await page.keyboard.type('Alpha 页面');await ime('biaoti','标题');await page.keyboard.press('Enter');
@@ -240,7 +240,7 @@ await step('Breadcrumb rename popover + Edited',async()=>{
 await step('Page … Actions menu',async()=>{
   await ev(a=>go(a),A);await sleep(200);
   const om=async()=>click(page.locator('#top').locator(`[title^="${T('Style, export, and more…')}"]`));
-  await om();ok((await ev(()=>document.querySelectorAll('.pop [role=menuitem]').length))>10,'menu opens');
+  await om();ok((await ev(()=>document.querySelectorAll('.pop [role=menuitem]').length))>=9,'menu opens');
   await mi('Copy page contents');ok(true,'copy contents no error');
   const n0=await ev(()=>P.size);await om();await mi('Duplicate');ok(await ev(()=>P.size)>n0,'Duplicate page');const dup=await ev(()=>cur);
   await om();await mi('Lock page');await sleep(150);await esc();ok(await ev(()=>P.get(cur).locked===true),'Lock page');await page.keyboard.type('zzz');ok(!(await ev(()=>pageText(P.get(cur),1e6).includes('zzz'))),'locked page not editable');await om();await mi('Lock page');await esc();

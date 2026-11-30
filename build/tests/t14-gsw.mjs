@@ -1,4 +1,4 @@
-// QA 2026-11-30: empty-page "Get started with" row matches Notion: Start transcribing · Ask AI · Database · Form · Templates · "…" (Meeting notes, Import inside)
+// QA 2026-11-30: empty-page "Get started with" row matches Notion: Start transcribing · Ask AI · Database · Templates (Form removed: networked) · "…" (Meeting notes, Import inside)
 import {open,ok,done,sleep,chromium} from './lib.mjs';
 const mod=process.env.MODK||(process.platform==='darwin'?'Meta':'Control');const WIN=mod==='Control';
 const browser=await chromium.launch({channel:'chrome',headless:true});const all=[];
@@ -7,8 +7,8 @@ for(const [loc,dark] of [['en-US',false],['zh-CN',true]]){const zh=loc==='zh-CN'
   await page.evaluate(()=>{window.__sample=async()=>({text:'ok'})});
   await page.click('#stop .ib:last-child');await sleep(300);
   const chips=await page.locator('.gsw .chip').evaluateAll(a=>a.map(e=>(e.getAttribute('aria-label')||e.innerText).trim()));
-  ok(JSON.stringify(chips)===JSON.stringify([T('Start transcribing','开始转录'),T('Ask AI','万事问 AI'),T('Database','数据库'),T('Form','表单'),T('Templates','模板'),T('More','更多')]),loc+' chip row = Notion: '+chips.join(' · '));
-  ok(await page.locator('.gsw .chip.off').count()===2,loc+' Start transcribing and Form disabled with reason');
+  ok(JSON.stringify(chips)===JSON.stringify([T('Start transcribing','开始转录'),T('Ask AI','万事问 AI'),T('Database','数据库'),T('Templates','模板'),T('More','更多')]),loc+' chip row = Notion: '+chips.join(' · '));
+  ok(await page.locator('.gsw .chip.off').count()===1,loc+' only Start transcribing disabled (no microphone)');
   // mouse: … → Meeting notes
   await page.locator('.gsw .chip.more').click();await sleep(200);
   const items=await page.locator('.pop [role=menuitem] .ml').evaluateAll(a=>a.map(e=>e.firstChild.textContent.trim()));

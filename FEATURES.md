@@ -2,9 +2,9 @@
 
 Target: Notion (web and desktop), single user. Sources: Mobbin `web/0032_notion-web-*` (602 screens, 146 named flows; flow names quoted below), the owner's signed-in Notion web and desktop apps observed on 2026-11-30 (layout only; newer than Mobbin and wins where they differ), Notion's help centre (keyboard and Markdown shortcuts, "Export all workspace content", zh-CN pages for Chinese terms). Migration tier **C** (export package).
 
-**Split rule (owner, final, 2026-11-30):** 100% of Notion's layout; "many users + frequent" controls run as code, everything else is carried out by AI behind the same control (quadrant method, below); cloud features get a local equivalent; only server/other-people features are NO (shown disabled with a reason); plus a first-level "Ask AI" chat button in the page top bar.
+**Split rule (owner, final, 2026-11-30):** 100% of Notion's layout; "many users + frequent" controls run as code, everything else is carried out by AI behind the same control (quadrant method, below); cloud features get a local equivalent; server/other-people features are REMOVED from the interface (owner rule 2026-11-30); plus a first-level "Ask AI" chat button in the page top bar.
 
-Implementations: **CODE** hand-built · **AI** a prepared Ask AI request through the tools (one undo step, verified summary, honest failure) · **LOCAL** on-device equivalent in the same slot · **NO** shown disabled with a one-line reason.
+Implementations: **CODE** hand-built · **AI** a prepared Ask AI request through the tools (one undo step, verified summary, honest failure) · **LOCAL** on-device equivalent in the same slot · **REMOVED** needs the network, a server or other people, so it is not in the interface at all (owner rule 2026-11-30; the row stays so the inventory still covers 100% of Notion).
 
 Ask AI tools: `search`, `read_page`, `read_database`, `apply` (typed op batch: `create_page`, `set_page`, `trash_page`, `restore_page`, `duplicate_page`, `append`, `insert`, `set_content`, `update_block`, `update_blocks`, `delete_blocks`, `move_blocks`, `sort_blocks`, `replace_text`, `create_database`, `add_property`, `update_property`, `delete_property`, `add_rows`, `update_rows`, `delete_rows`, `add_view`, `update_view`, `delete_view`). One request = one undo step; the change summary is computed from the ops that returned ok (inline: from a before/after diff of the page), never from Claude's words.
 
@@ -25,7 +25,7 @@ Evidence for the list: Notion's starter page ("Get going in just a few steps": p
 
 ## Control inventory (one row per Notion control, same place and order)
 
-Rule (owner, final, 2026-11-30): 100% of the layout; commonly used features run as code, uncommonly used ones are carried out by AI behind the same control; plus a first-level chat button. "Commonly used" is decided by the **quadrant method**: users (many / few) × frequency (frequent / occasional). Only **many + frequent** is CODE; the other quadrants are AI. **Filter first:** what AI cannot do is CODE regardless (continuous manipulation and typing, pickers you must see, exact file output, live modes). Controls that were already hand-built stay CODE ("kept"). Cloud features get a LOCAL equivalent; only server / other-people features are NO (shown disabled, reason on hover).
+Rule (owner, final, 2026-11-30): 100% of the layout; commonly used features run as code, uncommonly used ones are carried out by AI behind the same control; plus a first-level chat button. "Commonly used" is decided by the **quadrant method**: users (many / few) × frequency (frequent / occasional). Only **many + frequent** is CODE; the other quadrants are AI. **Filter first:** what AI cannot do is CODE regardless (continuous manipulation and typing, pickers you must see, exact file output, live modes). Controls that were already hand-built stay CODE ("kept"). Cloud features get a LOCAL equivalent; server / other-people features are REMOVED from the interface (owner rule 2026-11-30), with one REMOVED row each here.
 
 Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2026-11-30), Mobbin `0032_notion-web`. Evidence codes: **D** on the default screen, **X** needs a menu/expanding, **$** paid in Notion, **T1–T8** on a typical-task path (above), **n/doc** times used while making one document. Users: M many / F few. Frequency: Fr frequent / Oc occasional. Quadrant: **MF** many+frequent, **MO** many+occasional, **FF** few+frequent, **FO** few+occasional.
 
@@ -34,9 +34,11 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Tab bar | Back · Forward | M | Fr | D, T4, many/session | MF | CODE |
 | Tab bar | Tabs · + · ⌘T ⌘W ⌘⇧T · Ctrl+Tab · ⌘-click | M | Fr | D (desktop), T4 T5 | MF | CODE |
 | Sidebar top | Close sidebar ⌘\\ | M | Oc | D | MO | CODE (filter: layout toggle, no decision) |
-| Sidebar top | Inbox | M | Oc | D | MO | NO (other people) |
+| Sidebar top | Inbox | M | Oc | D | MO | REMOVED (other people: notifications from others) |
 | Sidebar top | New page (compose) | M | Fr | D, T1, 1/doc | MF | CODE |
 | Sidebar | Search or ask ⌘K | M | Fr | D, T4, several/session | MF | CODE (typing + pick; "Ask AI: …" row → AI) |
+| Search ⌘K | Filter chips: Created by | F | Oc | X | FO | REMOVED (people filter: one author here) |
+| Search ⌘K | Filter chips: In · Filter | F | Oc | X | FO | shown disabled: one workspace, one author (non-network reason, owner to decide) |
 | Sidebar tabs | Home | M | Fr | D | MF | CODE |
 | Sidebar tabs | Chat | M | Oc | D | MO | CODE (kept) → chat is AI |
 | Sidebar tabs | Meetings | F | Oc | D, $ (AI Notetaker) | FO | LOCAL: meeting-notes pages; recording NO |
@@ -44,23 +46,23 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Home tab | New chat ⌘J | M | Oc | D, T6 | MO | AI (full-page chat) |
 | Home tab | Library | M | Oc | D, T4 | MO | CODE (kept) |
 | Home tab | Upcoming events | M | Oc | D | MO | LOCAL: dated rows from your databases |
-| Home tab | Shared · Start collaborating | M | Oc | D | MO | NO (other people) |
+| Home tab | Shared · Start collaborating | M | Oc | D | MO | REMOVED (other people) |
 | Home tab | Favorites · Private tree · Add new · row "+" · drag | M | Fr | D, T1 T5, dozens/session | MF | CODE |
 | Chat tab | New chat · history | M | Oc | X | MO | AI (history kept on device) |
-| Chat tab | Agents | F | Oc | X, $ | FO | NO (server, background runs) |
+| Chat tab | Agents | F | Oc | X, $ | FO | REMOVED (server, background runs) |
 | Sidebar bottom | Customize sidebar | F | Oc | D | FO | CODE (filter: visible on/off choice) |
-| Workspace menu | Plan line · Upgrade | M | Oc | X | MO | LOCAL "Free · saved on this device" · Upgrade NO |
+| Workspace menu | Plan line · Upgrade | M | Oc | X | MO | LOCAL "Saved on this device" · Upgrade REMOVED (billing) |
 | Workspace menu | Settings | M | Oc | X | MO | CODE (filter: pickers) |
-| Workspace menu | Invite members · Add account · Log out | M | Oc | X | MO | NO (people / no accounts) |
+| Workspace menu | Invite members · Add account · Log out | M | Oc | X | MO | REMOVED (other people / accounts) |
 | Workspace menu | New workspace | F | Oc | X | FO | LOCAL: backup + restore another |
-| Help | Documentation · Get support · What's new? | F | Oc | D icon, X | FO | LOCAL Welcome page · NO · NO |
+| Help | Documentation · Get support · What's new? | F | Oc | D icon, X | FO | LOCAL Welcome page · Get support and What's new? REMOVED (server) |
 | Apps grid | Library · Trash | M | Oc | X, T5 | MO | CODE (kept) |
 | Apps grid | AI Meeting Notes · Skills · Marketplace | F | Oc | X, $ | FO | LOCAL: Meetings tab · custom instructions · templates |
 | Apps grid | My Tasks | F | Oc | X | FO | AI: lists open to-dos and tasks with links |
 | Sidebar row … | Add to Favorites · Duplicate · Rename · Move to · Move to Trash | M | Fr | X, T5 | MF | CODE |
-| Sidebar row … | Available offline | F | Oc | X | FO | LOCAL: always on (disabled switch, "already on this device") |
+| Sidebar row … | Available offline | F | Oc | X | FO | REMOVED (offline caching of cloud pages; everything is local) |
 | Sidebar row … | Copy link | M | Oc | X | MO | LOCAL: in-app link |
-| Sidebar row … | Turn into wiki | F | Oc | X, $ | FO | NO (team feature) |
+| Sidebar row … | Turn into wiki | F | Oc | X, $ | FO | REMOVED (team feature) |
 | Sidebar row … | Open in new tab · new window · side peek | F | Oc | X | FO | CODE (kept; window/peek → new tab / page) |
 | Page top bar | Breadcrumb (current = rename popover) | M | Fr | D, T5 | MF | CODE |
 | Page top bar | 🔒 Private ▾ | M | Oc | D | MO | LOCAL: "stored on this computer", export, backup |
@@ -69,18 +71,18 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Page top bar | ☆ Favorite · Edited … | M | Fr | D, T5 | MF | CODE |
 | Page top bar | … (Actions) | M | Fr | D | MF | CODE (menu) |
 | Page hover | Add icon · Add cover | M | Oc | D on hover, T1, 1/doc | MO | CODE (filter: pickers) |
-| Page hover | Add comment | M | Oc | D on hover | MO | NO (other people; shown disabled) |
+| Page hover | Add comment | M | Oc | D on hover | MO | REMOVED (other people) |
 | Page … | Copy link | M | Oc | X | MO | LOCAL: in-app link `[Title](page:id)` |
 | Page … | Copy page contents · Duplicate · Move to | M | Oc | X, T5 T7 | MO | CODE (kept) |
 | Page … | Version history | F | Oc | X, $ (long history) | FO | CODE (kept; local snapshots) |
-| Page … | Updates & analytics · Suggest edits · Notify me · Comments | M | Oc | X | MO | NO (other people) |
-| Page … | Available offline | F | Oc | X | FO | LOCAL (always on) |
+| Page … | Updates & analytics · Suggest edits · Notify me · Comments | M | Oc | X | MO | REMOVED (other people) |
+| Page … | Available offline | F | Oc | X | FO | REMOVED (offline caching of cloud pages; everything is local) |
 | Page … | Appearance & layout ▸ font · small text · full width | F | Oc | X | FO | CODE (filter: visible choices) |
 | Page … | Use with AI ▸ Ask about page · Summarize · Translate | F | Oc | X, T6 | FO | AI |
 | Page … | Lock page · Move to Trash | M | Oc | X, T5 | MO | CODE (kept) |
 | Page … | More ▸ Copy page name · Export · Import · Undo · Redo | M | Oc | X, T8 | MO | CODE (filter: exact files; kept) |
 | Page … | Footer: words · last edited | M | Oc | X | MO | CODE (kept) |
-| Empty page | Get started with: Start transcribing · Ask AI · Database · Form · Templates · … (Notion desktop order) | M | Oc | D on new pages, T1 T3 T6 | MO | NO (Start transcribing, shown disabled: no microphone) · AI · CODE (kept) · NO (Form, shown disabled) · CODE (kept) · "…" menu: Meeting notes LOCAL, Import CODE |
+| Empty page | Get started with: Start transcribing · Ask AI · Database · Form · Templates · … (Notion desktop order) | M | Oc | D on new pages, T1 T3 T6 | MO | Start transcribing shown disabled (no microphone; non-network) · AI · CODE (kept) · Form REMOVED (answers from other people) · CODE (kept) · "…" menu: Meeting notes LOCAL, Import CODE |
 | Editor | Typing, Enter, Backspace, Markdown shortcuts, ⋮⋮ drag, "+", Tab, ⌘Z | M | Fr | D, T1 T2, hundreds/doc | MF | CODE |
 | Editor | Copy · Cut · Paste blocks (and Markdown / HTML paste) *(added to quadrant one by QA 2026-11-30)* | M | Fr | T1 T5, many/doc | MF | CODE |
 | Editor | To-do checkbox click · ⌘Enter *(added by QA)* | M | Fr | D, T2 | MF | CODE |
@@ -95,18 +97,18 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Turn into | 2 · 3 · 4 · 5 columns | F | Oc | X | FO | CODE (filter: layout): selected blocks go into the first column, one undo step |
 | Selection card | A (colour) · B · I · U · Tx (clear) | M | Fr | D on selection, T1 | MF | CODE |
 | Selection card | Link · Strikethrough · Code · Equation · … | M | Fr | D on selection, T1 | MF | CODE (equation → inline code LOCAL) |
-| Selection card | Comment (with its label) · Add reaction · Suggest edits | M | Oc | D on selection | MO | NO (other people; shown disabled) |
+| Selection card | Comment (with its label) · Add reaction · Suggest edits | M | Oc | D on selection | MO | REMOVED (other people; the whole row) |
 | Selection card | Skills: Improve writing · Proofread · Explain · Reformat · Shorter · Longer · Simplify · Translate › · Change tone › | M | Oc | D on selection, T6 | MO | AI (inline draft + review) |
 | Selection card | Edit with AI (pinned) | M | Oc | D on selection, T6 | MO | AI: inline bar under the block |
 | Block actions | Search actions… · block type header | M | Oc | X | MO | CODE (kept) |
 | Block actions | Turn into › · Color › · Duplicate · Move to · Delete | M | Fr | X, T1 T2, several/doc | MF | CODE |
 | Block actions | Copy link to block | F | Oc | X | FO | LOCAL: page link |
-| Block actions | Comment · Suggest edits | M | Oc | X | MO | NO (other people) |
+| Block actions | Comment · Suggest edits | M | Oc | X | MO | REMOVED (other people) |
 | Block actions | Ask AI ⌘J · Skills › | M | Oc | X, T6 | MO | AI |
 | Block actions | Footer: last edited · words, characters | M | Oc | X | MO | CODE (kept) |
 | Slash: Suggested | Ask AI | M | Oc | X (`/`), T6 | MO | AI |
 | Slash: Suggested | AI Notetaker | F | Oc | X, $ | FO | LOCAL: inserts meeting notes |
-| Slash: Suggested | HTML | F | Oc | X | FO | NO (live embeds can't run here) |
+| Slash: Suggested | HTML | F | Oc | X | FO | REMOVED (live embeds load from the network) |
 | Slash: Basic | Text · H1 · H2 · H3 · Bulleted · Numbered · To-do · Toggle · Page · Callout · Quote · Table · Divider · Link to page | M | Fr | X (`/`) + Markdown, T1 T2, dozens/doc | MF | CODE |
 | Slash: Basic | Heading 4 | F | Oc | X | FO | LOCAL: Heading 3 |
 | Slash: Media | Image · Code · File | M | Oc | X, T1 | MO | CODE (filter: file pickers; kept) |
@@ -114,9 +116,9 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Slash: Media | Web bookmark | F | Oc | X | FO | LOCAL: link |
 | Slash: Database | Table · Board · Gallery · List · Calendar view | M | Oc | X, T3 | MO | CODE (kept) |
 | Slash: Database | Feed · Dashboard · Timeline view | F | Oc | X | FO | LOCAL: List · Board · Calendar |
-| Slash: Database | Map view | F | Oc | X | FO | NO (map server) |
+| Slash: Database | Map view | F | Oc | X | FO | REMOVED (map server) |
 | Slash: Database | Vertical / Horizontal bar · Line · Donut · Number chart | F | Oc | X, $ | FO | LOCAL: Board grouped (counts) |
-| Slash: Database | Form | F | Oc | X | FO | NO (answers from other people) |
+| Slash: Database | Form | F | Oc | X | FO | REMOVED (answers from other people) |
 | Slash: Database | Database - Inline · Full page · Linked view | M | Oc | X, T3 | MO | CODE (kept; linked → link to page) |
 | Inline database | Default title "New database" | M | Oc | X, T3 | MO | CODE |
 | New database card | Side card docked at the right (not a dialog) | M | Oc | X, T3 | MO | CODE |
@@ -130,11 +132,11 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Slash: Advanced | Synced block | F | Oc | X | FO | LOCAL: link to the source page |
 | Slash: Advanced | 2 · 3 · 4 · 5 columns | F | Oc | X | FO | CODE (kept) |
 | Slash: Advanced | AI Notetaker · AI Block | F | Oc | X | FO | LOCAL template · AI inline bar |
-| Slash: Inline | Mention a person | F | Oc | X | FO | NO (other people) |
+| Slash: Inline | Mention a person | F | Oc | X | FO | REMOVED (other people) |
 | Slash: Inline | Mention a page · Date or reminder · Emoji | M | Oc | X (`@`), T1 | MO | CODE (kept; pickers) |
 | Slash: Inline | Inline equation | F | Oc | X | FO | LOCAL: inline code |
 | Slash: Embeds | Embed | F | Oc | X | FO | LOCAL: keeps the link |
-| Slash: Embeds | HTML · Google Drive · Tweet · GitHub Gist · Google Maps · Figma · Abstract · Invision · Mixpanel · Framer · Whimsical · Miro · Sketch · CodePen · Replit · Hex · Deepnote · Slack · Trello · Pitch · OneDrive · Dropbox | F | Oc | X | FO | NO (load from their servers) |
+| Slash: Embeds | HTML · Google Drive · Tweet · GitHub Gist · Google Maps · Figma · Abstract · Invision · Mixpanel · Framer · Whimsical · Miro · Sketch · CodePen · Replit · Hex · Deepnote · Slack · Trello · Pitch · OneDrive · Dropbox | F | Oc | X | FO | REMOVED (third-party embeds load from their servers; the local "Embed" row keeps a link) |
 | Slash menu | Preview card at the right | M | Oc | X | MO | CODE (filter: something you must see; our own icon art + description) |
 | Slash menu | "Type to search" placeholder in the line right after "/" (as in Notion) · single-line rows · "Close menu  esc" footer | M | Fr | X (`/`), T1, dozens/doc | MF | CODE |
 | Database toolbar | View tabs · Filter · Sort · Search · New ▾ | M | Fr | D on db, T3 | MF | CODE |
@@ -158,7 +160,7 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | View settings | View name · Layout › · Property visibility › · Filter › · Sort › · Group › | M | Oc | X, T3 | MO | CODE (kept; layout picker) |
 | Layout | Table · Board · Calendar · List · Gallery | M | Oc | X, T3 | MO | CODE |
 | Layout | Timeline · Chart · Feed | F | Oc | X, $ (chart) | FO | LOCAL: Calendar · Board · List |
-| Layout | Map | F | Oc | X | FO | NO (map server) |
+| Layout | Map | F | Oc | X | FO | REMOVED (map server) |
 | Layout | Switches (data source title, vertical lines, page icon, wrap), Open pages in (Side / Center peek / Full page), Load limit (10/25/50/100/All + Load more) | F | Oc | X | FO | CODE (filter: display choices) |
 | View settings | Conditional color › | F | Oc | X, $ | FO | LOCAL: option colours |
 | View settings | Copy link to view | F | Oc | X | FO | LOCAL: in-app link |
@@ -168,12 +170,13 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Settings: Account | Profile · Preferences (theme, language, week start, open on start) | M | Oc | X | MO | CODE (filter: pickers) / LOCAL profile |
 | Settings: Preferences | Input options: Use Enter to add a new line (Enter = new line, Cmd/Ctrl+Enter = send, in the AI chat and the New database card) | F | Oc | X | FO | CODE (filter: a visible choice) |
 | Settings: Preferences | Date format: Full date · Relative · Month/Day/Year · Day/Month/Year · Year/Month/Day (properties, mentions, calendars) | F | Oc | X | FO | CODE (filter: a visible choice) |
-| Settings: Account | Notifications · Mail & Calendar | M | Oc | X | MO | NO (shown disabled) |
+| Settings: Account | Notifications · Mail & Calendar | M | Oc | X | MO | REMOVED (other people / online service) |
 | Settings: Workspace | General (name, storage, backup, restore, export) · Sidebar · Import | M | Oc | X, T8 | MO | CODE (filter: exact files) |
-| Settings: Workspace | People | M | Oc | X | MO | NO |
+| Settings: Workspace | People | M | Oc | X | MO | REMOVED (other people) |
 | Settings: Features | Notion AI (→ "Ask AI": status, custom instructions, Space-for-AI, clear chats) | F | Oc | X | FO | CODE (kept settings) |
-| Settings: Features | Meeting notes · Connections · Notion MCP · Public pages · Emoji · Developer | F | Oc | X | FO | NO (shown disabled with reason) |
-| Settings: Admin / Billing | Teamspaces · Upgrade plan | F | Oc | X, $ | FO | NO |
+| Settings: Features | Meeting notes | F | Oc | X | FO | shown disabled: recording needs a microphone (non-network reason, owner to decide) |
+| Settings: Features | Connections · Notion MCP · Public pages · Emoji (custom, team) · Developer | F | Oc | X | FO | REMOVED (online services / other people) |
+| Settings: Admin / Billing | Teamspaces · Upgrade plan | F | Oc | X, $ | FO | REMOVED (other people / billing); the Admin and Access & billing sections are gone |
 
 Previously "not built" rows were closed on 2026-11-30 (round 2). Still unverified (not captured live): the exact Skills list beyond the first four, the contents of Appearance & layout / Use with AI / More, and the remaining property types; Chinese strings follow the zh-CN help centre where verified (glossary below).
 
@@ -188,22 +191,22 @@ What Notion shows on each everyday screen, and what this app shows in the same p
 | **Launch, new user** | Opens a private starter page ("Welcome to Notion" / "Get Started"): wave emoji, callout intro, "Get going in just a few steps" checklist (pages, blocks, slash menu, databases, AI), resources | Opens an original starter page "Welcome to Notion AI Alt": 👋, callout intro (says it is saved on this device), "Get going in a few steps" to-do checklist with an explanation under each step (Make a page, Build with blocks, Type `/`, Track things in a database, Ask AI, Bring your Notion pages), "Good to know". Own wording. No modal over it. Tab bar = Home + the starter page |
 | **Launch, returning user** | Desktop: last session's tabs. Web: Settings → Preferences → "Open on start: Last visited page" | Same: last session's tabs, landing on the last visited page; Settings → Preferences → Open on start: Last visited page / Home |
 | Desktop tab bar | Back / forward, page tabs with ×, "+", ⌘T, ⌘W, ⌘⇧T reopen, Ctrl+Tab next tab, ⌘-click opens in new tab | Same (⌘T/⌘W are taken by the browser when not installed; buttons and Ctrl+Tab always work) |
-| Sidebar top | Close sidebar · Inbox · New page (compose); "Search or ask ⌘K" | Close sidebar · New page; "Search or ask ⌘K". Inbox: NO (no other people) |
-| Sidebar tabs | Home · Chat · Meetings tabs that swap the sidebar | Home · Chat. Meetings: NO (needs audio capture) |
+| Sidebar top | Close sidebar · Inbox · New page (compose); "Search or ask ⌘K" | Close sidebar · New page; "Search or ask ⌘K". Inbox: REMOVED (other people) |
+| Sidebar tabs | Home · Chat · Meetings tabs that swap the sidebar | Home · Chat · Meetings (meeting-notes pages; recording not available) |
 | Sidebar, Home tab | New page (menu: Page · Chat · AI Notetaker · Database) · New chat ⌘J · Library · Upcoming events (connect calendar) · Shared (start collaborating) · Favorites · Private tree + Add new | New page (menu: Page · Chat · Meeting notes · Database) · New chat ⌘J · Library · Upcoming events (local: dated rows from your databases, next 14 days) · Favorites · Private tree + Add new. Shared: not shown (no other people) |
-| Sidebar, Chat tab | New chat · Agents · chat history | New chat · Recent chats (kept on this device). Agents: NO |
-| Sidebar bottom | Workspace switcher ("Y YQ ▾": plan, Settings, Invite, Add account, Log out) · Help · apps grid (Library · AI Meeting Notes · Skills · My Tasks · Marketplace · Trash) | Workspace switcher (local profile initial + workspace name ▾: "Saved on this device", Settings, Rename, Download backup, Restore, Import) · Help (keyboard shortcuts) · apps grid (Library · Templates · Import · Trash) |
+| Sidebar, Chat tab | New chat · Agents · chat history | New chat · Recent chats (kept on this device). Agents: REMOVED (server) |
+| Sidebar bottom | Workspace switcher ("Y YQ ▾": plan, Settings, Invite, Add account, Log out) · Help · apps grid (Library · AI Meeting Notes · Skills · My Tasks · Marketplace · Trash) | Workspace switcher (local profile initial + workspace name ▾: "Saved on this device", Settings, Rename workspace, New workspace (backup/restore), Download backup, Restore, Import; Upgrade/Invite/Add account/Log out REMOVED) · Help (Keyboard shortcuts, Documentation = Welcome page; Get support/What's new? REMOVED) · apps grid (Library · AI Meeting Notes · Skills · My Tasks · Marketplace · Trash) |
 | **Home** | "Good morning/afternoon/evening", Recently visited cards, Upcoming events, Learn / featured templates | Greeting by time of day (+ your preferred name), Recently visited cards, Upcoming events (local dates), Featured templates (4 original), Get started chips (New page, New database, New chat, Bring your Notion data) |
 | **Main page** | Top bar: breadcrumb · "🔒 Private ▾" · "Edited …" · Share · Copy link · ☆ · …; icon, cover, title, blocks; AI button bottom-right | Same; "Private ▾" says the page is stored on this computer; Share = export/copy menu; Copy link icon (copies an in-app link); then the first-level Ask AI button |
-| Page Actions (…) menu | Copy link · Copy page contents · Duplicate · Move to · Version history · Updates & analytics · Appearance & layout · Use with AI · Suggest edits · Notify me · Comments · Lock page · Move to Trash · More; footer words + last edited | Copy link · Copy page name · Copy page contents · Duplicate · Move to · Version history · Appearance & layout ▸ (Default/Serif/Mono, Small text, Full width) · Use with AI ▸ (Ask AI about this page, Translate) · Lock page · Move to Trash · Export ▸ · More ▸ (Undo, Redo, Import); footer words + last edited. Updates & analytics, Suggest edits, Notify me, Comments: not shown |
-| **Empty new page** | Title "New page"; "Get started with: Start transcribing · Ask AI · Database · Form · Templates · …" | Same row and order: Start transcribing (disabled: no microphone) · Ask AI · Database · Form (disabled: needs other people) · Templates · "…" (Meeting notes, Import). The row goes away once the page has content |
+| Page Actions (…) menu | Copy link · Copy page contents · Duplicate · Move to · Version history · Updates & analytics · Appearance & layout · Use with AI · Suggest edits · Notify me · Comments · Lock page · Move to Trash · More; footer words + last edited | Search actions… · Copy link · Copy page contents · Duplicate · Move to · Version history · Appearance & layout ▸ · Use with AI ▸ · Lock page · Move to Trash · More ▸; footer words + last edited. Updates & analytics, Suggest edits, Notify me, Comments, Available offline: REMOVED (networked) |
+| **Empty new page** | Title "New page"; "Get started with: Start transcribing · Ask AI · Database · Form · Templates · …" | Start transcribing (disabled: no microphone) · Ask AI · Database · Templates · "…" (Meeting notes, Import). Form REMOVED (networked). The row goes away once the page has content |
 | Empty block | "Press / to insert blocks" (Space-for-AI is no longer default) | Same text; Space-for-AI is a setting, off by default |
 | Slash menu | Suggested · Basic blocks (Text, H1–H3, Bulleted, Numbered, To-do, Toggle, Page, Callout, Quote, Table, Divider, Link to page) · Media (Image, Code …) · Database views · … with Markdown hints at the right | Same groups and order with hints; Suggested holds Ask AI; Video/Audio/File/Web bookmark/HTML: NO |
 | **New-item flow** | New page menu; templates; New database | Same |
-| **Search ⌘K** | One box "Search or ask a question in …"; filter chips Title only · Created by · In · Filter; recents first grouped by Today/Yesterday/Past 7 days…; preview on the right; "⌘↵ Open in new tab"; ask AI | Same box and placeholder; Title only chip; recents first grouped by day with parent path; preview pane (≥900px); ⌘↵ opens in new tab; actions; "Ask AI: …" (first when nothing matches). Created by / In / Filter: shown disabled (one author, one workspace) |
+| **Search ⌘K** | One box "Search or ask a question in …"; filter chips Title only · Created by · In · Filter; recents first grouped by Today/Yesterday/Past 7 days…; preview on the right; "⌘↵ Open in new tab"; ask AI | Same box and placeholder; Title only chip; recents first grouped by day with parent path; preview pane (≥900px); ⌘↵ opens in new tab; actions; "Ask AI: …" (first when nothing matches). Created by: REMOVED (people filter); In / Filter: shown disabled (one workspace; non-network reason) |
 | Library | Tabs Recents · Favorites · Shared · Private · AI Meeting Notes · Skills; table Page name · Created by · Source · Last edited · Last visited; New page | Tabs Recents · Favorites · Private · Databases; table Page name · Created by (your profile) · Location · Last edited time · Last visited time; New page |
 | **New chat (full page)** | AI mark, "How can I help you today?", composer "Ask Notion AI", chips Slides · Spreadsheets · Research · Visualize | Own AI mark, "How can I help you today?", composer "Ask AI", chips Draft a page · Database · Research · Summarize, small "Claude" attribution |
-| **Settings** | Left list: Account (name, Preferences, Notifications, Mail & Calendar) · Workspace (General, People, Sidebar, Import) · Features (Notion AI, Meeting notes, Connections, MCP, Public pages, Emoji, Developer) · Admin · Billing. Preferences: Appearance, Input options, Language & time, Desktop app (Open on start), Privacy | Left list: Account (Profile = preferred name, Preferences) · Workspace (General = name, storage "Saved on this device", backup, restore, export; Import) · Features (Ask AI: Claude status, Space-for-AI switch, clear chats). Preferences: Theme, Language (Same as browser / English / 简体中文), Start week on Monday, Open on start, Keyboard shortcuts. The rest is cloud-only |
+| **Settings** | Left list: Account (name, Preferences, Notifications, Mail & Calendar) · Workspace (General, People, Sidebar, Import) · Features (Notion AI, Meeting notes, Connections, MCP, Public pages, Emoji, Developer) · Admin · Billing. Preferences: Appearance, Input options, Language & time, Desktop app (Open on start), Privacy | Left list: Account (Profile = preferred name, Preferences) · Workspace (General = name, storage "Saved on this device", backup, restore, export; Sidebar; Import) · Features (Ask AI: Claude status, custom instructions, Space-for-AI switch, clear chats; Meeting notes shown disabled: no microphone). Preferences: Theme, Input options, Language, Start week on Monday, Date format, Open on start, Keyboard shortcuts. Notifications, Mail & Calendar, People, Connections, Notion MCP, Public pages, Emoji, Developer, Admin/Teamspaces, Access & billing: REMOVED (networked) |
 | Trash | Sidebar/apps → Trash dialog with search, restore, delete forever | Apps grid → Trash dialog, same actions + Empty Trash |
 | Database toolbar | View tabs, filter, sort, automations, AI autofill ✦, search, settings, blue New ▾ | Same; Automations ⚡ opens Ask AI ("do this now"), nothing runs in the background |
 
@@ -306,7 +309,7 @@ The control inventory above is authoritative; this older table groups the same f
 | New page menu (Page · Chat · AI Notetaker · Database) | Sidebar "New page" | T1 T3 T7 | CODE (Meeting notes instead of AI Notetaker) |
 | Upcoming events | Sidebar Home tab, Home | T3 T4 | LOCAL: dated rows from your databases (calendar connection: NO) |
 | Search or ask ⌘K / ⌘P, recents first, Title only, preview, ⌘↵ new tab | Sidebar box, ⌘K | T4 T6 | CODE |
-| Search filters Created by / In / date | ⌘K filter chips | T4 | AI (`search`, `read_page`); Created by: NO (one author) |
+| Search filters Created by / In / date | ⌘K filter chips | T4 | AI (`search`, `read_page`); Created by: REMOVED (people filter) |
 | Home: greeting, Recently visited, Upcoming events, templates | Sidebar → Home | T4 | CODE |
 | Library: Recents / Favorites / Private tabs, table | Sidebar → Library | T4 | CODE (Shared tab: NO) |
 | Back / forward ⌘[ ⌘] | Tab bar, History menu | T4 | CODE |
@@ -316,16 +319,16 @@ The control inventory above is authoritative; this older table groups the same f
 | Apps grid (Library · AI Meeting Notes · Skills · My Tasks · Marketplace · Trash) | Sidebar bottom | T4 T5 | CODE: Library · Templates · Import · Trash; My Tasks → Local: filter a database view; Skills / Marketplace: NO |
 | Help menu | Sidebar bottom "?" | — | LOCAL: keyboard shortcuts sheet |
 | Multiple workspaces | Workspace switcher | — | LOCAL: backup one workspace, restore another |
-| Teamspaces, Shared section | Sidebar | — | NO: other people |
-| Inbox, notifications | Sidebar top | — | NO: other people |
-| Accounts, log in / out | Workspace switcher | — | NO: no server (local profile name instead) |
+| Teamspaces, Shared section | Sidebar | — | REMOVED: other people |
+| Inbox, notifications | Sidebar top | — | REMOVED: other people |
+| Accounts, log in / out | Workspace switcher | — | REMOVED: no server (local profile name instead) |
 
 ### Pages
 
 | Feature | Where in Notion | Tasks | Decision |
 |---|---|---|---|
 | Create page ⌘N, title, placeholder "New page" | Sidebar, ⌘N | T1 | CODE |
-| Empty page "Get started with" chips | Empty page | T1 T3 T6 T7 | CODE: Start transcribing (NO, disabled) · Ask AI · Database · Form (NO, disabled) · Templates · "…" → Meeting notes, Import |
+| Empty page "Get started with" chips | Empty page | T1 T3 T6 T7 | CODE: Start transcribing (disabled, no microphone) · Ask AI · Database · Templates · "…" → Meeting notes, Import; Form REMOVED |
 | Emoji icon (random / pick / remove) | Above title | T1 | CODE |
 | Cover (colours, gradients, upload, remove) | Above title | T1 | CODE (Notion's gallery photos: Local: gradients + your own image; "Generate" cover: Local: same) |
 | Sub-pages (/page, "+", @ new page) | Editor, sidebar | T1 T5 | CODE |
@@ -342,11 +345,11 @@ The control inventory above is authoritative; this older table groups the same f
 | Move to Trash, restore, delete forever, empty Trash | … menu, Trash | T5 | CODE |
 | Word count, last edited | … menu footer | T1 | CODE |
 | Export page Markdown / HTML / PDF | … menu | T8 | CODE |
-| Updates & analytics, Suggest edits, Notify me, Comments | … menu | — | NO: other people |
-| Turn into wiki, verification | … menu | — | NO: team feature |
+| Updates & analytics, Suggest edits, Notify me, Comments | … menu | — | REMOVED: other people |
+| Turn into wiki, verification | … menu | — | REMOVED: team feature |
 | Present mode | View menu | — | LOCAL: Full width + close sidebar (⌘\\) |
-| Publish to web, site settings | Share → Publish | — | NO: needs a server |
-| Invite, guests, permissions | Share | — | NO: other people |
+| Publish to web, site settings | Share → Publish | — | REMOVED: needs a server |
+| Invite, guests, permissions | Share | — | REMOVED: other people |
 | Print | Desktop File menu | T8 | LOCAL: Export → PDF |
 
 ### Block editor
@@ -374,7 +377,7 @@ The control inventory above is authoritative; this older table groups the same f
 | Web bookmark, video, audio, HTML embed | `/` Media / Embeds | — | LOCAL: the link stays a link; NO for live embeds (the runtime blocks external content) |
 | Buttons with actions | `/button` | — | AI (the same ops on request) |
 | Tabs block, synced blocks, equation, breadcrumb, table of contents | `/` Advanced | — | AI for table of contents (`insert` link list); Local: toggles for tabs, duplicate for synced, code block for equations, top-bar breadcrumb |
-| Comments, discussions, reactions, suggestions | Block menu | — | NO: other people (AI edits are reviewed in the review bar instead) |
+| Comments, discussions, reactions, suggestions | Block menu | — | REMOVED: other people (AI edits are reviewed in the review bar instead) |
 | Bulk edits: recolour all headings, check all to-dos, find & replace, sort a list | — | T2 | AI (`update_blocks`, `replace_text`, `sort_blocks`) |
 
 ### Databases
@@ -422,7 +425,7 @@ The control inventory above is authoritative; this older table groups the same f
 | Custom instructions / personalization | AI settings | T6 | CODE: Settings → Ask AI → Custom instructions (saved on this device) |
 | Voice input | Chat composer | T6 | LOCAL: the OS dictation key works in every field |
 | AI meeting notes, transcription | Meetings, New page menu | T7 | LOCAL: Meeting notes template + AI summary; recording/transcription: NO (no audio capture in the runtime) |
-| Agents, connectors, triggers, Notion MCP | Chat tab, Settings | — | NO: need a server and background runs |
+| Agents, connectors, triggers, Notion MCP | Chat tab, Settings | — | REMOVED: need a server and background runs |
 | Slides / spreadsheets / visualize from chat | New chat chips | T6 | LOCAL: outline page or database drafted by AI |
 | Long tail (bulk edits, reorganise, rename, sort lists, recolour, convert lists to databases, add views, fill properties, move pages) | — | T2 T3 T5 | AI (op list above) |
 
@@ -442,18 +445,20 @@ The control inventory above is authoritative; this older table groups the same f
 | Import PDF | Settings → Import | T8 | LOCAL: paste the PDF's text (Markdown paste keeps headings and lists) |
 | Export all workspace content (Markdown & CSV zip) | Settings → General | T8 | CODE |
 | Backup / restore whole workspace | — | T8 | CODE |
-| People, groups, billing, trials, notifications, public pages, connections, emoji, developer, teamspaces | Settings | — | NO: server or other people |
-| Sync across devices | — | — | NO: needs a server (Local: backup zip to move) |
-| Notion Mail, Calendar, Marketplace | Apps | — | NO: separate server products |
+| People, groups, billing, trials, notifications, public pages, connections, emoji, developer, teamspaces | Settings | — | REMOVED: server or other people |
+| Sync across devices | — | — | REMOVED: needs a server (Local: backup zip to move) |
+| Notion Mail, Calendar, Marketplace | Apps | — | REMOVED: separate server products |
 
 ## Counts
 
-Control inventory: 143 rows (some rows group several controls of the same kind).
+Control inventory: 146 rows (some rows group several controls of the same kind).
 
-- By quadrant: **MF 24**, **MO 52**, **FF 0**, **FO 66**, other 1 (the first-level chat button).
-- By implementation (first word): **CODE 69**, **LOCAL 34**, **AI 21**, **NO 19**.
+- By quadrant: **MF 24**, **MO 52**, **FF 0**, **FO 69**, other 1 (the first-level chat button).
+- By implementation (first word): **CODE 69**, **LOCAL 32**, **AI 20**, **REMOVED 22**, shown disabled for a non-network reason 3 (Start transcribing chip and Settings → Meeting notes: no microphone; ⌘K In · Filter: one workspace).
 - Rows marked "not built": **0**.
-- Every NO row needs a server or other people. CODE rows outside MF are either forced by the filter (pickers, display choices, typing, exact files) or were already hand-built (kept).
+- Every REMOVED row needs the network, a server or other people (owner rule 2026-11-30: removed from the interface, not shown disabled). CODE rows outside MF are either forced by the filter (pickers, display choices, typing, exact files) or were already hand-built (kept).
+- Still disabled in the interface for non-network reasons (left for the owner to decide): Start transcribing chip, Settings → Meeting notes (no microphone); ⌘K "In" and "Filter" chips (one workspace, one author); View settings › Conditional color placeholder when no Select/Status exists; AI Autofill when Claude is unavailable.
+- Test: `tests/t15-removed.mjs` opens every surface in en and zh and checks that no removed control, empty settings section or orphaned menu separator exists.
 
 ## Quadrant-one test matrix (independent QA, 2026-11-30)
 

@@ -12,6 +12,9 @@ print('built',OUT.stat().st_size)
 if '--no-i18n' not in sys.argv:
     r=subprocess.run(['python3','$STORE_REPO/data/i18n/apply.py','alt-notion'],capture_output=True,text=True)
     print(r.stdout.strip(),r.stderr.strip()[:500])
+    # maintainer steps (BENCHMARK_GUIDE "After every build"): dock icon art + install prompt
+    for cmd in (['python3','$STORE_REPO/data/icons/apply_dock_icons.py','alt-notion'],['python3','$STORE_REPO/data/apply_install_prompt.py','alt-notion']):
+        r=subprocess.run(cmd,capture_output=True,text=True);print(r.stdout.strip(),r.stderr.strip()[:300])
 app=OUT.read_text()
 stub='''<script>
 window.__saved=[];window.__testSave=(n,b)=>{window.__saved.push({name:n,blob:b})};
