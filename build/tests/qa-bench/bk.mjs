@@ -1,0 +1,15 @@
+import {open,sleep,O} from './qlib.mjs';
+import fs from 'fs';
+const {browser,page,errs}=await open({});
+const ev=(f,a)=>page.evaluate(f,a);
+await page.keyboard.press('Meta+n');await sleep(300);await page.keyboard.type('Cols');await page.keyboard.press('Enter');await page.keyboard.type('left');await page.keyboard.press('Escape');
+await ev(()=>{});await page.keyboard.press('Meta+/');await sleep(300);await page.locator('.pop [role=menuitem]').filter({hasText:'Turn into'}).first().hover();await sleep(300);await page.locator('.pop [role=menuitem]').filter({hasText:'3 columns'}).last().click();await sleep(300);
+await ev(async()=>{window.__saved=[];await backupAll()});await sleep(1500);
+const data=await ev(async()=>{const ab=await window.__saved.at(-1).blob.arrayBuffer();let s='';const u=new Uint8Array(ab);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)});
+fs.writeFileSync(O+'bk.zip',Buffer.from(data,'base64'));
+const ctx2=await browser.newContext({locale:'en-US'});const p2=await ctx2.newPage();await p2.addInitScript(()=>{try{localStorage.setItem('altnotion.ui',JSON.stringify({onboard:true}))}catch{}});
+await p2.goto('file://'+O.replace('qa-bench-notion/','alt-notion/')+'test.html');await p2.waitForFunction(()=>window.__ready===true);
+await p2.click('button[title=Workspace]');await sleep(200);const [fc]=await Promise.all([p2.waitForEvent('filechooser'),p2.locator('.pop [role=menuitem]',{hasText:'Restore from backup'}).click()]);await fc.setFiles(O+'bk.zip');await sleep(800);
+await p2.evaluate(()=>{const b=[...document.querySelectorAll('.modal .mfoot button')].find(x=>/Replace/.test(x.textContent));b&&b.click()});await sleep(1500);
+console.log(await p2.evaluate(()=>{const p=[...P.values()].find(x=>x.title==='Cols');return p?JSON.stringify(p.blocks.map(b=>b.type+(b.children?'['+b.children.length+']':''))):'none'}));
+await browser.close();

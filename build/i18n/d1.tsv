@@ -1,0 +1,331 @@
+A board groups pages by a Select or Status property.	看板按“选择”或“状态”属性给页面分组。
+A board of tasks with status, priority and due dates.	带状态、优先级和截止日期的任务看板。
+A calendar shows pages by a Date property.	日历按“日期”属性显示页面。
+A daily entry with prompts.	每天一篇，带引导问题。
+A home page with sections and sub-pages.	带分区和子页面的首页。
+A simple list grouped by when.	按时间分组的简单清单。
+Actions	操作
+Add a Date property	添加日期属性
+Add a Status property	添加状态属性
+Add a board view by status	按状态添加看板视图
+Add a board view to this database grouped by its status or select property.	给这个数据库添加一个看板视图，按状态或选择属性分组。
+Add a new database to this page.	在本页添加一个新数据库。
+Add a page	添加页面
+Add a page inside	在里面添加页面
+Add a property	添加属性
+Add a simple table.	添加一个简单表格。
+Add a sub-page for each guide with /page.	用 /page 为每篇指南添加子页面。
+Add a view	添加视图
+Add an option and press Enter	输入选项后按回车
+Add block	添加块
+Add cover	添加封面
+Add filter	添加筛选
+Add icon	添加图标
+Add image	添加图片
+Add link	添加链接
+Add link (with text selected)	添加链接（先选中文字）
+Add new	新建
+Add property	添加属性
+Add sort	添加排序
+Add to Favorites	添加到最爱
+Add view	添加视图
+Add your first book	添加第一本书
+Added {n} blocks to {t}	在「{t}」中添加了 {n} 个块
+Added {type} view {n}	添加了{type}视图「{n}」
+Agenda, notes and action items.	议程、记录和待办事项。
+All tasks	全部任务
+Appearance	外观
+April	4月
+Article	文章
+Ascending	升序
+Ask	提问
+Ask Claude	万事问 AI
+Ask Claude (⌘J)	万事问 AI（⌘J）
+Ask Claude about this page	就本页万事问 AI
+Ask Claude on an empty line	在空行上万事问 AI
+Ask Claude to edit this…	让 Claude 修改这段…
+Ask Claude to find, write or organize anything…	让 Claude 查找、撰写或整理任何内容…
+Ask Claude to write anything…	让 Claude 写点什么…
+Ask Claude to write, edit, organize or find…	让 Claude 撰写、修改、整理或查找…
+Ask Claude to:	让 Claude：
+Ask about my workspace	问问我的工作空间
+August	8月
+Author	作者
+Auto	自动
+Back up everything	备份全部内容
+Background color	背景色
+Backspace	退格
+Basic blocks	基础块
+Big section heading.	大号分节标题。
+Block menu	块菜单
+Board	看板
+Board view	看板视图
+Bold	粗体
+Bold / Italic / Underline	粗体 / 斜体 / 下划线
+Book	书
+Books and articles with status and rating.	带状态和评分的书籍与文章。
+Brainstorm a list of 8 concrete ideas related to this page.	围绕本页内容头脑风暴 8 个具体点子。
+Brainstorm ideas	头脑风暴
+Bring back a backup zip made here.	恢复在这里做的备份 zip。
+Bring your Notion data	导入你的 Notion 数据
+Build a database	建一个数据库
+Bulleted list	项目符号列表
+By status	按状态
+Calendar	日历
+Calendar by	日历依据
+Calendar view	日历视图
+Callout	标注
+Can't move a page into itself.	不能把页面移到它自己里面。
+Cancel	取消
+Capture a code snippet.	记录一段代码。
+Capture a quote.	记录一段引用。
+Casual	随意
+Change cover	更换封面
+Change date	更改日期
+Change font	更改字体
+Change icon	更换图标
+Change language	切换语言
+Change layout	更改布局
+Change property type	更改属性类型
+Change tone	更改语气
+Changed {n} blocks in {t}	修改了「{t}」中的 {n} 个块
+Changed {what} of a block in {t}	修改了「{t}」中一个块的{what}
+Changes undone	已撤销更改
+Check / uncheck to-do	勾选 / 取消勾选待办
+Check to-do	勾选待办
+Checkbox	复选框
+Checked	已勾选
+Chinese (Simplified)	简体中文
+Choose Markdown & CSV (or HTML to keep page icons and colors), include subpages, and export.	选择 Markdown & CSV（或 HTML，可保留页面图标和颜色），勾选包含子页面，然后导出。
+Choose a PNG, JPG, GIF or WebP image.	请选择 PNG、JPG、GIF 或 WebP 图片。
+Choose a page	选择页面
+Choose a “Notion AI Alt backup” zip. To bring in a Notion export, use Import instead.	请选择“Notion AI 替代备份”zip。要导入 Notion 导出包，请用“导入”。
+Claude	Claude
+Claude changes your pages directly. Every request is one undo step.	Claude 会直接修改你的页面。每次请求是一步撤销。
+Claude declined this request. Try asking in a different way.	Claude 拒绝了这个请求。换个说法再试试。
+Claude edit	Claude 编辑
+Claude filled {n} rows	Claude 填写了 {n} 行
+Claude is busy or you've reached your usage limit. Wait a little, then try again.	Claude 正忙，或你已达到用量上限。稍等一会再试。
+Claude is still working on the last request.	Claude 还在处理上一个请求。
+Claude is turned off for this app. Turn it on in the app's permissions, then try again.	这个 app 的 Claude 已关闭。请在 app 权限里打开后再试。
+Claude isn't available in this window. Open the app from Claude to use Ask Claude. Everything else works.	这个窗口里用不了 Claude。从 Claude 打开这个 app 才能使用“万事问 AI”，其他功能都能正常用。
+Claude's answer came back in the wrong shape. Nothing was changed. Try again.	Claude 的回答格式不对，没有做任何修改。请重试。
+Claude's answer was cut off. Ask it to continue if something is missing.	Claude 的回答被截断了。如果缺了内容，请让它继续。
+Claude's answer was cut off. You can still keep what's here.	Claude 的回答被截断了。你仍可保留已有部分。
+Claude's changes were undone	已撤销 Claude 的更改
+Claude's edit was applied	已应用 Claude 的修改
+Clear	清除
+Click to add a block below	点击在下方添加块
+Close	关闭
+Close sidebar	关闭侧边栏
+Code	代码
+Code block	代码块
+Collect feedback	收集反馈
+Color	颜色
+Colors	颜色
+Column	列
+Commands menu	命令菜单
+Confident	自信
+Contains	包含
+Continue writing	继续写
+Continue writing after this text in the same voice. Output only the new text.	用同样的口吻接着这段文字往下写，只输出新写的内容。
+Continue writing from where the page leaves off. Write the next paragraph or two in the same voice.	从页面结尾接着往下写，用同样的口吻再写一两段。
+Copied to clipboard	已复制到剪贴板
+Copy link	复制链接
+Copy page contents	复制页面内容
+Copying images and files… {n} of {t}	正在复制图片和文件… {n}/{t}
+Couldn't copy.	复制失败。
+Couldn't import this file	无法导入这个文件
+Couldn't load the PDF tools. Check your connection and try again.	PDF 工具加载失败。请检查网络后重试。
+Couldn't make the PDF. Try exporting HTML instead.	生成 PDF 失败。可以改为导出 HTML。
+Couldn't reach Claude. Check your connection and try again.	连不上 Claude。请检查网络后重试。
+Couldn't restore the backup. Nothing was changed on disk.	备份恢复失败，现有数据没有改动。
+Couldn't save the file. Try again.	文件保存失败，请重试。
+Create	创建
+Create 2 columns of blocks.	创建两栏。
+Create 3 columns of blocks.	创建三栏。
+Create a database to track: 	建一个数据库，用来记录：
+Create a list with numbering.	创建带编号的列表。
+Create a new page with a first draft about: 	新建一个页面，写一份初稿，主题是：
+Create a simple bulleted list.	创建简单的项目符号列表。
+Created page {t}	创建了页面「{t}」
+Created time	创建时间
+Current version	当前版本
+Custom date	自定义日期
+Dark	深色
+Database	数据库
+Database rows	数据库行
+Databases	数据库
+Date	日期
+Day	日
+December	12月
+Default	默认
+Delete	删除
+Delete column	删除列
+Delete filter	删除筛选
+Delete option	删除选项
+Delete permanently	永久删除
+Delete permanently?	永久删除？
+Delete property	删除属性
+Delete row	删除行
+Delete sort	删除排序
+Delete view	删除视图
+Delete, duplicate, and more…	删除、复制等…
+Deleted property {n}	删除了属性「{n}」
+Deleted {n} blocks from {t}	从「{t}」删除了 {n} 个块
+Descending	降序
+Discard	放弃
+Divider	分割线
+Does not contain	不包含
+Done	完成
+Download	下载
+Download backup	下载备份
+Draft a page	起草页面
+Draft a page from a description	根据描述起草页面
+Draft an outline	起草大纲
+Draft an outline with headings and bullet points for this page's topic.	为本页主题起草一份带标题和要点的大纲。
+Drag to move. Click to open menu.	拖动可移动，点击打开菜单。
+Drop the zip you get here. You don't need to unzip it.	把拿到的 zip 拖到这里，不用解压。
+Drop your Notion export zip here	把 Notion 导出的 zip 拖到这里
+Due	截止
+Duplicate	创建副本
+Duplicate block	复制块
+Duplicate page	复制页面
+Duplicate property	复制属性
+Duplicate view	复制视图
+Edit	编辑
+Edit option	编辑选项
+Edit options	编辑选项
+Edit property	编辑属性
+Edit table	编辑表格
+Edited {t}	{t}编辑
+Email	邮箱
+Embed a sub-page inside this page.	在本页内嵌一个子页面。
+Empty	空
+Empty Trash	清空垃圾箱
+Empty Trash?	清空垃圾箱？
+Empty quote	空引用
+End date	结束日期
+Enter	回车
+Esc	Esc
+Escape	Esc
+Everything is in the sidebar under Private. Undo removes the whole import.	所有内容都在侧边栏“私人”下。撤销会移除整个导入。
+Everything is stored on this computer, in this app. Nothing is uploaded. Claude only sees what you ask it about.	所有内容都存在这台电脑的这个 app 里，不会上传。Claude 只看到你问它的内容。
+Exercise	锻炼
+Explain this	解释一下
+Explain this in simple terms.	用简单的话解释一下。
+Export	导出
+Export CSV	导出 CSV
+Export all	全部导出
+Export page as HTML	将页面导出为 HTML
+Export page as Markdown	将页面导出为 Markdown
+Export page as PDF	将页面导出为 PDF
+Export workspace	导出工作空间
+Export workspace (Markdown & CSV)	导出工作空间（Markdown & CSV）
+Favorite	最爱
+Favorites	最爱
+February	2月
+File not found	找不到文件
+Files	文件
+Fill	填写
+Fill with Claude	用 Claude 填写
+Fill “{name}” from each page's title, other properties and content.	根据每页的标题、其他属性和正文填写“{name}”。
+Filled {n} rows, then stopped: {why}	填写了 {n} 行后停止：{why}
+Filter	筛选
+Filter by…	筛选条件…
+Find action items	找出待办事项
+Find in my workspace	在工作空间里查找
+Find the action items on this page and add them as a to-do list at the end.	找出本页的待办事项，以待办清单的形式加在页面末尾。
+Finished	已完成
+Finished on	完成日期
+Fix spelling & grammar	修正拼写和语法
+Fix spelling and grammar only. Change nothing else.	只修正拼写和语法，其他不改。
+Français	Français
+French	法语
+Fri	周五
+Friday	星期五
+Friendly	友好
+Full width	全宽
+Gallery	画廊
+Gallery view	画廊视图
+German	德语
+Get started	开始使用
+Getting started	快速上手
+Go back / forward	后退 / 前进
+Good afternoon	下午好
+Good evening	晚上好
+Good morning	早上好
+Gradient	渐变
+Gradients	渐变
+Group	分组
+Guides	指南
+Habit tracker	习惯打卡
+Header row	标题行
+Heading	标题
+Heading 1	标题 1
+Heading 2	标题 2
+Heading 3	标题 3
+Hide in view	在视图中隐藏
+Hide property	隐藏属性
+High	高
+Home	主页
+How we work	我们怎么工作
+I couldn't make that change.	我没能做这个修改。
+Image	图片
+Images	图片
+Images are not inside a .md file. Use “Markdown & CSV (with subpages)” to get them too.	.md 文件里不含图片。要连图片一起导出，请用“Markdown & CSV（含子页面）”。
+Import	导入
+Import a Notion export zip (Markdown & CSV or HTML).	导入 Notion 导出的 zip（Markdown & CSV 或 HTML）。
+Import finished	导入完成
+Importing…	正在导入…
+Import…	导入…
+Improve the writing: clearer, tighter, same meaning and language.	改进文字：更清楚、更紧凑，意思和语言不变。
+Improve writing	改进文字
+In Notion, open Settings → General → Export all workspace content.	在 Notion 里打开 设置 → 通用 → 导出所有工作空间内容。
+In Trash	在垃圾箱中
+In progress	进行中
+Include time	包含时间
+Indent	缩进
+Indent / outdent	缩进 / 取消缩进
+Inline	行内
+Inline code	行内代码
+Insert column left	在左侧插入列
+Insert column right	在右侧插入列
+Insert row above	在上方插入行
+Insert row below	在下方插入行
+Insert today's date.	插入今天的日期。
+Is	是
+Is after	晚于
+Is before	早于
+Is empty	为空
+Is not	不是
+Is not empty	不为空
+Is on or after	当天或之后
+Is on or before	当天或之前
+Italic	斜体
+January	1月
+Japanese	日语
+Journal	日记
+July	7月
+June	6月
+Just start writing with plain text.	直接用纯文本开始写。
+Keyboard shortcuts	键盘快捷键
+Kick-off meeting	启动会
+Korean	韩语
+Language	语言
+Last edited time	最后编辑时间
+Last edited {t}	最后编辑：{t}
+Layout	布局
+Light	浅色
+Light, dark, or follow your system.	浅色、深色或跟随系统。
+Link	链接
+Link to an existing page.	链接到已有页面。
+Link to page	链接到页面
+Link to web page	链接到网页
+Links between pages	页面间链接
+List	列表
+List the action items from this page as a to-do list (- [ ] items).	把本页的待办事项列成待办清单（- [ ] 格式）。
+List view	列表视图
+Lock page	锁定页面
+Locked	已锁定
+Low	低

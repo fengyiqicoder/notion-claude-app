@@ -1,0 +1,75 @@
+(copy)	（副本）
+2 columns	两栏
+3 columns	三栏
+Add an image	添加图片
+Added property {n} ({t}) to {d}	给「{d}」添加了属性「{n}」（{t}）
+Added {n} rows to {d}	给「{d}」添加了 {n} 行
+Claude can see the page you have open	Claude 能看到你打开的页面
+Copy	复制
+Created database {t} with {p} properties and {n} rows	创建了数据库「{t}」，{p} 个属性、{n} 行
+Database not found	找不到数据库
+Deleted view {n}	删除了视图「{n}」
+Duplicated {t}	复制了「{t}」
+Empty toggle. Click to add a block.	空折叠块。点击添加内容。
+File	文件
+Image not found	找不到图片
+No {name}	无{name}
+OPEN	打开
+Select an option	选择一个选项
+Type a value…	输入值…
+checked	勾选状态
+color	颜色
+cover	封面
+favorite	最爱
+font	字体
+full width	全宽
+icon	图标
+just now	刚刚
+location	位置
+lock	锁定
+name	名称
+open	展开状态
+options	选项
+small text	小字号
+text	内容
+title	标题
+type	类型
+or click to choose a file. Markdown, CSV and HTML files work too.	或点击选择文件。Markdown、CSV 和 HTML 文件也可以。
+{n} changes made	做了 {n} 处修改
+{n} files could not be read and were skipped.	有 {n} 个文件读不出来，已跳过。
+{n} more…	还有 {n} 个…
+{n} other files in the export were not linked from any page and were left out.	导出包里另有 {n} 个文件没有被任何页面引用，未导入。
+{n} pages will be deleted for good.	{n} 个页面将被永久删除。
+{n} rows	{n} 行
+{n} rows shown	显示 {n} 行
+{n} sorts	{n} 个排序
+{n} words	{n} 个字
+{n}h ago	{n} 小时前
+{n}m ago	{n} 分钟前
+{p} pages, {d} databases, {t} in Trash	{p} 个页面，{d} 个数据库，垃圾箱 {t} 个
+Send	发送
+esc to close	按 Esc 关闭
+Navigate	切换
+Search or ask	搜索或提问
+Library	库
+Filter pages…	筛选页面…
+All	全部
+Close tab	关闭标签页
+New tab	新标签页
+Back	后退
+Forward	前进
+You can have up to 12 tabs.	最多可以开 12 个标签页。
+Ask Claude:	万事问 AI：
+Only you can see this page. It is stored on this computer.	只有你能看到这个页面，它保存在这台电脑上。
+Share or export this page	分享或导出这个页面
+This workspace lives on this computer. Share a copy by exporting it.	这个工作空间保存在这台电脑上。要分享，请导出一份副本。
+Share	分享
+AI autofill	AI 自动填写
+Fill a property with Claude	用 Claude 填写属性
+Ask Claude about this database	就这个数据库万事问 AI
+More ways to add	更多添加方式
+Add a row and open it as a full page.	添加一行并以整页打开。
+Add rows with Claude	用 Claude 添加行
+Add rows to this database for: 	给这个数据库添加几行：
+Import CSV	导入 CSV
+Restore from backup	从备份恢复

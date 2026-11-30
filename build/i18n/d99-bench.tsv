@@ -1,0 +1,440 @@
+A page with agenda, notes and action items.	带议程、记录和待办事项的页面。
+AI autofill a property	用 AI 自动填充一个属性
+AI changes your pages directly. Every request is one undo step.	AI 会直接修改你的页面，每次请求都可以一步撤销。
+AI draft discarded	已放弃 AI 草稿
+AI filled {n} rows	AI 填好了 {n} 行
+AI is still working on the last request.	AI 还在处理上一个请求。
+AI isn't available in this window. Open the app from Claude to use Ask AI. Everything else works.	这个窗口里用不了 AI。从 Claude 打开本应用才能使用万事问 AI，其他功能都能正常用。
+AI said it made the change, but nothing on your page changed. Nothing was inserted.	AI 说已经改好了，但页面上什么都没变，所以没有插入任何内容。
+AI's changes were discarded	已放弃 AI 的修改
+AI's changes were kept	已保留 AI 的修改
+AI's changes were undone	已撤销 AI 的修改
+AI's edit was added to the page	AI 的内容已加入页面
+Accept	接受
+Account	账户
+Add rows with AI	用 AI 添加行
+Appearance & layout	外观与布局
+Ask AI	万事问 AI
+Ask AI about this database	就这个数据库问 AI
+Ask AI about this page	就这个页面问 AI
+Ask AI anything, or tell it what to change…	问 AI 任何问题，或告诉它要改什么…
+Ask AI anything…	问 AI 任何问题…
+Ask AI couldn't finish	万事问 AI 没能完成
+Ask AI is powered by Claude. Only what you send is shared with it.	万事问 AI 由 Claude 提供。只有你发送的内容会交给它。
+Ask AI on an empty line	在空行万事问 AI
+Ask AI to edit or explain…	让 AI 修改或解释…
+Ask AI:	问 AI：
+Ask about the selection	就选中内容提问
+Available in this window.	在这个窗口里可用。
+Bring your pages over from Notion in one step.	一步把 Notion 里的页面搬过来。
+Build a tracker database	建一个跟踪用的数据库
+Chat	对话
+Chats are kept on this device.	对话记录保存在这台设备上。
+Choose a theme for this device	为这台设备选择主题
+Choose files…	选择文件…
+Choose how you want the app to look and behave	选择应用的外观和行为方式
+Choose what to show when the app opens	选择打开应用时显示什么
+Claude	Claude
+Claude · Off	Claude · 未开启
+Claude · On	Claude · 已开启
+Clear chat history?	清除对话记录？
+Continue in chat	在对话中继续
+Copy page name	复制页面名称
+Created by	创建者
+Dates from your databases show up here	数据库里的日期会显示在这里
+Desktop app	桌面应用
+Drop files anywhere in the window, or choose them here.	把文件拖到窗口任意位置，或在这里选择。
+Earlier	更早
+Edit blocks	编辑区块
+Edit selection	编辑所选内容
+Export all workspace content	导出所有工作空间内容
+Featured templates	精选模板
+Features	功能
+Follows your browser unless you choose one. Reloads the app.	默认跟随浏览器语言；改了之后会重新加载应用。
+General	常规
+Get started with	开始使用
+Help and keyboard shortcuts	帮助与键盘快捷键
+How can I help you today?	今天我能帮你做什么？
+Insert below	在下方插入
+Language & time	语言与时间
+Last visited page	上次访问的页面
+Last visited time	上次访问时间
+Library, Trash, more…	库、垃圾箱等…
+Link copied. Paste it into a page here to link to this one.	链接已复制。粘贴到这里的其他页面，就能链接到这一页。
+Location	位置
+Markdown, CSV and HTML files	Markdown、CSV 和 HTML 文件
+Media	媒体
+Message Ask AI	给万事问 AI 发消息
+No changes needed	不需要修改
+No chats yet	还没有对话
+No recently closed tabs	没有最近关闭的标签页
+Off by default, as in current Notion. When on, pressing space on an empty line opens Ask AI.	默认关闭，和新版 Notion 一致。打开后，在空行按空格会打开万事问 AI。
+Only what you send goes to Claude. Your pages stay on this device.	只有你发送的内容会交给 Claude，页面都留在这台设备上。
+Open in new tab	在新标签页中打开
+Open on start	启动时打开
+Open the app from Claude to turn it on.	从 Claude 打开本应用即可开启。
+Page name	页面名称
+Page name copied	已复制页面名称
+Past 30 days	过去 30 天
+Past 7 days	过去 7 天
+Paste it into a page here to link to this one.	粘贴到这里的其他页面，就能链接到这一页。
+Pick one to add it to your workspace. You can also ask AI to build a page or database from a description.	选一个加到工作空间里。也可以描述一下，让 AI 帮你建页面或数据库。
+Preferences	偏好设置
+Preferred name	称呼
+Press 'space' for AI or '/' for commands…	按空格使用 AI，输入“/”打开命令…
+Press / to insert blocks	输入“/”插入区块
+Profile	个人资料
+Recent chats	最近的对话
+Recent chats on this device will be removed.	会删除这台设备上的最近对话。
+Recents	最近浏览
+Reopen closed tab	重新打开已关闭的标签页
+Research	研究
+Rewrote {a} → {b} words	改写完成：{a} → {b} 字
+Same as browser	跟随浏览器
+Saved on this device	已保存在这台设备上
+Select a page to preview it	选择一个页面来预览
+Shown in the Home greeting.	显示在主页的问候语里。
+Simplify language	简化语言
+Space for AI on an empty line	空行按空格使用 AI
+Stopped early. You can keep what was written so far.	已提前停止，可以保留已经写好的部分。
+Storage	存储
+Suggested	建议
+Summarize the pages I edited most recently, with links to them.	总结我最近编辑过的页面，并附上页面链接。
+The answer was cut off. Ask AI to continue if something is missing.	回答被截断了。如果缺了内容，可以让 AI 接着写。
+The answer was cut off. You can still keep what's here.	回答被截断了，已有的内容仍然可以保留。
+Theme	主题
+There is no account and no sign-in. Your profile lives on this device.	这里没有账户，也不用登录。你的个人资料保存在这台设备上。
+This will affect the way your calendars appear	会影响日历的显示方式
+Upcoming	即将开始
+Upcoming events	即将开始的活动
+Use with AI	与 AI 一起使用
+Welcome	欢迎
+Welcome to Notion AI Alt	欢迎使用 Notion AI 替代
+What can I help with?	我能帮你做什么？
+What should AI write in this property?	要 AI 在这个属性里写什么？
+Working on your page…	正在修改你的页面…
+Write a short, clear title based on the page content.	根据页面内容写一个简短清楚的标题。
+Write with AI	用 AI 写作
+Write, edit or answer with AI.	用 AI 写作、编辑或回答问题。
+Writing…	正在写作…
+Wrote {n} words	写了 {n} 字
+You	你
+Draft a page from a description	根据描述起草页面
+Find something in my workspace	在工作空间里找东西
+Summarize what I edited recently	总结我最近编辑的内容
+Your workspace	你的工作空间
+Ask AI	万事问 AI
+Help	帮助
+Mono	等宽
+Serif	衬线
+Columns	分栏
+Layout	布局
+AI	AI
+Trash	垃圾箱
+Move to Trash	移至垃圾箱
+Favorites	最爱
+Add to Favorites	添加到最爱
+Remove from Favorites	从最爱中移除
+Library	库
+New page	新页面
+Version history	版本历史记录
+Heading 1	标题1
+Heading 2	标题2
+Heading 3	标题3
+To-do list	待办事项列表
+Divider	分隔线
+Recently visited	最近浏览
+Workspace	工作空间
+My Workspace	我的工作空间
+Rename workspace	重命名工作空间
+Use system setting	使用系统设置
+AI autofill	AI 自动填充
+Improve writing	改进写作
+Make shorter	缩短
+Make longer	扩写
+Continue writing	继续写作
+Explain this	解释
+Basic blocks	基础区块
+Copy link	复制链接
+Get started	开始使用
+Personal	个人
+Add an image from this computer.	从这台电脑添加图片。
+Add an image from this computer	从这台电脑添加图片
+For example: Write in British English. Keep answers short.	例如：用简体中文，回答简短一些。
+Custom instructions	自定义指令
+Sent with every Ask AI request. Saved on this device.	每次万事问 AI 都会带上这些指令，保存在这台设备上。
+AI Meeting Notes	AI 速记
+AI Notetaker	AI 速记
+Access & billing	访问与账单
+Add account	添加账户
+Admin	管理
+Ask AI lists your open to-dos and tasks.	由 AI 列出你还没完成的待办和任务。
+Attach a video file from this computer.	从这台电脑附加一个视频文件。
+Attach an audio file from this computer.	从这台电脑附加一个音频文件。
+Attach any file from this computer.	从这台电脑附加任意文件。
+Audio	音频
+Choose what the sidebar shows.	选择侧边栏显示的内容。
+Comment	评论
+Comments	评论
+Connections	连接
+Copy link to block	复制区块链接
+Customize sidebar	自定义侧边栏
+Dates from your databases.	来自你数据库里的日期。
+Developer	开发者
+Documentation	文档
+Download backup of this workspace	下载这个工作空间的备份
+Emoji	表情符号
+Everything here is free.	这里的一切都免费。
+Form	表单
+Forms collect answers from other people.	表单是用来收集别人答复的。
+Free · saved on this device · 1 member	免费 · 保存在这台设备上 · 1 位成员
+Get support	获取支持
+Heading 4	标题4
+Inbox	收件箱
+Inserts meeting notes: agenda, notes, action items. Recording needs a microphone this app doesn't have.	插入会议记录：议程、记录和待办。录音需要麦克风，这个应用用不了。
+Inserts the smallest heading here (Heading 3).	插入这里最小的标题（标题3）。
+Invite members	邀请成员
+Links to this page here.	链接到这里的这个页面。
+Live embeds can't run in this app. Use a Code block to keep HTML.	这个应用里不能运行嵌入内容。可以用代码块保存 HTML。
+Log out	退出登录
+Mail & Calendar	邮件与日历
+Marketplace	模板市场
+Meeting notes pages (no recording here).	会议记录页面（这里不能录音）。
+Meeting notes you create show up here	你建的会议记录会显示在这里
+Meetings	会议
+My Tasks	我的任务
+Needs Notion's servers. Everything here stays on this device.	需要 Notion 的服务器。这里的一切都留在这台设备上。
+Needs other people. This app is just you, on this device.	需要和其他人协作。这个应用只有你，在这台设备上。
+New meeting notes	新会议记录
+New workspace	新工作空间
+No audio capture in this app	这个应用不能录音
+Not available in this app.	这个应用里不可用。
+Not available: just you here	不可用：这里只有你
+Nothing to log out of: no account, no sign-in.	没有可退出的：没有账户，也不用登录。
+Notifications	通知
+Notify me	通知我
+Notion MCP	Notion MCP
+Opens the Welcome page with the basics.	打开介绍基本用法的欢迎页面。
+Paste a link	粘贴链接
+People	成员
+Public pages	公开页面
+Publishing needs a web server.	发布需要网页服务器。
+Recording and transcription need a microphone this app doesn't have.	录音和转写需要麦克风，这个应用用不了。
+Recording and transcription need a microphone this app doesn't have. Use the Meeting notes template instead.	录音和转写需要麦克风，这个应用用不了。请改用会议记录模板。
+Rename page	重命名页面
+Restore another from backup	从备份恢复另一个
+Shared	已共享
+Show in sidebar	在侧边栏显示
+Shown as a Calendar view here.	这里以日历视图显示。
+Shown as unavailable: there is no one to share with.	显示为不可用：没有可以共享的人。
+Sidebar	侧边栏
+Skills	技能
+Standing instructions for Ask AI.	给万事问 AI 的固定指令。
+Start collaborating	开始协作
+Suggest	建议
+Suggest edits	建议修改
+Teamspaces	团队协作区
+Templates made for this app.	为这个应用做的模板。
+Timeline view	时间轴视图
+Updates & analytics	更新与分析
+Upgrade	升级
+Upgrade plan	升级套餐
+Video	视频
+Web bookmark	网页书签
+What's new?	新功能
+Summarize this page	总结这个页面
+Web bookmark	网页书签
+That doesn't look like a web address.	这看起来不像网址。
+That file is larger than 50 MB.	这个文件超过 50 MB。
+Help and keyboard shortcuts	帮助与键盘快捷键
+Nothing in the next two weeks. Dates from your databases show up here.	未来两周没有安排。数据库里的日期会显示在这里。
+Custom emoji are shared with your team; the emoji picker works as usual.	自定义表情是和团队共享的；表情选择器照常可用。
+There is no account here; your profile lives on this device.	这里没有账户，你的个人资料保存在这台设备上。
+Title only	仅标题
+Adds the link. Previews of web pages can't load in this app.	插入链接。这个应用里无法加载网页预览。
+Agents	智能体
+Add comment	添加评论
+Chat with Claude about this page	和 Claude 聊这个页面
+A Mermaid code block (diagrams aren't drawn here).	Mermaid 代码块（这里不绘制图表）。
+A row you duplicate for new pages.	复制这一行来新建页面。
+AI Autofill	AI 自动填充
+AI Block	AI 区块
+Add a Select or Status property first	请先添加“选择”或“状态”属性
+Add a database as a sub-page.	以子页面形式添加数据库。
+Add a database to this page.	在这个页面里添加数据库。
+Add reaction	添加表情回应
+Add shortcut to sidebar	添加到侧边栏
+Adds the database to Favorites.	把数据库加到最爱。
+Advanced blocks	高级区块
+Ask AI does the action when you ask.	你提出时，由 AI 来执行这个操作。
+Ask AI fills the values from related rows.	由 AI 根据关联的行填写数值。
+Ask AI fills the values once from your formula.	由 AI 按你的公式一次性填好数值。
+Ask AI makes the change when you ask.	你提出时，由 AI 来修改。
+Ask AI turns the rows into a page with a table.	由 AI 把这些行变成带表格的页面。
+Automations	自动化
+Available offline	离线可用
+Average	平均值
+Basic	基础
+Block equation	公式区块
+Breadcrumb	面包屑
+Button	按钮
+Calculate	计算
+Chart	图表
+Charts aren't drawn here: Board shows counts per group.	这里不绘制图表：看板会显示每组的数量。
+Charts aren't drawn here: a Board grouped by a property shows the counts.	这里不绘制图表：按属性分组的看板会显示数量。
+Clear formatting	清除格式
+Code - Mermaid	代码 - Mermaid
+Colours come from Select and Status options here.	这里的颜色来自“选择”和“状态”选项。
+Colours come from options.	颜色来自选项。
+Conditional color	条件颜色
+Copy link to view	复制视图链接
+Count all	全部计数
+Count empty	空值计数
+Count not empty	非空计数
+Dashboard view	仪表板视图
+Data source settings	数据源设置
+Database - Full page	数据库 - 整页
+Database - Inline	数据库 - 内嵌
+Database added as a sub-page	已添加为子页面数据库
+Date or reminder	日期或提醒
+Do this for me now: 	现在帮我做：
+Donut chart	环形图
+Edit properties	编辑属性
+Edit with AI	使用 AI 编辑
+Embed	嵌入
+Embeds	嵌入
+Equation (kept as inline code)	公式（保存为行内代码）
+Everything is already on this device.	所有内容本来就在这台设备上。
+Explain	解释
+Feed	动态
+Feed view	动态视图
+Files & media	文件和媒体
+Fill property	填充属性
+For this database, do this now: 	对这个数据库，现在做：
+Formula	公式
+Group by a Select, Status, Checkbox or Person property.	按“选择”“状态”“复选框”或“人员”属性分组。
+Horizontal bar chart	横向条形图
+Inline equation	行内公式
+Insert left	在左侧插入
+Insert right	在右侧插入
+Inserts meeting notes (no recording here).	插入会议记录（这里不能录音）。
+Keeps the link. Live embeds can't run in this app.	保留链接。这个应用里不能运行嵌入内容。
+Kept as a LaTeX code block.	保存为 LaTeX 代码块。
+Kept as inline code.	保存为行内代码。
+Kept as text (file names or links) here.	这里保存为文字（文件名或链接）。
+Kept as text here (maps need a server).	这里保存为文字（地图需要服务器）。
+Last edited by	上次编辑者
+Line chart	折线图
+Linked view of data source	数据源的关联视图
+Links to an existing database.	链接到已有的数据库。
+Links to the page that holds the original.	链接到存放原内容的页面。
+Links to the pages above this one.	链接到这一页的上级页面。
+Lists the headings on this page.	列出这个页面的标题。
+Lock database	锁定数据库
+Manage data sources	管理数据源
+Map	地图
+Map tiles come from a map server.	地图图块来自地图服务器。
+Map view	地图视图
+Max	最大值
+Mention a page or data source	提及页面或数据源
+Mention a person	提及人员
+Min	最小值
+More actions	更多操作
+More settings	更多设置
+Move property	移动属性
+New template	新模板
+Number chart	数字图
+Numbers 1, 2, 3… in the current order.	按当前顺序编号 1、2、3…
+Open in new window	在新窗口中打开
+Open in side peek	在侧边预览中打开
+Open the app from Claude to use AI.	从 Claude 打开本应用才能使用 AI。
+Opens beside the chat panel.	在对话面板旁打开。
+Opens in a new tab: this app has one window.	在新标签页打开：这个应用只有一个窗口。
+Opens the database as a full page.	以整页打开数据库。
+Place	地点
+Proofread	校对
+Reformat	重新排版
+Rollup	汇总
+Select type	选择类型
+Shown as Calendar here.	这里以日历显示。
+Shown as List here.	这里以列表显示。
+Shown as a Board view here.	这里以看板视图显示。
+Shown as a List view here.	这里以列表视图显示。
+Shown as a toggle list here.	这里以折叠列表显示。
+Shown as toggle lists here.	这里以折叠列表显示。
+Sum	求和
+Summary	摘要
+Synced block	同步区块
+Template	模板
+Templates for {name}	{name} 的模板
+Timeline	时间轴
+Translation	翻译
+Turn into wiki	转换成 Wiki 百科
+Vertical bar chart	纵向条形图
+Write with AI here.	在这里用 AI 写作。
+Your profile name: one author here.	你的个人资料名称：这里只有一位作者。
+Toggle heading 1	折叠标题1
+Toggle heading 2	折叠标题2
+Toggle heading 3	折叠标题3
+Toggle heading 4	折叠标题4
+2 columns	2 栏
+3 columns	3 栏
+4 columns	4 栏
+5 columns	5 栏
+Search actions…	搜索操作…
+{w} words, {c} characters	{w} 字，{c} 个字符
+{n} blocks	{n} 个区块
+Add some headings first; the table of contents lists them.	请先添加标题，目录会列出它们。
+Equation	公式
+Create 4 columns of blocks.	创建 4 栏区块。
+Create 5 columns of blocks.	创建 5 栏区块。
+Database	数据库
+Property visibility	属性可见性
+Show data source title	显示数据源标题
+Show vertical lines	显示竖线
+Show page icon	显示页面图标
+Wrap all content	全部内容换行
+Open pages in	页面打开方式
+Side peek	侧边预览
+Center peek	居中预览
+Full page	整页
+Load limit	加载上限
+10 pages	10 个页面
+25 pages	25 个页面
+50 pages	50 个页面
+100 pages	100 个页面
+All pages	全部页面
+Load {n} more	再加载 {n} 个
+Freeze	冻结
+Keeps columns up to this one in place while you scroll sideways.	左右滚动时，固定到这一列为止的所有列。
+Unwrap content	不换行显示
+Switch off to wrap long text in this column.	关闭后，这一列的长文字会换行。
+New database	新建数据库
+Describe what you want to build	描述你想搭建的内容
+New empty data source	新的空数据源
+Task list	任务清单
+Tasks with status and due date.	带状态和截止日期的任务。
+More templates	更多模板
+Link to existing data source	链接到已有数据源
+Import CSV	导入 CSV
+Table of contents	目录
+Tabs	标签页
+Third-party embeds load from their servers; use Embed to keep the link.	第三方嵌入内容要从对方服务器加载；请用“嵌入”保留链接。
+Type to search	输入以搜索
+Close menu	关闭菜单
+Normal Text	正文
+Page in	页面位于
+Turns the block into a page inside another page.	把区块变成另一个页面里的页面。
+Turn into page in	转换成位于…的页面
+Shown as Heading 3 here.	这里以标题3显示。
+Type property name…	输入属性名称…
+Input options	输入选项
+Use Enter to add a new line	用 Enter 键换行
+Applies to the AI chat and other text boxes. Press Cmd/Ctrl + Enter to send.	适用于 AI 对话和其他输入框。按 Cmd/Ctrl + Enter 发送。
+Date format	日期格式
+How dates are shown in properties, mentions and calendars.	属性、提及和日历中日期的显示方式。
+Full date	完整日期
+Relative	相对日期
+Month/Day/Year	月/日/年
+Day/Month/Year	日/月/年
+Year/Month/Day	年/月/日

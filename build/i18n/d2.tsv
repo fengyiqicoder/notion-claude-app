@@ -1,0 +1,322 @@
+Make a database	建数据库
+Make it longer with more detail and examples.	写长一些，加入更多细节和例子。
+Make it shorter while keeping the key points.	缩短一些，保留要点。
+Make longer	写长一些
+Make shorter	写短一些
+Make writing stand out.	让文字更醒目。
+Making the PDF…	正在生成 PDF…
+March	3月
+Markdown	Markdown
+Markdown & CSV (with subpages)	Markdown & CSV（含子页面）
+Markdown & CSV zip in the same shape Notion uses.	与 Notion 相同结构的 Markdown & CSV zip。
+May	5月
+Medium	中
+Medium section heading.	中号分节标题。
+Meeting notes	会议记录
+Mention a page	提及页面
+Mention a page or date	提及页面或日期
+Merge	合并
+Merge blocks	合并块
+Message Claude	给 Claude 发消息
+Mon	周一
+Monday	星期一
+More	更多
+Move block	移动块
+Move block up / down	上移 / 下移块
+Move card	移动卡片
+Move page	移动页面
+Move page to	把页面移到
+Move page to Trash	把页面移到垃圾箱
+Move to	移动到
+Move to Trash	移到垃圾箱
+Moved to Trash	已移到垃圾箱
+Moved to {name}	已移到「{name}」
+Moved {n} blocks	移动了 {n} 个块
+Moved {n} rows of {d} to Trash	把「{d}」的 {n} 行移到了垃圾箱
+Moved {t} to Trash	把「{t}」移到了垃圾箱
+Multi-select	多选
+My Workspace	我的工作空间
+Name	名称
+New	新建
+New block	新块
+New chat	新对话
+New database	新建数据库
+New page	新建页面
+New page “{q}”	新建页面“{q}”
+New page:	新建页面：
+New property	新属性
+New row	新行
+New view	新视图
+Next month	下个月
+No	否
+No changes were made.	没有做任何修改。
+No date ({n})	无日期（{n}）
+No pages inside	里面没有页面
+No pages yet.	还没有页面。
+No results	没有结果
+None	无
+Not started	未开始
+Notes	备注
+Nothing to redo	没有可重做的
+Nothing to undo	没有可撤销的
+Notion AI Alt	Notion AI 替代
+November	11月
+Number	数字
+Numbered list	编号列表
+October	10月
+One month ago	一个月前
+One month from now	一个月后
+One row per day, one checkbox per habit.	每天一行，每个习惯一个复选框。
+One section per day, with priorities.	每天一个分区，带优先事项。
+One week ago	一周前
+One week from now	一周后
+One zip with every page, database, image and setting.	一个 zip，包含所有页面、数据库、图片和设置。
+Only fill empty cells	只填写空单元格
+Open	打开
+Open as full page	以整页打开
+Open or close toggle	展开或收起折叠块
+Open sidebar	打开侧边栏
+Option name	选项名称
+Outdent	取消缩进
+Owner	负责人
+Page	页面
+Page duplicated	已复制页面
+Page is locked. Click to unlock.	页面已锁定，点击解锁。
+Page not found	找不到页面
+Page restored	页面已恢复
+Page title	页面标题
+Pages	页面
+Pages in Trash stay here until you delete them.	垃圾箱里的页面会一直保留，直到你删除它们。
+Pages you open will show up here.	你打开过的页面会显示在这里。
+Paper	纸张
+Part {i} of {n}	第 {i}/{n} 部分
+Paste	粘贴
+Paste a link or search pages	粘贴链接或搜索页面
+Person	人员
+Phone	电话
+Pick one to add it to your workspace. You can also ask Claude to build a page or database from a description.	选一个加到工作空间。也可以描述一下，让 Claude 帮你建页面或数据库。
+Plain text	纯文本
+Portuguese	葡萄牙语
+Previous month	上个月
+Priority	优先级
+Private	私人
+Private (top level)	私人（顶层）
+Professional	专业
+Project tracker	项目跟踪
+Projects	项目
+Properties	属性
+Property	属性
+Property deleted	属性已删除
+Property name	属性名称
+Property visibility	属性可见性
+Quote	引用
+Random	随机
+Rating	评分
+Read	已读
+Reading	在读
+Reading databases… {n}	正在读取数据库… {n}
+Reading list	阅读清单
+Reading pages… {n} of {t}	正在读取页面… {n}/{t}
+Reading the zip…	正在读取 zip…
+Recent	最近
+Recently visited	最近访问
+Redo	重做
+Redone	已重做
+Relation	关联
+Reloads the app.	会重新载入 app。
+Remove	移除
+Remove cover	移除封面
+Remove from Favorites	从最爱中移除
+Remove link	移除链接
+Remove sort	移除排序
+Rename	重命名
+Rename property	重命名属性
+Rename view	重命名视图
+Rename workspace	重命名工作空间
+Replace	替换
+Replace everything	全部替换
+Replace image	替换图片
+Replace removes what is here now and puts the backup in its place. Merge keeps both and takes the newer copy of pages that exist in both.	“替换”会删掉现有内容，换成备份；“合并”两边都保留，同一页面取较新的版本。
+Replace selection	替换选中内容
+Replaced {n} matches of {f} on {p} pages	在 {p} 个页面中替换了 {n} 处「{f}」
+Resize column	调整列宽
+Restore	恢复
+Restore from backup	从备份恢复
+Restore page	恢复页面
+Restore this version	恢复这个版本
+Restore version	恢复版本
+Restored {n} pages	恢复了 {n} 个页面
+Restored {t}	恢复了「{t}」
+Restore…	恢复…
+Restoring…	正在恢复…
+Rewrote {t} ({n} blocks)	改写了「{t}」（{n} 个块）
+Row	行
+Sat	周六
+Saturday	星期六
+Save cancelled.	已取消保存。
+Saved {name}	已保存 {name}
+Saving…	正在保存…
+Search	搜索
+Search actions…	搜索操作…
+Search for a property type…	搜索属性类型…
+Search for an option…	搜索选项…
+Search my workspace and tell me: 	搜索我的工作空间并告诉我：
+Search or ask a question in {ws}…	在「{ws}」中搜索或提问…
+Search or jump to a page	搜索或跳转到页面
+Search pages in Trash	搜索垃圾箱中的页面
+Search pages…	搜索页面…
+Select	单选
+Select all blocks	选中所有块
+Select an option or create one	选择或创建一个选项
+Select block	选中块
+September	9月
+Settings	设置
+Show	显示
+Show calendar by	日历显示依据
+Show {n} more	再显示 {n} 个
+Skip for now	暂时跳过
+Sleep by 11	11 点前睡觉
+Small section heading.	小号分节标题。
+Small text	小字号
+Something went wrong.	出错了。
+Something went wrong. Nothing was changed.	出错了，没有做任何修改。
+Something went wrong. Nothing else was changed.	出错了，其他内容没有改动。
+Sort	排序
+Sort ascending	升序排列
+Sort descending	降序排列
+Sorted {n} list items in {t}	给「{t}」中 {n} 个列表项排了序
+Space	空格
+Spanish	西班牙语
+Split block	拆分块
+Start date	开始日期
+Start week on Monday	每周从星期一开始
+Start with a sample workspace	从示例工作空间开始
+Status	状态
+Stop	停止
+Stopped.	已停止。
+Stopped. No page was created.	已停止，没有创建页面。
+Straightforward	直接
+Strikethrough	删除线
+Style, export, and more…	样式、导出等…
+Summarize	总结
+Summarize it in one or two sentences.	用一两句话总结。
+Summarize page	总结页面
+Summarize recent pages	总结最近的页面
+Summarize the page so far in a short paragraph followed by 3-5 bullet points.	用一小段话加 3 到 5 个要点总结目前的页面内容。
+Summarize the pages I edited most recently.	总结我最近编辑的页面。
+Summarize this page	总结本页
+Summarize this page in a few bullet points at the top of the page.	用几个要点总结本页，放在页面顶部。
+Sun	周日
+Sunday	星期日
+Switch to dark mode	切换到深色模式
+Switch to light mode	切换到浅色模式
+Tab	Tab
+Table	表格
+Table view	表格视图
+Tags	标签
+Task	任务
+Template added	已添加模板
+Templates	模板
+Text	文本
+Text color	文字颜色
+That doesn't look like a link.	这看起来不像链接。
+That image is larger than 20 MB.	图片超过 20 MB。
+That's not a backup from this app	这不是本 app 的备份
+That's too much text for one request. Try a smaller page or selection.	一次请求的文字太多了。请换个小一点的页面或选区。
+The file is damaged or is not a Notion export. Export again from Notion (Settings → Export all workspace content → Markdown & CSV) and drop the zip here.	文件已损坏或不是 Notion 导出包。请在 Notion 重新导出（设置 → 导出所有工作空间内容 → Markdown & CSV），再把 zip 拖到这里。
+The file is read on this computer only. Nothing is uploaded.	文件只在这台电脑上读取，不会上传。
+The same keys you know.	还是你熟悉的那些快捷键。
+The translation was cut off, so no page was created. Try a shorter page.	翻译被截断，没有创建页面。请换个短一点的页面。
+There are no rows to fill.	没有可填写的行。
+There is nothing to export yet.	还没有可导出的内容。
+Thinking…	正在思考…
+This backup has {n} pages.	这个备份有 {n} 个页面。
+This browser is not saving your workspace. Changes stay only while this window is open. Download a backup to keep them.	这个浏览器没有保存你的工作空间，更改只在窗口打开期间有效。请下载备份保存。
+This page and the pages inside it will be gone for good.	这个页面和里面的页面将被永久删除。
+This page is in Trash.	这个页面在垃圾箱中。
+Thu	周四
+Thursday	星期四
+Title	标题
+To read	想读
+To-do	待办
+To-do list	待办清单
+To-do, bullet, numbered, toggle, code	待办、项目符号、编号、折叠、代码
+Today	今天
+Toggle	折叠列表
+Toggle full width	切换全宽
+Toggle list	折叠列表
+Toggle sidebar	显示/隐藏侧边栏
+Toggle small text	切换小字号
+Toggles can hide and show content inside.	折叠块可以收起和展开里面的内容。
+Tomorrow	明天
+Track tasks with a to-do list.	用待办清单跟踪任务。
+Translate	翻译
+Translate page	翻译页面
+Translating…	正在翻译…
+Translation saved as a new page	译文已另存为新页面
+Trash	垃圾箱
+Trash is empty	垃圾箱是空的
+Try again	重试
+Tue	周二
+Tuesday	星期二
+Turn into	转换成
+Turn into text, H1–H3	转换成文本、标题 1–3
+Type	类型
+Type something…	输入点什么…
+Type to search…	输入以搜索…
+Typing	输入
+Unchecked	未勾选
+Underline	下划线
+Undo	撤销
+Undo / Redo	撤销 / 重做
+Undo import	撤销导入
+Undone	已撤销
+Unlock page	解锁页面
+Untitled	无标题
+Updated view {n}	更新了视图「{n}」
+Updated {n} rows in {d}	更新了「{d}」中的 {n} 行
+Updated {what} of property {n}	更新了属性「{n}」的{what}
+Updated {what} of {t}	更新了「{t}」的{what}
+Upload an image	上传图片
+Upload an image.	上传一张图片。
+Use system appearance	跟随系统外观
+Use system setting	跟随系统设置
+Use template	使用模板
+Used by calendar views.	用于日历视图。
+Version history	版本历史
+Version restored	版本已恢复
+Versions are saved as you edit, about every 10 minutes.	编辑时大约每 10 分钟自动保存一个版本。
+View	视图
+View deleted	视图已删除
+View name	视图名称
+View settings	视图设置
+Visually divide blocks.	在视觉上分隔块。
+Wed	周三
+Wednesday	星期三
+Weekend	周末
+Weekly planner	周计划
+What should Claude do?	要 Claude 做什么？
+What should Claude write in this property?	Claude 应该在这个属性里写什么？
+Where did I write about: 	我在哪里写过：
+Wiki	知识库
+Wiki home	知识库首页
+Working on rows {a}–{b} of {n}…	正在处理第 {a}–{b} 行（共 {n} 行）…
+Working…	处理中…
+Workspace	工作空间
+Workspace name	工作空间名称
+Write a caption…	写个说明…
+Write a first draft of a page about: 	写一篇页面初稿，主题是：
+Write the project brief	写项目简介
+Write, edit or answer with Claude.	用 Claude 写作、编辑或回答。
+Write, press 'space' for Claude, '/' for commands…	输入文字，按“空格”万事问 AI，按“/”打开命令…
+YYYY-MM-DD	YYYY-MM-DD
+Yes	是
+Yesterday	昨天
+You've been signed out. Sign in to Claude again, then retry.	你已退出登录。请重新登录 Claude 后重试。
+Your pages, sub-pages, databases, images and links come in together, in one step.	页面、子页面、数据库、图片和链接一步全部导入。
+Your workspace	你的工作空间
+Your workspace is empty. Create a page, start from a template, or bring your Notion data.	工作空间是空的。新建页面、从模板开始，或导入你的 Notion 数据。
+Previous	上一个
+Next	下一个
+Week	周
+Month	月

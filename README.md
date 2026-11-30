@@ -1,7 +1,14 @@
 # Notion AI Alt
 
-A free alternative to Notion that runs as a Claude app, with Claude built in.
+A free AI alternative to Notion that runs as a Claude artifact: Notion's layout, names and shortcuts, pages and databases stored on your computer, with Claude built in (chat about the current page with Cmd/Ctrl+J).
 
-Unofficial. Not affiliated with, endorsed by or connected to the makers of Notion. "Notion" is a trademark of its owner and is used here only to say what this app is an alternative to.
+**Use it:** https://claude.ai/artifact/YEiRpvVF5CF2rVZrBeiWrq
 
-Status: work in progress. The app is being built in [claude-appstore](https://github.com/fengyiqicoder/claude-appstore) (`apps/alt-notion`) and will move here when it is ready.
+- `index.html`: the app (single file).
+- `FEATURES.md`: every control of the original, how each is implemented (code / AI / local / not possible), and the test matrix.
+- `i18n/`: English and Chinese strings.
+- `build/`: sources (`src/`, `build.py`), dictionaries and tests. Paths written as `$SCRATCH` and `$STORE_REPO` are placeholders.
+
+Part of [Claude AppStore](https://github.com/fengyiqicoder/claude-appstore).
+
+Unofficial. Not affiliated with, endorsed by or connected to Notion Labs, Inc. "Notion" is a trademark of its owner and is used only to say what this app is an alternative to. No original artwork is used.
