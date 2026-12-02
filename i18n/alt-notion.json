@@ -1094,7 +1094,13 @@
   "Relative": "相对日期",
   "Month/Day/Year": "月/日/年",
   "Day/Month/Year": "日/月/年",
-  "Year/Month/Day": "年/月/日"
+  "Year/Month/Day": "年/月/日",
+  "Show timeline by": "时间轴显示依据",
+  "A timeline shows pages by a Date property.": "时间轴按“日期”属性显示页面。",
+  "Edit view": "编辑视图",
+  "Timeline by": "时间轴依据",
+  "Press Enter to continue with an empty page, or use a template from the New ▾ menu.": "按 Enter 键继续编辑空白页面，或从“新建 ▾”菜单使用模板。",
+  "(the first {m} of {t} rows; run it again for the rest)": "（只处理了 {t} 行中的前 {m} 行；再运行一次处理其余的行）"
  },
  "patterns": [],
  "skip": ""

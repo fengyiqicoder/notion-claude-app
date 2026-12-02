@@ -33,7 +33,7 @@ function renderView(){const v=$("#view");const keep=captureFocus();const sc=$("#
   if(isRow(p)&&!isDb)pw.append(renderRowProps(P.get(p.parent),p,ro));
   if(isDb){const box=h("div",{style:{paddingLeft:"0"}});head.style.paddingLeft="0";pw.append(box);renderDb(p,box,{ro})}
   else{const body=h("div.pbody",{"data-page":p.id});body.append(renderBlocks(p.blocks,p,ro));pw.append(body);if(!ro){wireEditor(body);body.addEventListener("mousedown",e=>{if(e.target!==body||e.button!==0)return;const lastEl=body.lastElementChild;if(lastEl&&e.clientY<lastEl.getBoundingClientRect().bottom)return;e.preventDefault();clearSel();const pg=P.get(p.id);const last=pg.blocks[pg.blocks.length-1];if(last&&last.type==="text"&&!last.html&&!(last.children&&last.children.length)){focusBlock(last.id,0);return}const nb=mkBlock("text");tx("New block",()=>{M(p.id).blocks.push(nb)});renderView();focusBlock(nb.id,0)})}}
-  if(!ro&&!isDb&&isBlankPage(p))pw.append(getStarted(p));
+  if(!ro&&!isDb&&isBlankPage(p))pw.append(isRow(p)?h("div.rowhint",L("Press Enter to continue with an empty page, or use a template from the New ▾ menu.")):getStarted(p));
   root.append(pw);v.replaceChildren(root);markSel();if(aibar)reattachAIBar();$("#scroll").scrollTop=sc;if(!(aibar&&aibar.el.contains(document.activeElement)))restoreFocus(keep)}
 function isBlankPage(p){const b=p.blocks;return !b.length||(b.length===1&&b[0].type==="text"&&!b[0].html&&!(b[0].children&&b[0].children.length))}
 /* Notion's "Get started with" row on an empty page, mapped to what exists here */
@@ -61,7 +61,7 @@ function renderBlock(b,page,ro){const el=h("div.blk",{"data-id":b.id,"data-type"
     if(b.type==="toggle"&&!(b.children&&b.children.length)&&!ro){const k=h("div.kids");k.append(h("button.tnone",{style:{paddingLeft:"4px"},"data-empty-toggle":""},L("Empty toggle. Click to add a block.")));el.append(k)}}
   else if(b.type==="div")row.append(h("hr"));
   else if(b.type==="code"){const sel=h("select",{"aria-label":L("Language"),disabled:ro},CODELANGS.map(l=>h("option",{value:l,"data-no-i18n":""},l||L("Language"))));const known=CODELANGS.find(l=>l.toLowerCase()===String(b.lang||"").toLowerCase());if(b.lang&&!known)sel.append(h("option",{value:b.lang,"data-no-i18n":""},b.lang));sel.value=known||b.lang||"";
-    row.append(h("div.codebar",{contenteditable:"false"},sel,h("button",{"data-copy-code":""},L("Copy"))));const pre=h("pre",{contenteditable:ro?"false":"plaintext-only",spellcheck:false,"data-no-i18n":""});pre.textContent=b.text||"";row.append(pre)}
+    row.append(h("div.codebar",{contenteditable:"false"},sel,h("button",{"data-copy-code":""},L("Copy"))));const pre=h("pre",{contenteditable:ro?"false":"plaintext-only",spellcheck:false,"data-no-i18n":""});pre.textContent=(b.text||"")+(/\n$/.test(b.text||"")?"\n":"");row.append(pre)}
   else if(b.type==="table"){const t=h("table.stbl"+(b.header?".hdr":""),{"data-no-i18n":""});b.rows.forEach(r=>{const tr=h("tr");r.forEach(c=>{const td=h("td",{contenteditable:ce});setInline(td,c);tr.append(td)});t.append(tr)});
     row.append(h("div.bx",h("div.stw",t),ro?null:h("div.stadd",{contenteditable:"false"},h("button",{"data-tadd":"row"},"+ "+L("Row")),h("button",{"data-tadd":"col"},"+ "+L("Column")))))}
   else if(b.type==="image"){const bx=h("div.bx");if(b.asset){const img=h("img.bimg",{alt:b.name||"",draggable:"false"});Assets.url(b.asset).then(u=>{if(u)img.src=u;else img.replaceWith(h("div.bph",ic("image"),L("Image not found")))});bx.append(img);
@@ -92,9 +92,11 @@ const flatBlocks=()=>$$(".pbody .blk").filter(e=>e.dataset.type!=="columns"&&e.d
 function neighbor(id,d){const all=flatBlocks();const i=all.findIndex(e=>e.dataset.id===id);return i<0?null:all[i+d]||null}
 /* ----- typing transaction ----- */
 function typing(pageId){if(!TX||TX.typing!==pageId){begin("Typing");TX.typing=pageId;M(pageId)}else{const p=P.get(pageId);p.updated=Date.now();dirty.add(pageId)}clearTimeout(typeT);typeT=setTimeout(()=>{commit();renderTop()},900)}
+/* Chrome turns Enter/insertText("\n") in a plaintext-only <pre> into <br>; textContent drops those, so read line breaks explicitly (re-check 2026-12-02: code lost its newlines) */
+function preText(el){let s="";const w=n=>{for(const c of n.childNodes){if(c.nodeType===3)s+=c.data;else if(c.nodeName==="BR")s+="\n";else if(c.nodeType===1){if(/^(DIV|P)$/.test(c.nodeName)&&s&&!s.endsWith("\n"))s+="\n";w(c)}}};w(el);return s}
 function syncEl(t){const page=curPage();const blk=t.closest(".blk");if(!page||!blk)return null;const f=findBlock(page,blk.dataset.id);if(!f)return null;const b=f.b;
   if(t.innerHTML==="<br>")t.innerHTML="";typing(page.id);
-  if(t.classList.contains("bt"))b.html=cleanInline(t.innerHTML);else if(t.tagName==="PRE")b.text=t.textContent.replace(/\n$/,"").slice(0,500000);
+  if(t.classList.contains("bt"))b.html=cleanInline(t.innerHTML);else if(t.tagName==="PRE")b.text=preText(t).replace(/\n$/,"").slice(0,500000);
   else if(t.tagName==="TD"){const r=t.parentNode.rowIndex,c=t.cellIndex;if(b.rows[r])b.rows[r][c]=cleanInline(t.innerHTML)}else if(t.classList.contains("bcap"))b.cap=cleanInline(t.innerHTML);
   return f}
 /* ----- block operations (model) ----- */
@@ -169,8 +171,16 @@ document.addEventListener("copy",e=>{if(!selBlocks.size||document.activeElement!
 document.addEventListener("cut",e=>{if(!selBlocks.size||document.activeElement!==$("#selsink"))return;const page=curPage();if(!page||page.locked)return;e.preventDefault();const ids=selList();const bs=ids.map(id=>findBlock(page,id)).filter(Boolean).map(f=>f.b);e.clipboardData.setData("text/plain",blocksMd(bs,{}));e.clipboardData.setData("text/x-alt-notion",JSON.stringify(bs));delBlocks(ids)});
 $("#selsink").addEventListener("paste",e=>{const page=curPage();if(!page||page.locked||!selBlocks.size)return;e.preventDefault();const ids=selList();const blocks=clipBlocks(e.clipboardData);if(!blocks.length)return;op("Paste",pg=>insertAfter(pg,ids[ids.length-1],blocks));selectBlocks(blocks.map(b=>b.id))});
 function clipBlocks(cd){const j=cd.getData("text/x-alt-notion");if(j){try{return cloneBlocks(cleanBlocks(JSON.parse(j)))}catch{}}
-  const html=cd.getData("text/html");if(html&&/<(p|li|h[1-6]|table|pre|blockquote|div|br)\b/i.test(html)){const d=DP.parseFromString(html,"text/html");const bs=domBlocks(d.body,{});if(bs.length)return bs}
-  const t=cd.getData("text/plain");return t?mdBlocks(t,{}):[]}
+  const t=cd.getData("text/plain"),html=cd.getData("text/html");
+  /* copied from a code editor (VS Code marks it; others paste a white-space:pre box): one code block, indentation kept, as Notion does */
+  const vs=cd.getData("vscode-editor-data");const preBox=html&&/^\s*(<meta[^>]*>\s*)?<div[^>]*white-space:\s*pre[;"]/i.test(html);
+  if(t&&/\n/.test(t.trim())&&(vs||preBox)){let lang="";try{lang=String(JSON.parse(vs).mode||"")}catch{}lang={shellscript:"Bash",cpp:"C++",csharp:"C#",javascriptreact:"JavaScript",typescriptreact:"TypeScript"}[lang]||lang;
+    return [mkBlock("code",{text:t.replace(/\r\n?/g,"\n").replace(/\n$/,""),lang:CODELANGS.find(l=>l&&l.toLowerCase()===lang.toLowerCase())||""})]}
+  if(html&&/<(p|li|h[1-6]|table|pre|blockquote|div|br)\b/i.test(html)){const d=DP.parseFromString(html,"text/html");const bs=domBlocks(d.body,{});if(bs.length)return bs}
+  /* inline-only HTML (a phrase copied from a web page): keep its bold/italic/links */
+  if(html&&/<(b|strong|i|em|u|s|del|strike|code|a)\b/i.test(html)){const x=cleanInline(DP.parseFromString(html,"text/html").body.innerHTML).replace(/^(\s|<br>)+|(\s|<br>)+$/g,"");if(x)return [mkBlock("text",{html:x})]}
+  /* plain text: one block per line, as Notion pastes it */
+  return t?mdBlocks(t,{lines:true}):[]}
 /* ----- editor events ----- */
 let ipop=null;      // inline popup: slash or mention {rec,kind,blockId}
 function closeIpop(){if(ipop){ipop=null;closePops(0)}}
@@ -216,8 +226,8 @@ function slashItems(b){const page=curPage();const mk=(type,extra)=>()=>{applySla
     B("code"),{label:"File",icon:"file",hint:"Attach any file from this computer.",kw:"file attachment upload",on:mk("file","")},{label:"Web bookmark",icon:"link",hint:"Adds the link. Previews of web pages can't load in this app.",kw:"bookmark link url web",on:mk("bookmark")},
     {head:L("Database")});
   for(const [l,i,v] of [["Table view","table","table"],["Board view","board","board"],["Gallery view","gallery","gallery"],["List view","list","list"]])its.push({label:l,icon:i,hint:"Add a new database to this page.",kw:"database db "+v,on:mk("db",v)});
-  const DBX=(l,v,hint,kw)=>({label:l,icon:v==="board"?"board":v==="list"?"list":"calendar",hint,kw:"database db "+kw,on:mk("db",v)});
-  its.splice(its.length,0,DBX("Feed view","list","Shown as a List view here.","feed"),DBX("Dashboard view","board","Shown as a Board view here.","dashboard"),{label:"Calendar view",icon:"calendar",hint:"Add a new database to this page.",kw:"database db calendar",on:mk("db","calendar")},DBX("Timeline view","calendar","Shown as a Calendar view here.","timeline gantt"),
+  const DBX=(l,v,hint,kw)=>({label:l,icon:v==="board"?"board":v==="list"?"list":v==="timeline"?"clock":"calendar",hint,kw:"database db "+kw,on:mk("db",v)});
+  its.splice(its.length,0,DBX("Feed view","list","Shown as a List view here.","feed"),DBX("Dashboard view","board","Shown as a Board view here.","dashboard"),{label:"Calendar view",icon:"calendar",hint:"Add a new database to this page.",kw:"database db calendar",on:mk("db","calendar")},DBX("Timeline view","timeline",null,"timeline gantt"),
     ...["Vertical bar chart","Horizontal bar chart","Line chart","Donut chart","Number chart"].map(l=>DBX(l,"board","Charts aren't drawn here: a Board grouped by a property shows the counts.","chart graph")),
     {label:"Database - Inline",icon:"table",hint:"Add a database to this page.",kw:"database db inline",on:()=>{const pid=curPage().id;stripTrigger(b.id,"/");ipop=null;newDbCard(pid,()=>applySlash(b.id,"db","table"))}},{label:"Database - Full page",icon:"table",hint:"Add a database as a sub-page.",kw:"database db full page",on:mk("dbpage")},
     {label:"Linked view of data source",icon:"arrow",hint:"Links to an existing database.",kw:"linked database view",on:mk("link")});
@@ -287,7 +297,9 @@ function onKey(e){const t=e.target;const page=curPage();if(!page||page.locked||!
   if(m&&e.key==="/"){e.preventDefault();blockMenu(blkEl,[id]);return}
   if(m&&e.shiftKey&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();const off=caretOffset(t);commit();moveBlocks([id],e.key==="ArrowUp"?-1:1);focusBlock(id,off);return}
   if(m&&!e.shiftKey&&(e.key==="d"||e.key==="D")){e.preventDefault();e.stopPropagation();commit();dupBlocks([id]);return}
-  if(t.tagName==="PRE"){if(e.key==="Tab"){e.preventDefault();document.execCommand("insertText",false,"  ")}
+  if(t.tagName==="PRE"){if(m&&e.altKey&&/^Digit\d$/.test(e.code)){e.preventDefault();const ty=["text","h1","h2","h3","todo","bul","num","toggle","code","page"][+e.code.slice(5)];commit();turnInto([id],ty);focusBlock(id,0);return}
+    if(e.key==="Tab"&&e.shiftKey){e.preventDefault();codeOutdent(t)}
+    else if(e.key==="Tab"){e.preventDefault();document.execCommand("insertText",false,"  ")}
     else if(e.key==="Enter"&&(m||e.shiftKey)){e.preventDefault();const nb=mkBlock("text");op("New block",pg=>insertAfter(pg,id,[nb]),[nb.id,0])}
     else if(e.key==="Enter"){e.preventDefault();document.execCommand("insertText",false,"\n")}
     else if(e.key==="Backspace"&&!t.textContent){e.preventDefault();commit();turnInto([id],"text");focusBlock(id,0)}
@@ -305,6 +317,8 @@ function onKey(e){const t=e.target;const page=curPage();if(!page||page.locked||!
   if(!t.classList.contains("bt"))return;const f=findBlock(page,id);if(!f)return;const b=f.b;
   if(m&&e.shiftKey&&(e.key==="s"||e.key==="S")){e.preventDefault();commit();document.execCommand("strikeThrough");syncEl(t);return}
   if(m&&(e.key==="e"||e.key==="E")){e.preventDefault();commit();toggleCode(t);return}
+  if(m&&e.shiftKey&&e.code==="KeyH"&&t.classList.contains("bt")){e.preventDefault();if(!getSelection().isCollapsed){commit();wrapColor(t,S.lastColor||"yellow_bg")}return}
+  if(m&&e.altKey&&e.code==="KeyT"){e.preventDefault();toggleAll();return}
   if(m&&(e.key==="k"||e.key==="K")&&!getSelection().isCollapsed){e.preventDefault();e.stopPropagation();linkPrompt(t);return}
   if(m&&e.altKey&&/^Digit\d$/.test(e.code)){e.preventDefault();const ty=["text","h1","h2","h3","todo","bul","num","toggle","code","page"][+e.code.slice(5)];const off=caretOffset(t);commit();turnInto([id],ty);focusBlock(id,off);return}
   if(m&&e.key==="Enter"){e.preventDefault();if(b.type==="todo"||b.type==="toggle"){const off=caretOffset(t);commit();op(b.type==="todo"?"Check to-do":"Toggle",pg=>{const ff=findBlock(pg,id).b;if(ff.type==="todo")ff.checked=!ff.checked;else ff.open=!ff.open},[id,off])}return}
@@ -336,9 +350,14 @@ function onKey(e){const t=e.target;const page=curPage();if(!page||page.locked||!
     if(rg&&ne.contains(rg.startContainer)){const s=getSelection();s.removeAllRanges();s.addRange(rg)}else setCaret(ne,up?"end":0);return}
   if(e.key==="ArrowLeft"&&atStart(t)&&!e.shiftKey&&!e.metaKey){const n=neighbor(id,-1);if(n){e.preventDefault();focusBlock(n.dataset.id,"end")}return}
   if(e.key==="ArrowRight"&&atEnd(t)&&!e.shiftKey&&!e.metaKey){const n=neighbor(id,1);if(n){e.preventDefault();focusBlock(n.dataset.id,0)}return}}
+/* Shift+Tab in a code block removes one indent (two spaces or a tab) from the start of the caret's line, as in Notion */
+function codeOutdent(t){const s=getSelection();if(!s.rangeCount)return;const txt=preText(t);const r=document.createRange();r.selectNodeContents(t);r.setEnd(s.focusNode,s.focusOffset);
+  const pre=document.createElement("pre");pre.append(r.cloneContents());const off=preText(pre).length;const ls=txt.lastIndexOf("\n",off-1)+1;const lead=txt.slice(ls).match(/^(\t| {1,2})/);if(!lead)return;
+  const nt=txt.slice(0,ls)+txt.slice(ls+lead[1].length);t.textContent=nt+(/\n$/.test(nt)?"\n":"");setCaretText(t,Math.max(ls,off-lead[1].length));syncEl(t)}
+function setCaretText(el,n){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while((node=w.nextNode())){if(n<=node.data.length){const r=document.createRange();r.setStart(node,n);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return}n-=node.data.length}setCaret(el,"end")}
 function toggleCode(t){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const r=s.getRangeAt(0);const anc=r.commonAncestorContainer;const inCode=(anc.nodeType===1?anc:anc.parentElement).closest("code");inFmt=true;
   try{if(inCode&&t.contains(inCode)){const txt=document.createTextNode(inCode.textContent);inCode.replaceWith(txt);const nr=document.createRange();nr.selectNode(txt);s.removeAllRanges();s.addRange(nr)}else{document.execCommand("insertHTML",false,'<code data-new="1">'+esc(s.toString())+"</code>");const c=t.querySelector("code[data-new]");if(c){c.removeAttribute("data-new");const nr=document.createRange();nr.selectNodeContents(c);s.removeAllRanges();s.addRange(nr)}}}finally{inFmt=false}syncEl(t)}
-function wrapColor(t,c){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const r=s.getRangeAt(0);const d=h("div");d.append(r.cloneContents());d.querySelectorAll("span[data-c]").forEach(x=>x.replaceWith(...x.childNodes));const inner=cleanInline(d.innerHTML);
+function wrapColor(t,c){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;if(c){S.lastColor=c;saveS()}const r=s.getRangeAt(0);const d=h("div");d.append(r.cloneContents());d.querySelectorAll("span[data-c]").forEach(x=>x.replaceWith(...x.childNodes));const inner=cleanInline(d.innerHTML);
   inFmt=true;try{document.execCommand("insertHTML",false,c?'<span data-c="'+c+'">'+inner+"</span>":inner)}finally{inFmt=false}syncEl(t)}
 function linkPrompt(t){const s=getSelection();if(!s.rangeCount)return;const saved=s.getRangeAt(0).cloneRange();const rect=saved.getBoundingClientRect();
   const inp=h("input.pin",{type:"text",placeholder:L("Paste a link or search pages")});const list=h("div");const el=h("div",{style:{width:"300px"}},inp,list);
@@ -406,9 +425,18 @@ function onPaste(e){const t=e.target.closest("[contenteditable]");const page=cur
   e.preventDefault();
   if(!getSelection().isCollapsed&&safeUrl(plain.trim())&&/^https?:/i.test(plain.trim())&&!/\s/.test(plain.trim())){const s=getSelection();inFmt=true;try{document.execCommand("insertHTML",false,'<a href="'+esc(plain.trim())+'">'+esc(s.toString())+"</a>")}finally{inFmt=false}syncEl(t);return}
   const blocks=clipBlocks(cd);if(!blocks.length)return;
+  if(!getSelection().isCollapsed&&t.classList.contains("bt")){inFmt=true;try{document.execCommand("delete")}finally{inFmt=false}syncEl(t)}
   if(blocks.length===1&&blocks[0].type==="text"&&!blocks[0].children){inFmt=true;try{document.execCommand("insertHTML",false,cleanInline(blocks[0].html))}finally{inFmt=false}syncEl(t);return}
-  const f=findBlock(page,id);const empty=f&&TEXTY.has(f.b.type)&&!f.b.html&&!(f.b.children&&f.b.children.length);commit();
-  op("Paste",pg=>{const ff=findBlock(pg,id);if(empty)ff.arr.splice(ff.i,1,...blocks);else ff.arr.splice(ff.i+1,0,...blocks)},[blocks[blocks.length-1].id,"end"])}
+  const f=findBlock(page,id);
+  if(!f||!t.classList.contains("bt")){commit();op("Paste",pg=>insertAfter(pg,id,blocks),[blocks[blocks.length-1].id,"end"]);return}
+  /* split the block at the caret: the first pasted line joins the text before it, the text after the caret follows the last pasted block (Notion) */
+  const a=fragHtml(edgeFrag(t,true)),z=fragHtml(edgeFrag(t,false));commit();let fid=null,foff="end";
+  op("Paste",pg=>{const ff=findBlock(pg,id);const rest=blocks.slice();const merge=TEXTY.has(ff.b.type)&&rest[0].type==="text"&&!rest[0].children;
+    if(merge)ff.b.html=a+rest.shift().html;else ff.b.html=a;
+    if(z){const l=rest[rest.length-1];if(l&&TEXTY.has(l.type)&&!(l.children&&l.children.length)){foff=inlineText(l.html).length;l.html+=z}else{rest.push(mkBlock("text",{html:z}));foff=0}}
+    const last=rest[rest.length-1]||ff.b;fid=last.id;if(!rest.length&&z)foff=inlineText(a).length;
+    if(!merge&&!a&&!(ff.b.children&&ff.b.children.length))ff.arr.splice(ff.i,1,...rest);else ff.arr.splice(ff.i+1,0,...rest)});
+  if(fid)focusBlock(fid,foff)}
 async function addImages(files,afterId){const made=[];for(const f of files.slice(0,20)){if(f.size>20e6){toast(L("That image is larger than 20 MB."));continue}const aid=await Assets.put(f,f.name);made.push(mkBlock("image",{asset:aid,name:f.name,cap:""}))}
   if(made.length)op("Add image",pg=>insertAfter(pg,afterId,made))}
 /* ----- mouse: drag handle, multi-select, format toolbar ----- */
@@ -470,4 +498,10 @@ function showFmt(){const s=getSelection();const page=curPage();if(!page||page.lo
     h("button.fedit",{type:"button",title:L("Edit with AI")+" ("+MODK+"J)",onmousedown:e=>e.preventDefault(),onclick:selAI(null)},ic("spark"),h("span",L("Edit with AI"))));
   const upd=()=>{if(!fmtEl)return;for(const [c,k] of [["bold",".f-b"],["italic",".f-i"],["underline",".f-u"],["strikeThrough",".f-s"]]){let on=false;try{on=document.queryCommandState(c)}catch{}const b=fmtEl.querySelector(k);b&&b.classList.toggle("on",on)}};
   document.body.append(fmtEl);const w=fmtEl.offsetWidth,hh=fmtEl.offsetHeight;let x=clamp(r.left,8,innerWidth-w-8),y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(50,r.top-hh-8);fmtEl.style.left=x+"px";fmtEl.style.top=y+"px";upd()}
-$("#scroll").addEventListener("scroll",()=>{hideFmt();if(ipop)closeIpop()},{passive:true});
+/* the "/" and "@" menus follow the caret while the page scrolls (typing at the window bottom scrolls the caret into view right after "/"); they close only when the caret leaves the view (QA r2) */
+$("#scroll").addEventListener("scroll",()=>{hideFmt();if(!ipop)return;const t=document.activeElement;const cr=t&&t.isContentEditable?caretRect(t):null;const sr=$("#scroll").getBoundingClientRect();
+  if(!cr||cr.bottom<sr.top||cr.top>sr.bottom){closeIpop();return}const m=ipop.rec&&ipop.rec.el;if(m&&m.isConnected){m.style.maxHeight="";placePop(m,{x:cr.left,y:cr.bottom+2})}},{passive:true});
+
+/* Notion ⌘⌥T / Ctrl+Alt+T: expand or close every toggle on the page (one undo step) */
+function toggleAll(){const page=curPage();if(!page||page.locked)return;let anyOpen=false;walk(page.blocks,b=>{if(b.type==="toggle"||/^h[1-4]$/.test(b.type)&&b.children&&b.children.length&&"open" in b){if(b.open!==false)anyOpen=true}});
+  op("Toggle all",pg=>{walk(pg.blocks,b=>{if(b.type==="toggle"||/^h[1-4]$/.test(b.type)&&"open" in b)b.open=!anyOpen})})}

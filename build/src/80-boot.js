@@ -60,11 +60,11 @@ function seedWelcome(){const refs={};const {res}=applyOps([{op:"create_page",tit
 function seedWorkspace(){let id=[...P.values()].find(p=>p.icon==="👋"&&!inTrash(p)&&!p.parent);id=id?id.id:seedWelcome();useTemplate(TEMPLATES[4]);useTemplate(TEMPLATES[0]);UNDO.length=0;if(id&&P.has(id)){tx("Favorite",()=>{M(id).fav=true});UNDO.length=0;go(id)}}
 /* ---------- global keys ---------- */
 document.addEventListener("keydown",e=>{const m=mod(e);const t=e.target;const inField=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT")&&t.id!=="selsink";const k=e.key.toLowerCase();
-  if(e.key==="Escape"){if(POPS.length){closePops(0);e.preventDefault();return}if(aibar){if(aibar.phase==="writing"||aibar.phase==="review"){if(!aibar.el.contains(e.target))aibar.el.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));return}closeAIBar();return}if(selBlocks.size){clearSel();return}if(innerWidth<=760&&S.side){toggleSide();return}return}
+  if(e.key==="Escape"){if(POPS.length){closePops(0);e.preventDefault();return}/* focus can leave a dialog (its list re-rendered under the click): Esc still closes the top dialog */if(MODALS.length&&!MODALS[MODALS.length-1].o.sticky){e.preventDefault();MODALS[MODALS.length-1].close();return}if(aibar){if(aibar.phase==="writing"||aibar.phase==="review"){if(!aibar.el.contains(e.target))aibar.el.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));return}closeAIBar();return}if(selBlocks.size){clearSel();return}if(innerWidth<760&&S.side){toggleSide();return}return}
   if(e.key==="Tab"&&e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();cycleTab(e.shiftKey?-1:1);return}
   if(!m)return;
   if(k==="k"||k==="p"&&!e.shiftKey){e.preventDefault();if(MODALS.length)return;openSearch();return}
-  if(k==="j"){e.preventDefault();if(MODALS.length)return;const blk=t.closest&&t.closest(".pbody .blk");const page=curPage();
+  if(k==="j"){e.preventDefault();if(MODALS.length){const top=MODALS[MODALS.length-1];if(top.o.peek&&MODALS.length===1)top.close();else return}closePops(0);const blk=t.closest&&t.closest(".pbody .blk");const page=curPage();
     /* owner rule: ⌘J / Ctrl+J opens the chat beside the page; it already knows the page and the selection (inline AI stays on Edit with AI, /ai, the chip and the block menu) */
     if(cur!=="home"){if(S.ai&&document.activeElement&&document.activeElement.closest("#ai"))closeAI();else openAI(true);renderTop();return}
     newChat();if(HM==="chat")renderAI();else go("chat");const ta=$("#aiin textarea");ta&&ta.focus();return}
@@ -80,6 +80,8 @@ document.addEventListener("keydown",e=>{const m=mod(e);const t=e.target;const in
   if(k==="n"&&(MAC||e.altKey)){e.preventDefault();const n=createPage({});go(n.id,{focusTitle:true});return}
   if(k==="l"&&e.shiftKey){e.preventDefault();const dark=S.theme==="dark"||(S.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);S.theme=dark?"light":"dark";saveS();applyTheme();return}
   if(k==="d"&&!e.shiftKey&&cur!=="home"&&!(t.closest&&t.closest(".pbody"))&&!t.isContentEditable){e.preventDefault();const c=duplicatePage(cur);if(c){go(c.id);toast(L("Page duplicated"))}return}
+  /* Notion ⌘⇧U / Ctrl+Shift+U: go up to the parent page */
+  if(k==="u"&&e.shiftKey&&cur!=="home"&&!(t.isContentEditable&&!getSelection().isCollapsed)){const p=P.get(cur);if(p&&p.parent&&P.has(p.parent)){e.preventDefault();go(p.parent)}return}
   if(k==="p"&&e.shiftKey&&cur!=="home"){e.preventDefault();const p=P.get(cur);pickPage({title:"Move page to",exclude:p.id,allowRoot:true,noDb:p.kind==="db"}).then(tg=>{if(tg===undefined)return;if(!movePage(p.id,tg))toast(L("Can't move a page into itself."));refresh(true)})}});
 document.addEventListener("input",e=>{const g=$(".gsw");if(g&&e.target&&e.target.closest&&e.target.closest(".pbody"))g.remove()});
 $("#aifab").append(ic("spark"));$("#aifab").addEventListener("click",()=>openAI(true));
@@ -98,7 +100,7 @@ function dockIcon(){const c=document.createElement("canvas");c.width=c.height=25
   if(ok){try{const rows=await Store.all("pages");for(const r of rows){const p=cleanPage(r);if(p){P.set(p.id,p);setBase(r)}}}catch{Store.ok=false}}
   replayJournals();
   if(!Store.ok)storageFail();
-  KIDS=null;{const k=S.openOn==="home"?"home":(S.tabs[S.tab]||S.last);if(MODES.has(k)){HM=k;cur="home"}else cur=k&&P.has(k)?k:"home";NAV.push(curKey());navI=0;S.tabs[S.tab]=curKey()}if(innerWidth<=760)S.side=false;if(innerWidth<1100)S.ai=false;refresh(true);renderAI();
+  KIDS=null;{const k=S.openOn==="home"?"home":(S.tabs[S.tab]||S.last);if(MODES.has(k)){HM=k;cur="home"}else cur=k&&P.has(k)?k:"home";NAV.push(curKey());navI=0;S.tabs[S.tab]=curKey()}if(innerWidth<760)S.side=false;if(innerWidth<1100)S.ai=false;refresh(true);renderAI();
   window.__ready=true;
   if(!P.size&&!S.onboard){S.onboard=true;saveS();const id=seedWelcome();if(id){S.tabs=["home",id];S.tab=1;NAV.length=0;navI=-1;go(id)}}
   const use=window.claude&&window.claude.use?n=>window.claude.use(n).catch(()=>null):async()=>null;

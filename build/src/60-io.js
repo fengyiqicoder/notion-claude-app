@@ -65,7 +65,7 @@ function inferType(name,vals,total){if(!vals.length)return "text";const every=fn
   if(anyComma&&parts.every(p=>p.length<=40)&&dp<parts.length&&dp<=Math.max(15,parts.length*.6))return "multi_select";
   if(hintTags&&parts.every(p=>p.length<=40))return "multi_select";
   return "text"}
-function cleanRelation(v){return v.split(/,\s*(?=[^()]*(?:\(|$))/).map(s=>{s=s.trim().replace(/\s*\(https?:\/\/[^)]*\)\s*$/,"");if(/\.md$/.test(s)){s=dec(baseOf(s)).replace(/\.md$/,"").replace(/\s[0-9a-f]{32}$/,"")}return s}).filter(Boolean).join(", ")}
+function cleanRelation(v){return v.split(/,\s*(?=[^()]*(?:\(|$))/).map(s=>{s=s.trim().replace(/\s*\((?:https?:\/\/[^)]*|[^()]*\.md)\)\s*$/,"");if(/\.md$/.test(s)){s=dec(baseOf(s)).replace(/\.md$/,"").replace(/\s[0-9a-f]{32}$/,"")}return s}).filter(Boolean).join(", ")}
 async function zipEntries(file,into,depth=0){const zip=await JSZip.loadAsync(file);const names=Object.keys(zip.files);if(names.length>60000)throw new Error("too many files");
   for(const name of names){const f=zip.files[name];if(f.dir||/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)/.test(name))continue;
     if(/\.zip$/i.test(name)&&depth<2&&/Export-|Part-\d+/i.test(name)){const blob=await f.async("blob");await zipEntries(blob,into,depth+1);continue}

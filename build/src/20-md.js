@@ -31,9 +31,11 @@ function inlineMd(html,link){html=cleanInline(html);const escT=t=>t.replace(/([\
       else if(t==="SPAN"&&link&&link.rich)o+='<span data-c="'+n.getAttribute("data-c")+'">'+inner+"</span>";else o+=inner}
     return o})(DP.parseFromString("<body>"+html,"text/html").body)}
 /* ctx: {page(id,type)->href, asset(block)->href, rich:true keeps colors/dates, ids:true prefixes block ids} */
+const escLead=t=>t.split("\n").map(l=>{const m=l.match(/^(\s*)([\s\S]*)$/);let s=m[2];
+  if(/^(#{1,6}(\s|$)|[-+](\s|$)|>|\||!\[)/.test(s))s="\\"+s;else if(/^\d+[.)](\s|$)/.test(s))s=s.replace(/^(\d+)([.)])/,"$1\\$2");else if(/^(-{3,}|\*{3,}|_{3,})\s*$/.test(s))s="\\"+s;return m[1]+s}).join("\n");
 function blocksMd(blocks,ctx={},ind=""){const out=[];const kids=(b,i2)=>b.children&&b.children.length?"\n"+blocksMd(b.children,ctx,i2):"";
   const tag=b=>ctx.ids?"{#"+b.id+"} ":"";
-  for(const b of blocks){const t=TEXTY.has(b.type)?inlineMd(b.html,ctx):"";const in4=ind+"    ";
+  for(const b of blocks){const t=TEXTY.has(b.type)?escLead(inlineMd(b.html,ctx)):"";const in4=ind+"    ";
     switch(b.type){
       case "text":if(!t&&!(b.children&&b.children.length)){if(ctx.ids)out.push(ind+tag(b));break}out.push(ind+tag(b)+t+kids(b,in4));break;
       case "h1":case "h2":case "h3":out.push(ind+"#".repeat(+b.type[1])+" "+tag(b)+t);break;
@@ -63,7 +65,10 @@ function mdBlocks(md,ctx={}){const lines=String(md||"").replace(/\r\n?/g,"\n").s
     const indent=indOf(raw);let line=raw.trim();let fixId=null;const idm=line.match(/^((?:#{1,6}\s+|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|>\s?)?)\{#([A-Za-z0-9_-]{1,64})\}\s?(.*)$/);if(idm){fixId=idm[2];line=idm[1]+idm[3]}
     const mk=(type,o)=>{const b=mkBlock(type,o);if(fixId)b.id=fixId;return b};let m;
     if(fixId&&!line){place(mk("text"),indent,true);i++;blank=true;continue}
-    if((m=line.match(/^(`{3,}|~{3,})\s*([\w+#.-]*)\s*$/))){const f=m[1];i++;const buf=[];while(i<lines.length&&!lines[i].trim().startsWith(f)){let l=lines[i];let k=0;while(k<indent&&l[k]===" ")k++;buf.push(l.slice(k));i++}i++;place(mk("code",{text:buf.join("\n"),lang:m[2]||""}),indent,false);blank=true;continue}
+    /* Notion exports a block equation as $$ … $$: keep it as the equation stand-in (LaTeX code block) */
+    if(line==="$$"&&lines.slice(i+1).some(l=>l.trim()==="$$")){i++;const buf=[];while(i<lines.length&&lines[i].trim()!=="$$"){buf.push(lines[i].trim());i++}i++;place(mk("code",{text:buf.join("\n"),lang:"LaTeX"}),indent,false);blank=true;continue}
+    if(/^\$\$[^$]+\$\$$/.test(line)){place(mk("code",{text:line.slice(2,-2).trim(),lang:"LaTeX"}),indent,false);i++;blank=true;continue}
+    if((m=line.match(/^(`{3,}|~{3,})\s*([^`]{0,40}?)\s*$/))&&!/[<>]/.test(m[2])){const f=m[1];i++;const buf=[];while(i<lines.length&&!lines[i].trim().startsWith(f)){let l=lines[i];let k=0;while(k<indent&&l[k]===" ")k++;buf.push(l.slice(k));i++}i++;place(mk("code",{text:buf.join("\n"),lang:/^plain ?text$/i.test(m[2])?"":(CODELANGS.find(l=>l&&l.toLowerCase()===m[2].toLowerCase())||m[2]||"")}),indent,false);blank=true;continue}
     if(/^<aside>/i.test(line)){lines[i]=lines[i].replace(/<aside>/i,"");const buf=grab(/^<aside>/i,/<\/aside>\s*$/i);const inner=mdBlocks(buf.join("\n"),ctx);
       let icon="💡",html="",rest=inner,cid=null;if(inner.length&&inner[0].type==="text"){html=inner[0].html;cid=inner[0].id;rest=[...(inner[0].children||[]),...inner.slice(1)];const em=html.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*|[\u2190-\u2BFF]\uFE0F?)\s*(?:<br>)?/u);if(em){icon=em[1];html=html.slice(em[0].length)}
         const im=html.match(/^\{#([A-Za-z0-9_-]{1,64})\}\s?/);if(im){cid=im[1];html=html.slice(im[0].length)}}
@@ -86,7 +91,7 @@ function mdBlocks(md,ctx={}){const lines=String(md||"").replace(/\r\n?/g,"\n").s
       const pm=m[2].match(/^page:([A-Za-z0-9_-]{1,64})$/);if(!b&&pm&&P.has(pm[1]))b=mkBlock("link",{page:pm[1]});
       if(b){if(fixId)b.id=fixId;place(b,indent,false);i++;blank=true;continue}}
     const top=stack[stack.length-1];
-    if(!blank&&top.node!==root&&(top.node.type==="text"||top.node.type==="quote")&&top.indent===indent&&!fixId){top.node.html+="<br>"+inl(line);i++;continue}
+    if(!ctx.lines&&!blank&&top.node!==root&&(top.node.type==="text"||top.node.type==="quote")&&top.indent===indent&&!fixId){top.node.html+="<br>"+inl(line);i++;continue}
     place(mk("text",{html:inl(line)}),indent,true);i++;blank=false}
   (function tidy(arr){for(let k=0;k<arr.length;k++){const b=arr[k];if(!b.children)continue;
       if(!b.children.length){delete b.children;continue}

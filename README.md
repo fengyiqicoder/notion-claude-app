@@ -7,7 +7,7 @@ A free AI alternative to Notion that runs as a Claude artifact: Notion's layout,
 - `index.html`: the app (single file).
 - `FEATURES.md`: every control of the original, how each is implemented (code / AI / local / not possible), and the test matrix.
 - `i18n/`: English and Chinese strings.
-- `build/`: sources (`src/`, `build.py`), dictionaries and tests. Paths written as `$SCRATCH` and `$STORE_REPO` are placeholders.
+- `build/`: sources (`src/`, `build.py`) and dictionaries (see `build/README.md`). Paths written as `$SCRATCH` and `$STORE_REPO` are placeholders.
 
 Part of [Claude AppStore](https://github.com/fengyiqicoder/claude-appstore).
 

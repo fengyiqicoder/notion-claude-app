@@ -21,7 +21,7 @@ const COLORSET=new Set([...COLORS,...COLORS.map(c=>c+"_bg")]);
 const BTYPES=["text","h1","h2","h3","bul","num","todo","toggle","quote","callout","div","code","table","image","file","page","link","db","columns","column"];
 const TEXTY=new Set(["text","h1","h2","h3","bul","num","todo","toggle","quote","callout"]);
 const PTYPES=["title","text","number","select","multi_select","status","date","checkbox","url","email","phone","person","relation","created_time","last_edited_time"];
-const VTYPES=["table","board","list","calendar","gallery"];
+const VTYPES=["table","board","list","calendar","gallery","timeline"];
 const GRADS=["linear-gradient(120deg,#f6d365,#fda085)","linear-gradient(120deg,#a1c4fd,#c2e9fb)","linear-gradient(120deg,#d4fc79,#96e6a1)","linear-gradient(120deg,#fbc2eb,#a6c1ee)","linear-gradient(120deg,#84fab0,#8fd3f4)","linear-gradient(120deg,#ff9a9e,#fecfef)","linear-gradient(120deg,#30cfd0,#330867)","linear-gradient(120deg,#667eea,#764ba2)","linear-gradient(120deg,#fdfbfb,#ebedee)","linear-gradient(120deg,#434343,#000)","linear-gradient(120deg,#f093fb,#f5576c)","linear-gradient(120deg,#4facfe,#00f2fe)"];
 const SOLID={gray:"#9b9a97",brown:"#937264",orange:"#ffa344",yellow:"#ffdc49",green:"#4dab9a",blue:"#529cca",purple:"#9a6dd7",pink:"#e255a1",red:"#ff7369"};
 
@@ -68,6 +68,8 @@ const ICONS={
  bulb:'<path d="M5.500 10.500a4 4 0 1 1 5 0c-.5.500-.7 1-.7 1.700H6.200c0-.700-.200-1.200-.700-1.700zM6.500 14h3"/>',toggle:'<path d="m4 4.500 4 3.500-4 3.500z" fill="currentColor"/><path d="M10 8h4"/>',num:'<path d="M6.500 4.500H14M6.500 8H14M6.500 11.500H14M2.300 3.500l.9-.5v3M2.200 9.700h1.600L2.200 12h1.700"/>',
  arrow:'<path d="M4 12 12 4M6 4h6v6"/>',file:'<path d="M9.500 2.500 5 7a2.300 2.300 0 0 0 3.300 3.300l4.200-4.300a1.500 1.500 0 0 0-2.200-2.100L6.200 8"/>',info:'<circle cx="8" cy="8" r="5.800"/><path d="M8 7.300v3.500M8 5.200v.3"/>',
 };
+ICONS.expand='<path d="M9.5 2.5h4v4M13.5 2.5 8.5 7.5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>';
+ICONS.grid='<path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>';
 function ic(name,cls){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 16 16");s.setAttribute("class","ic"+(cls?" "+cls:""));s.setAttribute("aria-hidden","true");s.innerHTML=ICONS[name]||ICONS.page;return s}
 
 /* ---------- settings (small, localStorage) ---------- */
@@ -132,7 +134,7 @@ function cleanBlocks(arr,depth=0){const out=[];if(!Array.isArray(arr)||depth>14)
     if(TEXTY.has(type))b.html=str(r.html,200000);
     if(type==="todo")b.checked=!!r.checked;if(type==="toggle")b.open=!!r.open;
     if(type==="callout")b.icon=str(r.icon,16)||"💡";
-    if(type==="code"){b.text=str(r.text,500000);b.lang=str(r.lang,30).replace(/[^\w+#. -]/g,"")}
+    if(type==="code"){b.text=str(r.text,500000);b.lang=str(r.lang,30).replace(/[^\w+#. \/-]/g,"")}
     if(type==="table"){b.header=!!r.header;b.rows=(Array.isArray(r.rows)?r.rows:[]).slice(0,2000).map(row=>(Array.isArray(row)?row:[]).slice(0,60).map(c=>str(c,20000)));
       const w=Math.max(1,...b.rows.map(x=>x.length));if(!b.rows.length)b.rows=[["",""],["",""]];b.rows.forEach(x=>{while(x.length<w)x.push("")})}
     if(type==="image"||type==="file"){b.asset=okId(r.asset)?r.asset:null;b.name=str(r.name,300);b.cap=str(r.cap,5000);if(type==="image")b.w=clamp(num(r.w,0),0,2000)}
@@ -256,10 +258,12 @@ async function flush(){clearTimeout(saveT);if(flushing)await flushing;if(!dirty.
         if(!p){ps.delete(id);dd.put({id,ts:Date.now()});continue}
         const g=ps.get(id);g.onsuccess=()=>{const o=g.result,q=P.get(id)||p,bs=BASE.get(id);
           if(o&&!FORCE.has(id)&&(!bs||J(o)!==bs.j)&&J(o)!==J(q)){const t=cleanPage(o);
-            if(t){const m=mergePages(baseObj(id),t,cleanPage(JSON.parse(J(q)))||q);merged.push({id,mine:q,theirs:t});P.set(id,m);ps.put(m);wrote.push(m);dd.delete(id);return}}
-          ps.put(q);wrote.push(q);dd.delete(id)}}})}
+            if(t){const m=mergePages(baseObj(id),t,cleanPage(JSON.parse(J(q)))||q);merged.push({id,mine:q,theirs:t});P.set(id,m);ps.put(m);wrote.push([id,num(m.updated),J(m)]);dd.delete(id);return}}
+          /* BASE must be the exact JSON written now: the live object keeps changing while the write is in flight (typing), and a later
+             BASE would make the next save see a phantom "other window" edit and duplicate the block (QA r2) */
+          ps.put(q);wrote.push([id,num(q.updated),J(q)]);dd.delete(id)}}})}
     catch(e){ids.forEach(i=>{INFL.delete(i);dirty.add(i)});storageFail(e);return}
-    FORCE.clear();for(const p of wrote)setBase(p);ids.forEach(i=>INFL.delete(i));
+    FORCE.clear();for(const [id,u,j] of wrote)BASE.set(id,{u,j});ids.forEach(i=>INFL.delete(i));
     for(const id of ids){const p=P.get(id);if(p)Hist.maybe(p)}
     if(merged.length){KIDS=null;for(const x of merged){dropUndoFor(x.id,P.get(x.id));Hist.snapshot(x.theirs,true);Hist.snapshot(Object.assign({},x.mine,{updated:x.mine.updated}),true)}if(merged.some(x=>x.id===cur||pathOf(cur).some(y=>y.id===x.id)))refresh(true);else refresh();toast(L("This page was also changed in another window. Both sets of changes were kept."))}
     if(!dirty.size)clearJournal();
@@ -310,14 +314,20 @@ function addPage(p){M(p.id);P.set(p.id,p);dirty.add(p.id);KIDS=null;return p}
 function removePage(id){M(id);P.delete(id);dirty.add(id);KIDS=null}
 function commit(){if(!TX)return null;const t=TX;TX=null;clearTimeout(typeT);if(!t.before.size)return null;const after=new Map();let diff=false;
   for(const [id,b] of t.before){const a=P.has(id)?JSON.stringify(P.get(id)):null;after.set(id,a);if(a!==b)diff=true}
-  if(!diff)return null;const step={label:t.label,before:t.before,after};UNDO.push(step);if(UNDO.length>120)UNDO.shift();REDO.length=0;scheduleSave();return step}
+  if(!diff)return null;const step={label:t.label,before:t.before,after};let sz=0;for(const m of [t.before,after])for(const v of m.values())sz+=v?v.length:0;step.sz=sz;UNDO.push(step);
+  /* deep history like Notion: up to 1,000 steps, bounded by memory (64 MB of snapshots) instead of a flat 120 */
+  if(UNDO.length>1000)UNDO.splice(0,UNDO.length-1000);{let tot=0;for(const x of UNDO)tot+=x.sz||0;while(UNDO.length>1&&tot>64e6)tot-=UNDO.shift().sz||0}REDO.length=0;scheduleSave();return step}
 function tx(label,fn){begin(label);let r;try{r=fn()}finally{commit()}return r}
 /* fold the last n undo steps into one (a control that needs two edits is still one ⌘Z) */
 function mergeLast(n){if(UNDO.length<n)return;const s=UNDO.splice(-n);const before=new Map(),after=new Map();for(const x of s){for(const [k,v] of x.before)if(!before.has(k))before.set(k,v);for(const [k,v] of x.after)after.set(k,v)}UNDO.push({label:s[0].label,before,after})}
 function applyState(map){const now=Date.now();for(const [id,json] of map){if(json==null){if(P.has(id)){P.delete(id)}}else{const p=JSON.parse(json);p.updated=now;P.set(id,p)}dirty.add(id)}KIDS=null;scheduleSave()}
 function undoStep(step){const i=UNDO.indexOf(step);if(i<0)return false;commit();UNDO.splice(i,1);applyState(step.before);REDO.push(step);afterUndo();return true}
-function undo(){commit();const s=UNDO.pop();if(!s){toast(L("Nothing to undo"));return}applyState(s.before);REDO.push(s);afterUndo();toast(L("Undone")+": "+L(s.label))}
-function redo(){commit();const s=REDO.pop();if(!s){toast(L("Nothing to redo"));return}applyState(s.after);UNDO.push(s);afterUndo();toast(L("Redone")+": "+L(s.label))}
+/* an undo/redo that changes the body of a page you are not looking at first opens that page, so the change is never invisible (QA r2) */
+function stepPage(step){let hit=null;for(const [id,b] of step.before){const a=step.after&&step.after.get(id);if(!a||!b)continue;if(id===cur)return null;
+    if(!hit&&a.length<4e6&&b.length<4e6){try{const pa=JSON.parse(a),pb=JSON.parse(b);if(pa.kind==="page"&&J(pa.blocks)!==J(pb.blocks))hit=id}catch{}}}return hit}
+function showStep(s){const g=stepPage(s);if(g&&P.has(g)&&!inTrash(P.get(g))&&typeof go==="function")go(g)}
+function undo(){commit();const s=UNDO.pop();if(!s){toast(L("Nothing to undo"));return}showStep(s);applyState(s.before);REDO.push(s);afterUndo();toast(L("Undone")+": "+L(s.label))}
+function redo(){commit();const s=REDO.pop();if(!s){toast(L("Nothing to redo"));return}showStep(s);applyState(s.after);UNDO.push(s);afterUndo();toast(L("Redone")+": "+L(s.label))}
 function afterUndo(){if(cur!=="home"&&!P.has(cur))cur="home";selBlocks.clear();refresh(true)}
 let typeT=0;
 

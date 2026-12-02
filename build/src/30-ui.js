@@ -17,7 +17,7 @@ function menu(at,items,opts={}){const el=h("div",{role:"menu"});const level=opts
   const build=(q)=>{el.querySelectorAll(".mi,.msep,.mh,.mc").forEach(x=>x.remove());rows.length=0;idx=-1;
     const its=(typeof items==="function"?items():items).filter(Boolean);
     for(const it of its){if(it.sep){if(!q)el.append(h("div.msep"));continue}if(it.head){if(!q)el.append(h("div.mh",it.head));continue}if(it.custom){const c=it.custom;c.classList.add("mc");el.append(c);continue}
-      const text=it.user?it.label:L(it.label);if(q&&!text.toLowerCase().includes(q)&&!(it.kw||"").includes(q))continue;
+      const text=it.user?it.label:L(it.label);/* Notion also accepts the English command names in other languages (/todo, /h1 …) */if(q){const hay=(text+" "+(it.kw||"")+" "+(it.user?"":String(it.label))).toLowerCase();/* Notion matches word by word ("/database inline" finds "Database - Inline") */if(!hay.includes(q)&&!q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))continue}
       const b=h("button.mi"+(it.danger?".danger":"")+(it.disabled?".off":""),{role:"menuitem",type:"button","aria-disabled":it.disabled?"true":null,title:it.disabled&&it.why?L(it.why):null},it.icon?ic(it.icon):null,it.em?h("span.em",{"data-no-i18n":""},it.em):null,it.swatch||null,
         h("span.ml",it.user?{"data-no-i18n":""}:null,text,it.hint&&!opts.nohint?h("small",L(it.hint)):null),
         it.toggle!=null?h("span.sw"+(it.toggle?".on":"")):null,it.checked?h("span.mk2",ic("check")):null,it.kbd?h("span.mk2",it.kbd):null,it.sub?h("span.mk2",ic("chev")):null);
@@ -54,7 +54,7 @@ function modal(o){const prev=document.activeElement;const box=h("div.modal"+(o.c
     else if(e.key==="Enter"&&o.enter&&!e.shiftKey&&e.target.tagName!=="TEXTAREA"&&e.target.tagName!=="BUTTON"){e.preventDefault();o.enter(rec)}
     else if(e.key==="Tab"){const f=$$("button:not([disabled]),input:not([type=hidden]),textarea,select,[tabindex='0']",box).filter(x=>x.offsetParent);if(!f.length)return;const i=f.indexOf(document.activeElement);
       if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
-    if(!(mod(e)&&"zZyY".includes(e.key)))e.stopPropagation()});
+    if(!(mod(e)&&("zZyY".includes(e.key)||o.peek&&"jJ".includes(e.key))))e.stopPropagation()});
   closePops(0);document.body.append(ov);MODALS.push(rec);
   const f=o.focus||box.querySelector("input,textarea,button.pri,button");f&&f.focus({preventScroll:true});return rec}
 function confirmDlg(title,text,okLabel,red){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v)};
@@ -83,7 +83,7 @@ const curKey=()=>cur==="home"?HM:cur;
 function go(id,o={}){commit();closePops(0);let key=id;if(MODES.has(id)){HM=id;id="home"}else if(!P.has(id)){id="home";HM="home";key="home"}
   if(!o.nav&&NAV[navI]!==key){NAV.splice(navI+1);NAV.push(key);navI=NAV.length-1;if(NAV.length>100){NAV.shift();navI--}}
   cur=id;S.last=key;S.tabs[S.tab]=key;document.body.classList.toggle("chatmode",cur==="home"&&HM==="chat");if(id!=="home"){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,30);const sn=S.seen&&typeof S.seen==="object"&&!Array.isArray(S.seen)?S.seen:{};sn[id]=Date.now();for(const k of Object.keys(sn))if(!S.recent.includes(k))delete sn[k];S.seen=sn;for(const a of pathOf(id).slice(0,-1))if(a.kind!=="db")S.exp[a.id]=1}saveS();selBlocks.clear();
-  if(innerWidth<=760&&S.side){S.side=false;document.body.classList.add("nos")}
+  if(innerWidth<760&&S.side){S.side=false;document.body.classList.add("nos")}
   refresh(true);$("#scroll").scrollTop=0;
   if(o.focusTitle){const t=$(".ptitle");t&&t.focus()}}
 function navBack(d){const i=navI+d;if(i<0||i>=NAV.length)return;navI=i;go(NAV[i],{nav:true})}
@@ -118,7 +118,7 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
       ondragover:e=>{if(![...e.dataTransfer.types].includes("text/x-page"))return;e.preventDefault();const b=r.getBoundingClientRect();const low=e.clientY>b.top+b.height*.7;r.classList.toggle("dropb",low);r.classList.toggle("dropin",!low)},
       ondragleave:()=>r.classList.remove("dropb","dropin"),
       ondrop:e=>{e.preventDefault();const low=r.classList.contains("dropb");r.classList.remove("dropb","dropin");const id=e.dataTransfer.getData("text/x-page");if(!okId(id)||id===p.id||!P.has(id))return;
-        if(low){const par=p.parent||null;if(P.get(id).parent!==par){if(!movePage(id,par)){toast(L("Can't move a page into itself."));return}}tx("Move page",()=>{const sib=kidsOf(par,true).filter(x=>x.id!==id);const at=sib.findIndex(x=>x.id===p.id);sib.splice(at+1,0,P.get(id));sib.forEach((x,i)=>{if(x.order!==i+1)M(x.id).order=i+1})})}
+        if(low){const par=p.parent||null;const n0=UNDO.length;if(P.get(id).parent!==par){if(!movePage(id,par)){toast(L("Can't move a page into itself."));return}}tx("Move page",()=>{const sib=kidsOf(par,true).filter(x=>x.id!==id);const at=sib.findIndex(x=>x.id===p.id);sib.splice(at+1,0,P.get(id));sib.forEach((x,i)=>{if(x.order!==i+1)M(x.id).order=i+1})});if(UNDO.length-n0===2)mergeLast(2)}
         else{if(!movePage(id,p.id)){toast(L("Can't move a page into itself."));return}S.exp[sec+p.id]=1;saveS()}refresh(true)}},
       h("button.tw"+(open?".open":""),{title:L(open?"Close":"Open"),"aria-label":L(open?"Close":"Open"),onclick:e=>{e.stopPropagation();if(open)delete S.exp[sec+p.id];else S.exp[sec+p.id]=1;saveS();renderSide()}},ic("chev")),
       h("span.ti",pageIcon(p)),U(titleOf(p),"tt"),
@@ -135,7 +135,7 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
     {label:"Database",icon:"table",on:()=>newDbCard(null,()=>{const d=newDatabase(null);go(d.id,{focusTitle:true})})}]);
   const tab=S.stab==="chat"||S.stab==="meet"?S.stab:"home";const nav=h("div#snav");const hide=S.hideSec||{};
   if(tab==="home"){
-    nav.append(h("button.si",{onclick:newMenu},ic("edit"),L("New page")),h("button.si"+(cur==="home"&&HM==="chat"?".on":""),{onclick:newChatGo},ic("chat"),L("New chat"),h("kbd",MODK+"J")),h("button.si"+(cur==="home"&&HM==="library"?".on":""),{onclick:()=>go("library")},ic("book"),L("Library")));
+    nav.append(h("button.si",{onclick:newPage},ic("edit"),L("New page")),h("button.si"+(cur==="home"&&HM==="chat"?".on":""),{onclick:newChatGo},ic("chat"),L("New chat"),h("kbd",MODK+"J")),h("button.si"+(cur==="home"&&HM==="library"?".on":""),{onclick:()=>go("library")},ic("book"),L("Library")));
     /* Upcoming events: Notion reads a connected calendar; here it lists dates from your own databases */
     const up=upcoming(14,3);if(!hide.up)tree.append(h("div.sh",L("Upcoming events")));
     if(hide.up){}else if(up.length)up.forEach(u=>tree.append(h("div.tr"+(cur===u.r.id?".on":""),{role:"treeitem","data-id":u.r.id,style:{paddingLeft:"4px"},onclick:()=>go(u.r.id)},h("span.tw0"),h("span.ti",ic("calendar")),U(titleOf(u.r),"tt"),h("span.tdate",u.day===today()?L("Today"):fmtDate(u.day)))));
@@ -162,16 +162,18 @@ function renderSide(){const side=$("#side");document.body.classList.toggle("nos"
   const custMenu=e=>{const tg=(k,label)=>({label,toggle:!hide[k],keep:true,on:()=>{const x={...(S.hideSec||{})};x[k]=!x[k];S.hideSec=x;saveS();renderSide()}});menu(e.currentTarget,[{head:L("Show in sidebar")},tg("up","Upcoming events")])};
   side.replaceChildren(
     h("div#stop",h("button.ib",{title:L("Close sidebar")+" ("+MODK+"\\)","aria-label":L("Close sidebar"),onclick:toggleSide},ic("side")),h("span.sfill"),
-      h("button.ib",{title:L("New page")+" ("+MODK+(MAC?"N":"Alt+N")+")","aria-label":L("New page"),onclick:newPage},ic("edit"))),
+      h("button.ib",{title:L("New page")+" ("+MODK+(MAC?"N":"Alt+N")+")","aria-label":L("New page"),onclick:e=>newMenu(e)},ic("edit"))),
     h("button#sask",{onclick:()=>openSearch()},ic("search"),h("span",L("Search or ask")),h("kbd",MODK+"K")),
     h("div.srow#stabs",stabBtn("home","home","Home"),stabBtn("chat","chat","Chat"),stabBtn("meet","calendar","Meetings")),
     nav,tree,
     h("button.si#scust",{onclick:custMenu},ic("tune"),L("Customize sidebar")),
     h("div#sfoot",h("div#ws",h("button#wsname",{title:L("Workspace"),onclick:wsMenu},h("i",{"data-no-i18n":""},(wsn.trim()[0]||"W").toUpperCase()),U(wsn),ic("down"))),
       h("button.ib",{title:L("Help and keyboard shortcuts"),"aria-label":L("Help and keyboard shortcuts"),onclick:helpMenu},ic("help")),
-      h("button.ib#sapps",{title:L("Library, Trash, more…"),"aria-label":L("Library, Trash, more…"),onclick:appsMenu},ic("cols"))));
+      h("button.ib#sapps",{title:L("Library, Trash, more…"),"aria-label":L("Library, Trash, more…"),onclick:appsMenu},ic("grid"))));
   $("#tree").scrollTop=st}
-function toggleSide(){S.side=!S.side;saveS();document.body.classList.toggle("nos",!S.side);renderTop()}
+function toggleSide(){S.side=!S.side;saveS();document.body.classList.toggle("nos",!S.side);document.body.classList.remove("sidehover");renderTop()}
+addEventListener("mousemove",e=>{const b=document.body;if(!b.classList.contains("nos")){b.classList.remove("sidehover");return}
+  if(e.clientX<=8&&e.clientY>40&&!MODALS.length)b.classList.add("sidehover");else if(b.classList.contains("sidehover")&&!POPS.length){const r=$("#side").getBoundingClientRect();if(e.clientX>r.right+24)b.classList.remove("sidehover")}});
 function pageRowMenu(at,p){menu(at,[{head:L(p.kind==="db"?"Database":"Page")},
   {label:p.fav?"Remove from Favorites":"Add to Favorites",icon:"star",on:()=>{tx("Favorite",()=>{M(p.id).fav=!p.fav});refresh()}},
   {sep:1},{label:"Copy link",icon:"link",on:()=>copyLink(p)},

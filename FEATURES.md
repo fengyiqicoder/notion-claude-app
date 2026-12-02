@@ -115,7 +115,7 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Slash: Media | Video · Audio | F | Oc | X | FO | LOCAL: attached as files |
 | Slash: Media | Web bookmark | F | Oc | X | FO | LOCAL: link |
 | Slash: Database | Table · Board · Gallery · List · Calendar view | M | Oc | X, T3 | MO | CODE (kept) |
-| Slash: Database | Feed · Dashboard · Timeline view | F | Oc | X | FO | LOCAL: List · Board · Calendar |
+| Slash: Database | Feed · Dashboard · Timeline view | F | Oc | X | FO | LOCAL: List · Board; Timeline view is CODE (own timeline layout, re-check 2026-12-02) |
 | Slash: Database | Map view | F | Oc | X | FO | REMOVED (map server) |
 | Slash: Database | Vertical / Horizontal bar · Line · Donut · Number chart | F | Oc | X, $ | FO | LOCAL: Board grouped (counts) |
 | Slash: Database | Form | F | Oc | X | FO | REMOVED (answers from other people) |
@@ -159,7 +159,7 @@ Inventory sources: NOTION_WEB_LIVE.md and NOTION_DESKTOP_LIVE.md Part 2 (live, 2
 | Column header | Show page icon · Freeze · Unwrap content | F | Oc | X | FO | CODE (filter: display choices; Freeze pins columns up to this one, Unwrap per column) |
 | View settings | View name · Layout › · Property visibility › · Filter › · Sort › · Group › | M | Oc | X, T3 | MO | CODE (kept; layout picker) |
 | Layout | Table · Board · Calendar · List · Gallery | M | Oc | X, T3 | MO | CODE |
-| Layout | Timeline · Chart · Feed | F | Oc | X, $ (chart) | FO | LOCAL: Calendar · Board · List |
+| Layout | Timeline · Chart · Feed | F | Oc | X, $ (chart) | FO | Timeline: CODE (bars by Date, Today, ‹ ›, scrolls sideways inside the view; re-check 2026-12-02) · Chart: LOCAL Board · Feed: LOCAL List |
 | Layout | Map | F | Oc | X | FO | REMOVED (map server) |
 | Layout | Switches (data source title, vertical lines, page icon, wrap), Open pages in (Side / Center peek / Full page), Load limit (10/25/50/100/All + Load more) | F | Oc | X | FO | CODE (filter: display choices) |
 | View settings | Conditional color › | F | Oc | X, $ | FO | LOCAL: option colours |
@@ -501,3 +501,63 @@ Every "many users + frequent" (MF) control, tested one by one with real mouse an
 Round 3 (builder, 2026-11-30): `tests/t13-layout3.mjs`, 43 checks, run in en-US and zh-CN, with Mac ⌘ and with Windows Ctrl (Win32 emulation); light/dark and widths are covered by `t8-smoke` (1280/900/600/400 × light/dark, 0 fails).
 
 Open P0/P1 in quadrant one: 0.
+
+## Re-check 2026-12-02
+
+Independent re-check against the live Notion reference captured 2026-12-02 (`research/alt-src/notion/ref-live/`, `NOTION_LIVE.md`) under the current rules (100% layout by eye, shrink like the original with no toolbar scroll box, networked surfaces removed, original shortcuts keep their meaning). Sources: `research/alt-src/notion/src/` (a fresh build reproduced the shipped file byte-for-byte before any change). Own suites and fixtures: `research/alt-src/notion/recheck/` (`run-all.sh`); plain review screenshots: `research/alt-src/notion/review/`.
+
+**Ask Claude shortcut (decision):** ⌘J / Ctrl+J stays. In Notion ⌘J is the Notion AI shortcut (Ask AI ⌘J in the block menu and slash Actions, NOTION_LIVE), so Claude standing in for Notion AI on ⌘J keeps the original meaning; no other Notion shortcut is taken by Claude, and ⌘⇧Y is not needed here.
+
+### Found and fixed
+| Sev | What was wrong | Fix |
+|---|---|---|
+| P0 | Code block lost its line breaks: Chrome writes Enter / pasted lines in the plaintext-only `<pre>` as `<br>`, and the model read `textContent`, so "a=1⏎b=2" was saved as "a=1b=2" (data loss on every multi-line code block typed or pasted) | read the `<pre>` with an explicit line-break walker (`preText`) |
+| P1 | Table row **OPEN** went to the full page; Notion (and the view's own "Open pages in: Side peek" setting) opens the side peek | OPEN calls the peek, honours the view setting |
+| P1 | Database view tabs were a horizontal **scroll box** (`overflow-x:auto`) | Notion's overflow: tabs that do not fit go into "N more…" (lists the hidden views + New view); one-view databases show only the title row |
+| P1 | Narrow widths did not shrink like Notion: sidebar became an overlay and auto-hid at 760; toolbar never dropped icons; no single-dropdown header | sidebar stays docked 270 px down to 760 (overlay only below); ≤1000 px the toolbar drops Filter · Sort · Automations · AI · Search (reachable in View settings); ≤760 the header becomes one "Table ▾" dropdown + settings, no New; "Edited …" text dropped first (≤1400) |
+| P1 | Undo history capped at 120 steps: after a long session ⌘Z stopped short of the start (300/400-op random runs failed) | up to 1,000 steps, bounded by 64 MB of snapshots |
+| P1 | Slash search did not match word by word: `/database inline` (Notion's documented path) closed the menu; English command names (`/numbered`, `/divider`, `/2 columns`) found nothing in the Chinese UI | word-by-word match over label, keywords and the English command name |
+| P1 | Notion shortcuts missing: ⌘⌥T / Ctrl+Alt+T (expand/close all toggles), ⌘⇧H / Ctrl+Shift+H (last text/highlight colour), ⌘⇧U / Ctrl+Shift+U (go to parent page), ⌘⌥0–9 inside a code block | implemented with Notion's meaning |
+| P1 | Timeline view absent: "Timeline" in the layout picker and `/timeline view` silently made a Calendar | own Timeline view: one bar per page from its Date (to its end date), Today, ‹ ›, red today line, double-click to add, scrolls sideways inside the view only |
+| P2 | Sidebar 248 px (Notion 270); heading top margins too small (H1 2em / H2 1.4em / H3 1em in Notion); slash menu 520 px tall, 280 wide (Notion ≈ 360 / 324); "Get started with" chips mid-page (Notion: near the window bottom); apps-grid icon was a columns icon | matched |
+| P2 | Sidebar "New page" row opened a menu and the compose icon created a page; Notion is the other way round | swapped |
+| P2 | Board view grouped by the first Select even when a Status exists (Notion groups by Status) | Status first |
+| P2 | Database row pages showed the page "Get started with" chips | Notion's row hint instead |
+| P2 | Esc did nothing when focus had left an open dialog (e.g. Trash after Restore) | Esc closes the top dialog |
+| P2 | "Done! I updated the page." with no applied change was not flagged as an unverified claim | claim pattern widened |
+| P2 | Inline database had no "Open as full page" ↗ in its toolbar | added |
+
+### Differences from the original that remain (by eye, P2 unless noted)
+- A browser-style tab strip sits above the page top bar (Notion's desktop app has one; the web reference does not), so everything starts ~38 px lower; plus the required first-level **Ask AI** button in the top bar.
+- Section header hover shows only "+" (Notion: Open in Library ↗ · + · ••• with Sort / Show / Move up / Customize sidebar).
+- Row ••• and block ⋮⋮ menus open below their button (Notion: beside it). Share has no lock icon. Slash heading icons are "#" (Notion: H1/H2/H3 glyphs).
+- Code blocks are not syntax-coloured.
+- Side peek shows title + properties only (page body: open as full page); no ≫ / ↗ header controls.
+- Search has no "Search results (n) · Best matches ▾" header; Trash is a centred dialog without filter chips.
+- `/database inline` opens the New database card as a dialog (Notion: inline empty table + side panel).
+- Table of contents is a one-time snapshot list, not a live block; Heading 4 / Toggle heading 4 map to Heading 3; Formula / Rollup are filled once by AI (not live).
+- HTML export shifts heading levels down one (page title is `<h1>`, Heading 1 is `<h2>`); Notion keeps H1 as `<h1>` with the title as `h1.page-title`.
+- CSV export does not neutralise cell values starting with `=`/`+`/`@` (formula injection when opened in a spreadsheet; Notion does not either).
+
+### Networked surfaces
+Every item in NOTION_LIVE's networked list was searched for, in en and zh, on the sidebar, top bar, all menus and submenus, slash menu, block menu, selection card, ⌘K, database toolbar / column / property menus, side peek, date picker, all settings sections, import, templates, trash, chat panel, Home and Library: none appears and nothing is shown disabled except state-dependent Forward and an empty-composer Send. Kept as LOCAL in the same slot and verified working: Share → export (Markdown / HTML / PDF / Markdown & CSV) and Copy page contents; Copy link → in-app link that pastes as a page link; Version history → local restore points (restore tested); Upcoming events → dated database rows; Meetings tab → local meeting-notes pages; Notetaker → Meeting notes template; Marketplace → built-in templates; Automations / AI Autofill / Skills → Claude stand-ins; Person property → local names; Embed / Web bookmark → a link block (no live preview).
+
+### Suites on the final build (`recheck/run-all.sh`)
+| Suite | What it drives | Result |
+|---|---|---|
+| narrow | 1920/1366/1100/920/760/600/400: sidebar 270 docked ≥760, Edited text dropped, toolbar drop at 920, single view dropdown at 760, N more…, no toolbar scroll box, nothing clipped, no page scroll | 52/52 |
+| editor (en, zh, Windows Ctrl) | Markdown shortcuts, Enter/Backspace/Tab per block type, code newlines, slash filtering + 19 block types, ⌘B/I/U/⇧S/E, ⌘K link, @page / @today, undo/redo, IME (title, block, Enter during composition, slash), turn into, ⌘D, handle drag, multi-select delete/undo, copy/paste between pages, rich + Markdown paste (no script), reload | 60/60 · 61/61 · 59/60 (block copy with Ctrl+C cannot fire on macOS Chrome: emulation limit) |
+| pages (en, zh) | New page, compose menu, ⌘N, nested page, rename, duplicate, favourite, Move to ⌘⇧P, trash/restore/delete-forever, ⌘K search (title + content), ⌘[ ⌘], ⌘\, IME title, two tabs (new pages + same page both kept), reload, storage blocked (banner, works in memory), storage full (banner, written once space returns) | 35/35 ×2 |
+| db (en, zh) | /database inline, 10 property types via +, cells incl. IME composition in a cell, select/multi/status/date/checkbox/url (no javascript: link), sort, filter add/remove, 6 views incl. Timeline, board by Status, OPEN → side peek, row page, New template, cell undo | 30/30 ×2 |
+| sweep (en, zh) | every surface opened; no networked control anywhere; nothing disabled but Forward / empty Send | pass ×2 |
+| dead | 243 items of 25 menus clicked from a fresh state: each changes something, no errors | 0 dead |
+| ai | ⌘J panel, tool edit + one-undo, unverified claim flag, not_granted / rate_limited / refused / prompt_too_large / session_expired, garbage JSON, truncated, adversarial batch (trash all, wipe, delete rows/property) undone by one ⌘Z, Stop mid-stream (nothing applied later), double send, IME Enter in composer, inline Edit with AI discard/replace/undo, /ai insert, inline failure, DB autofill, no Claude | 28/28 |
+| io | Notion export zip (Markdown + CSV, hashed names, nested folders, image, row pages, _all.csv twin, 300 rows, CJK/RTL/emoji) and the nested Part-1.zip; export all → re-import round trip (15 structure checks); HTML / MD / CSV page exports; hostile zip (traversal names, script/onerror/javascript:, 120-deep path, bad CSV), 400 MB entry, 5,000 entries | 54/54 |
+| deep | 320 and 400 random real-key ops, DOM = model every 10 ops, reload mid-way exact, ⌘Z back through every recorded state to the start, ⌘⇧Z to the end | 4/4 ×2 |
+| keys (Mac ⌘, Windows Ctrl) | ⌘⌥0–9, ⌘D, ⌘⇧↑, ⌘/, Esc, ⌘A, ⌘↵ (to-do, toggle), ⌘⌥T, ⌘⇧H, ⌘⇧P, ⌘⌥L, ⌘⇧L, ⌘P, ⌘K, ⌘J, ⌘\, ⌘N (Windows: Ctrl+Alt+N, the browser keeps Ctrl+N), ⌘⇧U | 28/28 ×2 |
+| perf | 2,000 pages + 5,000-row database: boot 0.2 s, open DB 0.08 s, sort 0.2 s, search 0.08 s, typing 0.9 ms/key | 6/6 |
+| local, zh | Share export, version restore, copied link pastes as link, Upcoming events, Meetings; no English left in zh incl. new controls | 6/6 · pass |
+
+Not tested: real Claude answers (all AI paths use a stub); a real Windows machine (Win32 emulated on macOS) and its clipboard; the installed desktop window; a real OS IME (CDP composition only); file exchange with the real Notion (fixtures are generated to Notion's export format, no owner data).
+
+Open P0/P1 after the re-check: 0.
