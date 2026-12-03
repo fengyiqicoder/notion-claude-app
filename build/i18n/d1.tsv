@@ -39,10 +39,10 @@ April	4月
 Article	文章
 Ascending	升序
 Ask	提问
-Ask Claude	万事问 AI
-Ask Claude (⌘J)	万事问 AI（⌘J）
-Ask Claude about this page	就本页万事问 AI
-Ask Claude on an empty line	在空行上万事问 AI
+Ask Claude	问 Claude
+Ask Claude (⌘J)	问 Claude（⌘J）
+Ask Claude about this page	就本页问 Claude
+Ask Claude on an empty line	在空行上问 Claude
 Ask Claude to edit this…	让 Claude 修改这段…
 Ask Claude to find, write or organize anything…	让 Claude 查找、撰写或整理任何内容…
 Ask Claude to write anything…	让 Claude 写点什么…
@@ -108,7 +108,8 @@ Claude filled {n} rows	Claude 填写了 {n} 行
 Claude is busy or you've reached your usage limit. Wait a little, then try again.	Claude 正忙，或你已达到用量上限。稍等一会再试。
 Claude is still working on the last request.	Claude 还在处理上一个请求。
 Claude is turned off for this app. Turn it on in the app's permissions, then try again.	这个 app 的 Claude 已关闭。请在 app 权限里打开后再试。
-Claude isn't available in this window. Open the app from Claude to use Ask Claude. Everything else works.	这个窗口里用不了 Claude。从 Claude 打开这个 app 才能使用“万事问 AI”，其他功能都能正常用。
+Claude isn't available in this window. Open the app from Claude to use Ask Claude. Everything else works.	这个窗口里用不了 Claude。从 Claude 打开这个 app 才能使用“问 Claude”，其他功能都能正常用。
+Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.	这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。
 Claude's answer came back in the wrong shape. Nothing was changed. Try again.	Claude 的回答格式不对，没有做任何修改。请重试。
 Claude's answer was cut off. Ask it to continue if something is missing.	Claude 的回答被截断了。如果缺了内容，请让它继续。
 Claude's answer was cut off. You can still keep what's here.	Claude 的回答被截断了。你仍可保留已有部分。

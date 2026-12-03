@@ -40,7 +40,7 @@ function isBlankPage(p){const b=p.blocks;return !b.length||(b.length===1&&b[0].t
 function getStarted(p){const first=()=>{let b=P.get(p.id).blocks[0];if(!b){b=mkBlock("text");tx("New block",()=>{M(p.id).blocks.push(b)});renderView()}return b};
   const chip=(icon,label,fn)=>h("button.chip",{type:"button",onclick:fn},ic(icon),L(label));
   return h("div.gsw",h("span.lbl",L("Get started with")),
-    sample?chip("spark","Ask AI",()=>{const b=first();focusBlock(b.id,0);openAIBar(b.id)}):null,
+    sample?chip("spark","Ask Claude",()=>{const b=first();focusBlock(b.id,0);openAIBar(b.id)}):null,
     chip("table","Database",()=>newDbCard(p.id,()=>{const b=first();let d;tx("New database",()=>{const pg=M(p.id);d=makeDb(pg.id,"table",L("New database"));const ff=findBlock(pg,b.id);const nb=mkBlock("db",{page:d.id});if(ff)ff.arr.splice(ff.i,1,nb);else pg.blocks.push(nb)});refresh(true)})),
     chip("tpl","Templates",()=>openTemplates(p.id)),
     /* Notion's row ends with "…"; the extras live there */
@@ -57,7 +57,7 @@ function renderBlock(b,page,ro){const el=h("div.blk",{"data-id":b.id,"data-type"
     else if(b.type==="toggle"){el.classList.toggle("open",!!b.open);row.append(h("div.mk",{contenteditable:"false"},h("button.tg",{"aria-label":L("Open or close toggle"),tabindex:"-1"},ic("toggle"))))}
     else if(b.type==="callout")row.append(h("div.mk",{contenteditable:"false","data-no-i18n":"",role:"button",title:L("Change icon")},b.icon||"💡"));
     else if(b.type==="bul"||b.type==="num")row.append(h("div.mk",{contenteditable:"false"}));
-    const bt=h("div.bt",{contenteditable:ce,spellcheck:true,"data-ph":L(b.type==="text"&&S.spaceAI&&sample?"Press 'space' for AI or '/' for commands…":(PH[b.type]||"")),"data-no-i18n":""});setInline(bt,b.html);row.append(bt);
+    const bt=h("div.bt",{contenteditable:ce,spellcheck:true,"data-ph":L(b.type==="text"&&S.spaceAI&&sample?"Press 'space' for Claude or '/' for commands…":(PH[b.type]||"")),"data-no-i18n":""});setInline(bt,b.html);row.append(bt);
     if(b.type==="toggle"&&!(b.children&&b.children.length)&&!ro){const k=h("div.kids");k.append(h("button.tnone",{style:{paddingLeft:"4px"},"data-empty-toggle":""},L("Empty toggle. Click to add a block.")));el.append(k)}}
   else if(b.type==="div")row.append(h("hr"));
   else if(b.type==="code"){const sel=h("select",{"aria-label":L("Language"),disabled:ro},CODELANGS.map(l=>h("option",{value:l,"data-no-i18n":""},l||L("Language"))));const known=CODELANGS.find(l=>l.toLowerCase()===String(b.lang||"").toLowerCase());if(b.lang&&!known)sel.append(h("option",{value:b.lang,"data-no-i18n":""},b.lang));sel.value=known||b.lang||"";
@@ -214,7 +214,7 @@ function slashItems(b){const page=curPage();const mk=(type,extra)=>()=>{applySla
   /* groups and order follow Notion's slash menu; the right column shows the Markdown shortcut */
   const MDK={text:"",h1:"#",h2:"##",h3:"###",bul:"-",num:"1.",todo:"[]",toggle:">",quote:"\"",callout:"",code:"```"};
   const its=[];const B=k=>({label:BT[k][0],icon:BT[k][1],hint:BT[k][2],kbd:MDK[k]||null,kw:k+" "+(k==="todo"?"task checkbox":k==="bul"?"bullet":k==="num"?"ordered":""),on:mk(k)});
-  if(sample)its.push({head:L("Suggested")},{label:"Ask AI",icon:"spark",hint:"Write, edit or answer with AI.",kw:"ai ask claude write",on:()=>{ipop=null;stripTrigger(b.id,"/");openAIBar(b.id)}});
+  if(sample)its.push({head:L("Suggested")},{label:"Ask Claude",icon:"spark",hint:"Write, edit or answer with Claude.",kw:"ai ask claude write",on:()=>{ipop=null;stripTrigger(b.id,"/");openAIBar(b.id)}});
   if(!sample)its.push({head:L("Suggested")});
   its.push({label:"Meeting notes",icon:"text",hint:"Inserts meeting notes: agenda, notes, action items.",kw:"meeting notes notetaker",on:mk("meeting")});
   its.push({head:L("Basic blocks")},...["text","h1","h2","h3"].map(B),{label:"Heading 4",icon:"hash",hint:"Inserts the smallest heading here (Heading 3).",kbd:"####",kw:"h4 heading",on:mk("h3")},...["bul","num","todo","toggle"].map(B),
@@ -410,7 +410,7 @@ function blockMenu(el,ids){const page=curPage();if(!page||!el)return;const f=fin
     {label:"Duplicate",icon:"copy",kbd:MODK+"D",on:()=>dupBlocks(ids)},
     {label:"Move to",icon:"move",kbd:MODK+"⇧P",on:()=>pickPage({title:"Move to",exclude:null,noDb:true}).then(tid=>{if(!tid||tid===page.id)return;tx("Move to",()=>{const pg=M(page.id),tg=M(tid);const moved=[];for(const i of ids){const x=findBlock(pg,i);if(x){x.arr.splice(x.i,1);moved.push(x.b);if((x.b.type==="page"||x.b.type==="db")&&P.has(x.b.page)){M(x.b.page).parent=tid}}}tg.blocks.push(...moved);if(!pg.blocks.length)pg.blocks.push(mkBlock("text"))});clearSel();refresh(true);toast(Lf("Moved to {name}",{name:titleOf(P.get(tid))}),L("Undo"),undo)})},
     {label:"Delete",icon:"trash",kbd:"Del",danger:true,on:()=>delBlocks(ids)},
-    {sep:1},texty?{label:"Ask AI",icon:"spark",kbd:MODK+"J",on:()=>{if(!sample){toast(NOAI());return}openAIBar(ids[0],null,ids)}}:null,
+    {sep:1},texty?{label:"Ask Claude",icon:"spark",kbd:MODK+"J",on:()=>{if(!sample){toast(NOAI());return}openAIBar(ids[0],null,ids)}}:null,
     texty?{label:"Skills",icon:"spark",sub:()=>[sk("Improve writing","Improve the writing: clearer, tighter, same meaning and language."),sk("Proofread","Fix spelling and grammar only. Change nothing else."),sk("Explain","Explain this in simple terms."),sk("Reformat","Reformat this into clean, well-structured Markdown (headings, lists, tables where they help) without changing the words."),sk("Make shorter","Make it shorter while keeping the key points."),sk("Make longer","Make it longer with more detail and examples.")]}:null,
     {sep:1},{head:Lf("Last edited {t}",{t:ago(page.updated)})+" · "+Lf("{w} words, {c} characters",{w:nW,c:nC})}],{search:"Search actions…"})}
 /* ⌘⇧P on selected blocks: the block menu's Move to, as in Notion */
@@ -495,7 +495,7 @@ function showFmt(){const s=getSelection();const page=curPage();if(!page||page.lo
     sample?h("div.fskills",skill("Improve writing","Improve the writing: clearer, tighter, same meaning and language."),skill("Proofread","Fix spelling and grammar only. Change nothing else."),skill("Explain","Explain this in simple terms."),skill("Reformat","Reformat this into clean, well-structured Markdown (headings, lists, tables where they help) without changing the words."),skill("Make shorter","Make it shorter while keeping the key points."),skill("Make longer","Make it longer with more detail and examples."),skill("Simplify language","Rewrite it in simpler words and shorter sentences. Keep the meaning and the language."),
       h("button.fsk",{type:"button",onmousedown:e=>e.preventDefault(),onclick:e=>{const rec=menu(e.currentTarget,LANGS.map(([en,nat])=>({label:nat,user:true,on:selAI({instr:"Translate into "+en+". Output only the translation.",label:L("Translate")})})),{nofocus:true,side:"right"});rec.fromFmt=true}},ic("globe"),h("span",L("Translate")),ic("chev")),
       h("button.fsk",{type:"button",onmousedown:e=>e.preventDefault(),onclick:e=>{const rec=menu(e.currentTarget,TONES.map(x=>({label:x,on:selAI({instr:"Rewrite in a "+x.toLowerCase()+" tone. Keep the meaning and the language.",label:L("Change tone")})})),{nofocus:true,side:"right"});rec.fromFmt=true}},ic("text"),h("span",L("Change tone")),ic("chev"))):null,
-    h("button.fedit",{type:"button",title:L("Edit with AI")+" ("+MODK+"J)",onmousedown:e=>e.preventDefault(),onclick:selAI(null)},ic("spark"),h("span",L("Edit with AI"))));
+    h("button.fedit",{type:"button",title:L("Edit with Claude")+" ("+MODK+"J)",onmousedown:e=>e.preventDefault(),onclick:selAI(null)},ic("spark"),h("span",L("Edit with Claude"))));
   const upd=()=>{if(!fmtEl)return;for(const [c,k] of [["bold",".f-b"],["italic",".f-i"],["underline",".f-u"],["strikeThrough",".f-s"]]){let on=false;try{on=document.queryCommandState(c)}catch{}const b=fmtEl.querySelector(k);b&&b.classList.toggle("on",on)}};
   document.body.append(fmtEl);const w=fmtEl.offsetWidth,hh=fmtEl.offsetHeight;let x=clamp(r.left,8,innerWidth-w-8),y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(50,r.top-hh-8);fmtEl.style.left=x+"px";fmtEl.style.top=y+"px";upd()}
 /* the "/" and "@" menus follow the caret while the page scrolls (typing at the window bottom scrolls the caret into view right after "/"); they close only when the caret leaves the view (QA r2) */

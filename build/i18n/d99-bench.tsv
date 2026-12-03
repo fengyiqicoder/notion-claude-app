@@ -1,29 +1,29 @@
 A page with agenda, notes and action items.	带议程、记录和待办事项的页面。
-AI autofill a property	用 AI 自动填充一个属性
-AI changes your pages directly. Every request is one undo step.	AI 会直接修改你的页面，每次请求都可以一步撤销。
-AI draft discarded	已放弃 AI 草稿
-AI filled {n} rows	AI 填好了 {n} 行
-AI is still working on the last request.	AI 还在处理上一个请求。
-AI isn't available in this window. Open the app from Claude to use Ask AI. Everything else works.	这个窗口里用不了 AI。从 Claude 打开本应用才能使用万事问 AI，其他功能都能正常用。
-AI said it made the change, but nothing on your page changed. Nothing was inserted.	AI 说已经改好了，但页面上什么都没变，所以没有插入任何内容。
-AI's changes were discarded	已放弃 AI 的修改
-AI's changes were kept	已保留 AI 的修改
-AI's changes were undone	已撤销 AI 的修改
-AI's edit was added to the page	AI 的内容已加入页面
+Claude autofill a property	用 Claude 自动填充一个属性
+Claude changes your pages directly. Every request is one undo step.	Claude 会直接修改你的页面，每次请求都可以一步撤销。
+Claude draft discarded	已放弃 Claude 草稿
+Claude filled {n} rows	Claude 填好了 {n} 行
+Claude is still working on the last request.	Claude 还在处理上一个请求。
+Claude isn't available in this window. Open the app from Claude to use Ask Claude. Everything else works.	这个窗口里用不了 Claude。从 Claude 打开本应用才能使用问 Claude，其他功能都能正常用。
+Claude said it made the change, but nothing on your page changed. Nothing was inserted.	Claude 说已经改好了，但页面上什么都没变，所以没有插入任何内容。
+Claude's changes were discarded	已放弃 Claude 的修改
+Claude's changes were kept	已保留 Claude 的修改
+Claude's changes were undone	已撤销 Claude 的修改
+Claude's edit was added to the page	Claude 的内容已加入页面
 Accept	接受
 Account	账户
-Add rows with AI	用 AI 添加行
+Add rows with Claude	用 Claude 添加行
 Appearance & layout	外观与布局
-Ask AI	万事问 AI
-Ask AI about this database	就这个数据库问 AI
-Ask AI about this page	就这个页面问 AI
-Ask AI anything, or tell it what to change…	问 AI 任何问题，或告诉它要改什么…
-Ask AI anything…	问 AI 任何问题…
-Ask AI couldn't finish	万事问 AI 没能完成
-Ask AI is powered by Claude. Only what you send is shared with it.	万事问 AI 由 Claude 提供。只有你发送的内容会交给它。
-Ask AI on an empty line	在空行万事问 AI
-Ask AI to edit or explain…	让 AI 修改或解释…
-Ask AI:	问 AI：
+Ask Claude	问 Claude
+Ask Claude about this database	就这个数据库问 Claude
+Ask Claude about this page	就这个页面问 Claude
+Ask Claude anything, or tell it what to change…	问 Claude 任何问题，或告诉它要改什么…
+Ask Claude anything…	问 Claude 任何问题…
+Ask Claude couldn't finish	问 Claude 没能完成
+Only what you send is shared with Claude.	只有你发送的内容会交给 Claude。
+Ask Claude on an empty line	在空行问 Claude
+Ask Claude to edit or explain…	让 Claude 修改或解释…
+Ask Claude:	问 Claude：
 Ask about the selection	就选中内容提问
 Available in this window.	在这个窗口里可用。
 Bring your pages over from Notion in one step.	一步把 Notion 里的页面搬过来。
@@ -64,11 +64,11 @@ Link copied. Paste it into a page here to link to this one.	链接已复制。�
 Location	位置
 Markdown, CSV and HTML files	Markdown、CSV 和 HTML 文件
 Media	媒体
-Message Ask AI	给万事问 AI 发消息
+Message Ask Claude	给问 Claude 发消息
 No changes needed	不需要修改
 No chats yet	还没有对话
 No recently closed tabs	没有最近关闭的标签页
-Off by default, as in current Notion. When on, pressing space on an empty line opens Ask AI.	默认关闭，和新版 Notion 一致。打开后，在空行按空格会打开万事问 AI。
+Off by default, as in current Notion. When on, pressing space on an empty line opens Ask Claude.	默认关闭，和新版 Notion 一致。打开后，在空行按空格会打开问 Claude。
 Only what you send goes to Claude. Your pages stay on this device.	只有你发送的内容会交给 Claude，页面都留在这台设备上。
 Open in new tab	在新标签页中打开
 Open on start	启动时打开
@@ -78,10 +78,10 @@ Page name copied	已复制页面名称
 Past 30 days	过去 30 天
 Past 7 days	过去 7 天
 Paste it into a page here to link to this one.	粘贴到这里的其他页面，就能链接到这一页。
-Pick one to add it to your workspace. You can also ask AI to build a page or database from a description.	选一个加到工作空间里。也可以描述一下，让 AI 帮你建页面或数据库。
+Pick one to add it to your workspace. You can also ask Claude to build a page or database from a description.	选一个加到工作空间里。也可以描述一下，让 Claude 帮你建页面或数据库。
 Preferences	偏好设置
 Preferred name	称呼
-Press 'space' for AI or '/' for commands…	按空格使用 AI，输入“/”打开命令…
+Press 'space' for Claude or '/' for commands…	按空格使用 Claude，输入“/”打开命令…
 Press / to insert blocks	输入“/”插入区块
 Profile	个人资料
 Recent chats	最近的对话
@@ -95,27 +95,27 @@ Saved on this device	已保存在这台设备上
 Select a page to preview it	选择一个页面来预览
 Shown in the Home greeting.	显示在主页的问候语里。
 Simplify language	简化语言
-Space for AI on an empty line	空行按空格使用 AI
+Space for Claude on an empty line	空行按空格使用 Claude
 Stopped early. You can keep what was written so far.	已提前停止，可以保留已经写好的部分。
 Storage	存储
 Suggested	建议
 Summarize the pages I edited most recently, with links to them.	总结我最近编辑过的页面，并附上页面链接。
-The answer was cut off. Ask AI to continue if something is missing.	回答被截断了。如果缺了内容，可以让 AI 接着写。
+The answer was cut off. Ask Claude to continue if something is missing.	回答被截断了。如果缺了内容，可以让 Claude 接着写。
 The answer was cut off. You can still keep what's here.	回答被截断了，已有的内容仍然可以保留。
 Theme	主题
 There is no account and no sign-in. Your profile lives on this device.	这里没有账户，也不用登录。你的个人资料保存在这台设备上。
 This will affect the way your calendars appear	会影响日历的显示方式
 Upcoming	即将开始
 Upcoming events	即将开始的活动
-Use with AI	与 AI 一起使用
+Use with Claude	与 Claude 一起使用
 Welcome	欢迎
 Welcome to Notion AI Alt	欢迎使用 Notion AI 替代
 What can I help with?	我能帮你做什么？
-What should AI write in this property?	要 AI 在这个属性里写什么？
+What should Claude write in this property?	要 Claude 在这个属性里写什么？
 Working on your page…	正在修改你的页面…
 Write a short, clear title based on the page content.	根据页面内容写一个简短清楚的标题。
-Write with AI	用 AI 写作
-Write, edit or answer with AI.	用 AI 写作、编辑或回答问题。
+Write with Claude	用 Claude 写作
+Write, edit or answer with Claude.	用 Claude 写作、编辑或回答问题。
 Writing…	正在写作…
 Wrote {n} words	写了 {n} 字
 You	你
@@ -123,13 +123,13 @@ Draft a page from a description	根据描述起草页面
 Find something in my workspace	在工作空间里找东西
 Summarize what I edited recently	总结我最近编辑的内容
 Your workspace	你的工作空间
-Ask AI	万事问 AI
+Ask Claude	问 Claude
 Help	帮助
 Mono	等宽
 Serif	衬线
 Columns	分栏
 Layout	布局
-AI	AI
+Claude	Claude
 Trash	垃圾箱
 Move to Trash	移至垃圾箱
 Favorites	最爱
@@ -148,7 +148,7 @@ Workspace	工作空间
 My Workspace	我的工作空间
 Rename workspace	重命名工作空间
 Use system setting	使用系统设置
-AI autofill	AI 自动填充
+Claude autofill	Claude 自动填充
 Improve writing	改进写作
 Make shorter	缩短
 Make longer	扩写
@@ -162,8 +162,8 @@ Add an image from this computer.	从这台电脑添加图片。
 Add an image from this computer	从这台电脑添加图片
 For example: Write in British English. Keep answers short.	例如：用简体中文，回答简短一些。
 Custom instructions	自定义指令
-Sent with every Ask AI request. Saved on this device.	每次万事问 AI 都会带上这些指令，保存在这台设备上。
-Ask AI lists your open to-dos and tasks.	由 AI 列出你还没完成的待办和任务。
+Sent with every Ask Claude request. Saved on this device.	每次问 Claude 都会带上这些指令，保存在这台设备上。
+Ask Claude lists your open to-dos and tasks.	由 Claude 列出你还没完成的待办和任务。
 Attach a video file from this computer.	从这台电脑附加一个视频文件。
 Attach an audio file from this computer.	从这台电脑附加一个音频文件。
 Attach any file from this computer.	从这台电脑附加任意文件。
@@ -193,7 +193,7 @@ Show in sidebar	在侧边栏显示
 Shown as a Calendar view here.	这里以日历视图显示。
 Sidebar	侧边栏
 Skills	技能
-Standing instructions for Ask AI.	给万事问 AI 的固定指令。
+Standing instructions for Ask Claude.	给问 Claude 的固定指令。
 Suggest	建议
 Templates made for this app.	为这个应用做的模板。
 Timeline view	时间轴视图
@@ -210,19 +210,19 @@ Adds the link. Previews of web pages can't load in this app.	插入链接。这�
 Chat with Claude about this page	和 Claude 聊这个页面
 A Mermaid code block (diagrams aren't drawn here).	Mermaid 代码块（这里不绘制图表）。
 A row you duplicate for new pages.	复制这一行来新建页面。
-AI Autofill	AI 自动填充
-AI Block	AI 区块
+Claude Autofill	Claude 自动填充
+Claude block	Claude 块
 Add a Select or Status property first	请先添加“选择”或“状态”属性
 Add a database as a sub-page.	以子页面形式添加数据库。
 Add a database to this page.	在这个页面里添加数据库。
 Add shortcut to sidebar	添加到侧边栏
 Adds the database to Favorites.	把数据库加到最爱。
 Advanced blocks	高级区块
-Ask AI does the action when you ask.	你提出时，由 AI 来执行这个操作。
-Ask AI fills the values from related rows.	由 AI 根据关联的行填写数值。
-Ask AI fills the values once from your formula.	由 AI 按你的公式一次性填好数值。
-Ask AI makes the change when you ask.	你提出时，由 AI 来修改。
-Ask AI turns the rows into a page with a table.	由 AI 把这些行变成带表格的页面。
+Ask Claude does the action when you ask.	你提出时，由 Claude 来执行这个操作。
+Ask Claude fills the values from related rows.	由 Claude 根据关联的行填写数值。
+Ask Claude fills the values once from your formula.	由 Claude 按你的公式一次性填好数值。
+Ask Claude makes the change when you ask.	你提出时，由 Claude 来修改。
+Ask Claude turns the rows into a page with a table.	由 Claude 把这些行变成带表格的页面。
 Automations	自动化
 Average	平均值
 Basic	基础
@@ -251,7 +251,7 @@ Date or reminder	日期或提醒
 Do this for me now: 	现在帮我做：
 Donut chart	环形图
 Edit properties	编辑属性
-Edit with AI	使用 AI 编辑
+Edit with Claude	使用 Claude 编辑
 Embed	嵌入
 Embeds	嵌入
 Equation (kept as inline code)	公式（保存为行内代码）
@@ -292,7 +292,7 @@ Number chart	数字图
 Numbers 1, 2, 3… in the current order.	按当前顺序编号 1、2、3…
 Open in new window	在新窗口中打开
 Open in side peek	在侧边预览中打开
-Open the app from Claude to use AI.	从 Claude 打开本应用才能使用 AI。
+Open the app from Claude to use this.	从 Claude 打开本应用才能使用 Claude。
 Opens beside the chat panel.	在对话面板旁打开。
 Opens in a new tab: this app has one window.	在新标签页打开：这个应用只有一个窗口。
 Opens the database as a full page.	以整页打开数据库。
@@ -315,7 +315,7 @@ Templates for {name}	{name} 的模板
 Timeline	时间轴
 Translation	翻译
 Vertical bar chart	纵向条形图
-Write with AI here.	在这里用 AI 写作。
+Write with Claude here.	在这里用 Claude 写作。
 Your profile name: one author here.	你的个人资料名称：这里只有一位作者。
 Toggle heading 1	折叠标题1
 Toggle heading 2	折叠标题2
@@ -373,7 +373,7 @@ Shown as Heading 3 here.	这里以标题3显示。
 Type property name…	输入属性名称…
 Input options	输入选项
 Use Enter to add a new line	用 Enter 键换行
-Applies to the AI chat and other text boxes. Press Cmd/Ctrl + Enter to send.	适用于 AI 对话和其他输入框。按 Cmd/Ctrl + Enter 发送。
+Applies to the Claude chat and other text boxes. Press Cmd/Ctrl + Enter to send.	适用于 Claude 对话和其他输入框。按 Cmd/Ctrl + Enter 发送。
 Date format	日期格式
 How dates are shown in properties, mentions and calendars.	属性、提及和日历中日期的显示方式。
 Full date	完整日期

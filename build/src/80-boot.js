@@ -31,29 +31,29 @@ function newDbCard(parent,empty){if(typeof parent!=="string"||!P.has(parent))par
     h("div.ndblist",item("table","New empty data source",empty),item("up2","Import CSV",()=>openImport()),h("div.mh",L("Suggested")),...sug.map(t=>item(t.em,t.name,()=>{useTemplate(t,parent);toast(L("Template added"),L("Undo"),undo)},t.desc)),
       item("tpl","More templates",()=>openTemplates(parent)),item("link","Link to existing data source",()=>pickPage({title:"Link to page"}).then(id=>{if(!id)return;if(parent){tx("Link database",()=>{M(parent).blocks.push(mkBlock("link",{page:id}))});refresh(true)}else go(id)})))),focus:ta})}
 function openTemplates(parent){if(typeof parent!=="string")parent=null;const grid=h("div.tplgrid");let m;for(const t of TEMPLATES)grid.append(h("button.tpl",{onclick:()=>{m.close();useTemplate(t,parent&&P.has(parent)?parent:null);toast(L("Template added"),L("Undo"),undo)}},h("div.te",{"data-no-i18n":""},t.em),h("b",L(t.name)),h("small",L(t.desc))));
-  m=modal({title:"Templates",cls:"big",body:h("div",h("p",{style:{color:"var(--mut)",margin:"0 0 4px"}},L("Pick one to add it to your workspace. You can also ask AI to build a page or database from a description.")),grid),foot:[{label:"Close"}]})}
+  m=modal({title:"Templates",cls:"big",body:h("div",h("p",{style:{color:"var(--mut)",margin:"0 0 4px"}},L("Pick one to add it to your workspace. You can also ask Claude to build a page or database from a description.")),grid),foot:[{label:"Close"}]})}
 /* first launch: an original "Welcome" starter page with the same purpose and structure as Notion's */
 function welcomeMd(){const K=MAC?"⌘":"Ctrl+";return T(
-"<aside>\n🗂️ **This is your workspace.** Notes, docs, task lists and databases live together here, with AI ready when you want it. Everything is saved on this device, and nothing is uploaded.\n\nThis page takes you through the basics in a few minutes. Tick each step off as you go. Stuck at any point? Click the AI button at the bottom right and ask.\n</aside>\n\n"+
+"<aside>\n🗂️ **This is your workspace.** Notes, docs, task lists and databases live together here, with Claude ready when you want it. Everything is saved on this device, and nothing is uploaded.\n\nThis page takes you through the basics in a few minutes. Tick each step off as you go. Stuck at any point? Click Ask Claude at the top right and ask.\n</aside>\n\n"+
 "## Get going in a few steps\n\n"+
 "- [ ] **Make a page.**\n    A page can be a two-line note or a whole project plan, and pages can hold other pages. Click **New page** in the sidebar, press "+K+(MAC?"N":"Alt+N")+", or type `/page` on any line.\n"+
 "- [ ] **Build with blocks.**\n    Every paragraph, heading, to-do, image and table on a page is a block. Hover a block and drag the ⋮⋮ handle to move it; click the handle for colours, \"Turn into\" and more.\n"+
 "- [ ] **Type `/` for the commands menu.**\n    On an empty line, type `/` and pick a heading, to-do, toggle, callout, code, table or sub-page. Markdown works too: `#` heading, `-` list, `[]` to-do, `>` toggle.\n"+
 "- [ ] **Track things in a database.**\n    A database is a set of pages with properties, shown as a table, board, list, calendar or gallery. Type `/table`, or start from **Templates** in the sidebar.\n"+
-"- [ ] **Ask AI.**\n    Type `/ai` on an empty line, or click **Ask AI** on a new page, and say what to write. Select text and choose **Ask AI** to improve, shorten or translate it. Press "+K+"J for a chat that can search and change your pages. You review every result before it stays.\n"+
+"- [ ] **Ask Claude.**\n    Type `/ai` on an empty line, or click **Ask Claude** on a new page, and say what to write. Select text and choose **Ask Claude** to improve, shorten or translate it. Press "+K+"J for a chat that can search and change your pages. You review every result before it stays.\n"+
 "- [ ] **Bring your Notion pages.**\n    In Notion, open Settings → Export all workspace content (Markdown & CSV), then choose **Import** in the sidebar and drop the zip here. Pages, databases and images come across in one step.\n\n"+
 "## Good to know\n\n"+
-"- "+K+"K searches every page, and anything that isn't a page title becomes a question for AI.\n- Pages you delete go to **Trash** in the sidebar until you empty it.\n- Settings → **Download backup** saves a copy of everything to move to another computer.\n\n",
-"<aside>\n🗂️ **这是你的工作空间。**笔记、文档、待办清单和数据库都放在一起，需要时 AI 随时帮忙。所有内容都保存在这台设备上，不会上传。\n\n这一页带你几分钟上手，每完成一步就勾掉一项。随时卡住了，就点右下角的 AI 按钮问一问。\n</aside>\n\n"+
+"- "+K+"K searches every page, and anything that isn't a page title becomes a question for Claude.\n- Pages you delete go to **Trash** in the sidebar until you empty it.\n- Settings → **Download backup** saves a copy of everything to move to another computer.\n\n",
+"<aside>\n🗂️ **这是你的工作空间。**笔记、文档、待办清单和数据库都放在一起，需要时 Claude 随时帮忙。所有内容都保存在这台设备上，不会上传。\n\n这一页带你几分钟上手，每完成一步就勾掉一项。随时卡住了，就点右上角的“问 Claude”问一问。\n</aside>\n\n"+
 "## 几步就能上手\n\n"+
 "- [ ] **新建一个页面。**\n    页面可以是两行笔记，也可以是整个项目计划，页面里还能放页面。点侧边栏的**新页面**，按 "+K+(MAC?"N":"Alt+N")+"，或在任意一行输入 `/页面`。\n"+
 "- [ ] **用区块搭内容。**\n    页面上每一段文字、标题、待办、图片和表格都是一个区块。鼠标移到区块上，拖动 ⋮⋮ 手柄就能移动；点一下手柄可以改颜色、“转换成”别的类型等。\n"+
 "- [ ] **输入 `/` 打开命令菜单。**\n    在空行输入 `/`，选择标题、待办、折叠列表、标注、代码、表格或子页面。也支持 Markdown：`#` 标题，`-` 列表，`[]` 待办，`>` 折叠列表。\n"+
 "- [ ] **用数据库管理事情。**\n    数据库是一组带属性的页面，可以用表格、看板、列表、日历或画廊来看。输入 `/表格`，或从侧边栏的**模板**开始。\n"+
-"- [ ] **万事问 AI。**\n    在空行输入 `/ai`，或在新页面点**万事问 AI**，说出想写什么。选中文字后点**万事问 AI**，可以改进、缩短或翻译。按 "+K+"J 打开对话，AI 能搜索和修改你的页面。每个结果都要你确认后才会保留。\n"+
+"- [ ] **问 Claude。**\n    在空行输入 `/ai`，或在新页面点**问 Claude**，说出想写什么。选中文字后点**问 Claude**，可以改进、缩短或翻译。按 "+K+"J 打开对话，Claude 能搜索和修改你的页面。每个结果都要你确认后才会保留。\n"+
 "- [ ] **把 Notion 里的页面搬过来。**\n    在 Notion 里打开 设置 → 导出所有工作空间内容（Markdown 和 CSV），再点侧边栏的**导入**，把 zip 拖进来。页面、数据库和图片一步到位。\n\n"+
 "## 小贴士\n\n"+
-"- "+K+"K 可以搜索所有页面；不是页面标题的内容，会变成问 AI 的问题。\n- 删除的页面会进侧边栏的**垃圾箱**，清空前都能找回。\n- 设置 → **下载备份** 可以把所有内容存一份，换电脑时用。\n\n")}
+"- "+K+"K 可以搜索所有页面；不是页面标题的内容，会变成问 Claude 的问题。\n- 删除的页面会进侧边栏的**垃圾箱**，清空前都能找回。\n- 设置 → **下载备份** 可以把所有内容存一份，换电脑时用。\n\n")}
 function seedWelcome(){const refs={};const {res}=applyOps([{op:"create_page",title:T("Welcome to Notion AI Alt","欢迎使用 Notion AI 替代"),icon:"👋",ref:"w",md:welcomeMd()}],refs,"Welcome");
   UNDO.length=0;REDO.length=0;const id=refs.w;if(!id||!P.has(id))return null;const pg=P.get(id);const last=pg.blocks[pg.blocks.length-1];if(!last||last.type!=="text"||last.html){tx("New block",()=>{M(id).blocks.push(mkBlock("text"))});UNDO.length=0}
   return id}
@@ -84,7 +84,7 @@ document.addEventListener("keydown",e=>{const m=mod(e);const t=e.target;const in
   if(k==="u"&&e.shiftKey&&cur!=="home"&&!(t.isContentEditable&&!getSelection().isCollapsed)){const p=P.get(cur);if(p&&p.parent&&P.has(p.parent)){e.preventDefault();go(p.parent)}return}
   if(k==="p"&&e.shiftKey&&cur!=="home"){e.preventDefault();const p=P.get(cur);pickPage({title:"Move page to",exclude:p.id,allowRoot:true,noDb:p.kind==="db"}).then(tg=>{if(tg===undefined)return;if(!movePage(p.id,tg))toast(L("Can't move a page into itself."));refresh(true)})}});
 document.addEventListener("input",e=>{const g=$(".gsw");if(g&&e.target&&e.target.closest&&e.target.closest(".pbody"))g.remove()});
-$("#aifab").append(ic("spark"));$("#aifab").addEventListener("click",()=>openAI(true));
+/* the bottom-right AI bubble is removed: the top-right Ask Claude entry replaces it */$("#aifab").remove();document.body.append(Object.assign(document.createElement("i"),{id:"aifab",hidden:true}));
 addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
 addEventListener("drop",e=>{if(e.defaultPrevented||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();importFiles(e.dataTransfer.files)});
 const _go=go;go=function(id,o){_go(id,o);if(!(cur==="home"&&HM==="chat"))renderAI()};

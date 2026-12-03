@@ -656,6 +656,75 @@ body.chatmode #view{height:100%}
 .pop.slash .slfoot{position:sticky;bottom:0;background:var(--pop);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:6px 10px;font-size:12px;color:var(--mut)}
 .pop.slash .slfoot button{color:var(--mut)}.pop.slash .slfoot kbd{font:11px var(--font);color:var(--faint)}
 .pop.slash .mi{min-height:30px}
+/* ===== AskAttach v1 styles. Colors come from the app's tokens; set --aa-* on :root to override. ===== */
+.aa-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;min-width:0;max-height:168px;overflow-y:auto}
+.aa-chips[hidden],.aa-note[hidden],.aa-overlay[hidden]{display:none!important}
+.aa-chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;box-sizing:border-box;padding:5px 4px 5px 8px;border:1px solid var(--aa-line,var(--line2,#d5d9df));border-radius:8px;background:var(--aa-bg,var(--bg,#fff));color:var(--aa-fg,var(--fg,#1d1f23));font-size:12px;line-height:1.25;overflow:hidden}
+.aa-chip .aa-ic{width:18px;height:18px;flex:none;color:var(--aa-clay,var(--ask-clay-fg,#C2603F))}
+.aa-chip.ok .aa-ic{color:var(--aa-clay,var(--ask-clay-fg,#C2603F))}
+.aa-chip.err{border-color:var(--aa-err,var(--err,#d1453b))}
+.aa-chip.err .aa-ic,.aa-chip.err .aa-st{color:var(--aa-err,var(--err,#d1453b))}
+.aa-chip.cut .aa-st{color:var(--aa-warn,var(--warn,#b45309))}
+.aa-chip.skip{opacity:.85}.aa-chip.skip .aa-st{color:var(--aa-err,var(--err,#d1453b))}
+.aa-tx{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.aa-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;max-width:240px}
+.aa-st{color:var(--aa-muted,var(--muted,#6b7280));font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.aa-x{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;padding:0;margin:0;border:0;border-radius:5px;background:transparent;color:var(--aa-muted,var(--muted,#6b7280));cursor:pointer}
+.aa-x:hover{background:var(--aa-hover,var(--hover,rgba(0,0,0,.06)));color:var(--aa-fg,var(--fg,#1d1f23))}
+.aa-x:focus-visible,.aa-clip:focus-visible{outline:2px solid var(--aa-accent,var(--ask-clay-solid,#D97757));outline-offset:1px}
+.aa-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:transparent;overflow:hidden}
+.aa-bar i{display:block;height:100%;width:0;background:var(--aa-accent,var(--ask-clay-solid,#D97757));transition:width .15s}
+.aa-bar.ind i{width:35%;animation:aa-ind 1.1s ease-in-out infinite}
+@keyframes aa-ind{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.aa-bar.ind i{animation:none;width:100%;opacity:.5}}
+.aa-clip{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--aa-muted,var(--muted,#6b7280));cursor:pointer}
+.aa-clip:hover{background:var(--aa-hover,var(--hover,rgba(0,0,0,.06)));color:var(--aa-fg,var(--fg,#1d1f23))}
+.aa-note{font-size:11.5px;color:var(--aa-warn,var(--warn,#b45309));margin:-2px 0 8px}
+.aa-overlay{position:fixed;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;box-sizing:border-box;text-align:center;pointer-events:none;border:2px dashed var(--ask-clay-solid,#D97757);border-radius:10px;background:var(--aa-panel,var(--panel,#fff));background-image:linear-gradient(rgba(217,119,87,.10),rgba(217,119,87,.10))}
+.aa-overlay svg{width:26px;height:26px;color:var(--ask-clay-solid,#D97757);margin-bottom:4px}
+.aa-overlay b{font-size:15px;font-weight:600;color:var(--aa-fg,var(--fg,#1d1f23))}
+.aa-overlay span{font-size:12px;color:var(--aa-muted,var(--muted,#6b7280));max-width:260px}
+.aa-sent{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 5px;white-space:normal}
+.aa-sent span{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;padding:2px 7px 2px 5px;border-radius:6px;border:1px solid var(--aa-line,var(--line2,#d5d9df));background:var(--aa-bg,var(--bg,#fff));font-size:11.5px}
+.aa-sent .aa-ic{width:14px;height:14px;flex:none;color:var(--aa-clay,var(--ask-clay-fg,#C2603F))}
+.aa-sent b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* ===== END AskAttach styles ===== */
+
+/* AskEntry v1: the one Ask Claude entry (top-right, last control of the top bar), clay colours. Use these values unchanged. */
+:root{--ask-clay-fg:#C2603F;--ask-clay-bg:rgba(217,119,87,.14);--ask-clay-hover:rgba(217,119,87,.22);--ask-clay-solid:#D97757}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ask-clay-fg:#F0A48A;--ask-clay-bg:rgba(217,119,87,.22);--ask-clay-hover:rgba(217,119,87,.32)}}
+:root[data-theme="dark"]{--ask-clay-fg:#F0A48A;--ask-clay-bg:rgba(217,119,87,.22);--ask-clay-hover:rgba(217,119,87,.32)}
+.ask-entry{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:28px;padding:0 12px 0 10px;border:0;border-radius:14px;background:var(--ask-clay-bg);color:var(--ask-clay-fg);font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;white-space:nowrap;cursor:pointer;-webkit-app-region:no-drag;app-region:no-drag}
+.ask-entry:hover{background:var(--ask-clay-hover)}
+.ask-entry:focus-visible{outline:2px solid var(--ask-clay-solid);outline-offset:2px}
+.ask-entry .ask-entry-ic{width:16px;height:16px;flex:none}
+.ask-entry.is-open,.ask-entry[aria-pressed="true"]{background:var(--ask-clay-solid);color:#fff}
+.ask-entry.is-narrow{width:28px;padding:0}.ask-entry.is-narrow .ask-entry-label{display:none}
+/* inside the Ask Claude panel: Send and attach in the same clay */
+.ask-clay-send{background:var(--ask-clay-solid)!important;color:#fff!important;border-color:var(--ask-clay-solid)!important}
+.aa-btn,.ask-clay-icon{color:var(--ask-clay-fg)!important}
+.aa-btn:hover{background:var(--ask-clay-bg)!important}
+/* inside the panel (part 2, last bullet): drop wash and the person's message bubble tint */
+:root{--ask-clay-wash:rgba(217,119,87,.10);--ask-clay-bubble:rgba(217,119,87,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ask-clay-bubble:rgba(217,119,87,.20)}}
+:root[data-theme="dark"]{--ask-clay-bubble:rgba(217,119,87,.20)}
+
+/* Notion AI Alt: Ask Claude entry = last control of the top bar; icon only at ≤600 px; everything of Ask Claude's own is clay */
+#top #askEntry{margin-left:4px}
+@media (max-width:600px){#top #askEntry{width:28px;padding:0}#top #askEntry .ask-entry-label{display:none}}
+#ai,.aipage,.aibar{--acc:#D97757}
+#aih .aititle{display:inline-flex;align-items:center;gap:6px;color:var(--ask-clay-fg)}#aih .aititle svg{width:16px;height:16px}
+.aiav{color:var(--ask-clay-fg)!important}.aibar .aiic,.aibar .aim svg{color:var(--ask-clay-fg)!important}
+#fmt .ai{color:var(--ask-clay-fg)!important}
+#ai .amsg.u>div,.aipage .amsg.u>div{background:rgba(217,119,87,.12)}
+#aiin:focus-within{border-color:#D97757!important}
+#aiin .send.ask-clay-send:disabled{background:var(--faint)!important;color:#fff!important}
+#aiin .send.ask-clay-send.stop{background:var(--tx)!important;color:var(--bg)!important}
+#aiin .aa-clip{width:26px;height:26px;margin-left:auto}#aiin .aa-clip~.send{margin-left:2px}
+.aipage .aa-chips,#ai .aa-chips{margin:0 12px 6px}.aipage .aa-note,#ai .aa-note{margin:0 12px 6px}
+.amsg.u .aa-sent{margin-bottom:5px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ai .amsg.u>div,:root:not([data-theme="light"]) .aipage .amsg.u>div{background:rgba(217,119,87,.20)}}
+:root[data-theme="dark"] #ai .amsg.u>div,:root[data-theme="dark"] .aipage .amsg.u>div{background:rgba(217,119,87,.20)}
 </style>
 <div id="app">
  <aside id="side"></aside>
@@ -664,7 +733,7 @@ body.chatmode #view{height:100%}
   <div id="banner" hidden></div>
   <header id="top"></header>
   <div id="scroll"><div id="view"></div></div>
-  <button id="aifab" title="Ask AI" aria-label="Ask AI"></button>
+  <button id="aifab" title="Ask Claude" aria-label="Ask Claude"></button>
  </div>
  <aside id="ai" hidden></aside>
 </div>

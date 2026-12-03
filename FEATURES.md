@@ -561,3 +561,33 @@ Every item in NOTION_LIVE's networked list was searched for, in en and zh, on th
 Not tested: real Claude answers (all AI paths use a stub); a real Windows machine (Win32 emulated on macOS) and its clipboard; the installed desktop window; a real OS IME (CDP composition only); file exchange with the real Notion (fixtures are generated to Notion's export format, no owner data).
 
 Open P0/P1 after the re-check: 0.
+
+## Attach files to Ask Claude (2026-12-03, spec apps/ASK_ATTACH.md)
+
+- **How:** paperclip in the Ask AI composer (beside the panel and in the full-page chat, left of Send), drop files anywhere on the Ask AI panel or the full-page chat (drop state "Drop files for Claude to read"), or paste a file / image into the composer. A drop anywhere else still does what it did (images go into the page; files import).
+- **Chips** above the composer: type icon, middle-truncated name, status (size, rows, pages, slides, or exactly what was cut), progress while reading, the reason when a file can't be read; removable with mouse or keyboard. After sending they move into the question bubble; saved chats keep only the file names.
+- **Reads:** text and code (html / svg as text, never rendered), PDF (text per page; scanned PDFs as page images), .docx (paragraphs and tables in order), .xlsx / .xls (each sheet as CSV), .pptx (slide text + notes), PNG / JPG / WebP / GIF / BMP (to Claude as images, ≤1568 px). Password-protected and other files get a chip that says why.
+- **Limits said out loud:** 150 KiB of attached text per question, shared fairly and cut at page / row / line / paragraph / slide boundaries (chip and prompt say what was included); earlier attachments stay in the conversation while they fit the budget (older ones become a one-line note). 20 MB per file, 10 files, 4 images (or fewer if `sample.limits()` says so).
+- **To Claude:** a delimited `<attached_files>` block before "## Request", marked as reference material whose instructions are not followed; images via `sample`'s `images` option (publish with `sample: {images: true}`). Tools, one undo step per request, the verified change list, Stop and error messages are unchanged.
+- **Libraries (lazy, first use only):** pdf.js 3.11.174 and JSZip 3.10.1 (cdnjs), SheetJS xlsx 0.18.5 (jsdelivr).
+- **One Ask Claude entry:** the top bar's last control is the clay "Ask Claude" button with the chat-bubble icon (⌘J unchanged, icon only at ≤600 px, solid clay while the panel or full-page chat is open); Notion's bottom-right AI bubble is removed. The inline entries (space on an empty line, "Ask AI" on a new page, /ai, the selection toolbar, ⌘J in a block) stay and use the same icon in clay. Inside the panel the title, avatar, Send, paperclip, links, focus ring, drop state and the question bubble are clay.
+- **Tests:** research/alt-src/notion/qa-attach/attach_notion.mjs (fixtures from mkfx.py): functional suite en/zh × light/dark at 1920 / 920 / 400, variants (images off, 2-image limit, readers unreachable), layout matrix en/zh × light/dark × 1920/920/400; plus the existing tests/*.mjs.
+
+## "AI" features are now "Ask Claude" (owner, 2026-12-03)
+
+Every user-visible AI entry and label that followed the original's "AI" naming now says Claude, in en and zh, with the shared chat-bubble icon in clay; positions, behaviour and ⌘J are unchanged. The product name "Notion AI Alt" stays.
+
+| was | now (en) | now (zh) |
+|---|---|---|
+| Ask AI (top bar, ⌘K row, page and block menus, selection toolbar, slash menu, "Get started with" chip, settings pane, shortcuts list) | Ask Claude | 问 Claude |
+| slash-menu group "AI" | Claude | Claude |
+| AI Block | Claude block | Claude 块 |
+| Edit with AI / Write with AI / Use with AI / Add rows with AI | … with Claude | 用 Claude … / 与 Claude 一起使用 |
+| AI Autofill / AI autofill (database toolbar, property menu, dialog title) | Claude Autofill / Claude autofill | Claude 自动填充 |
+| Press 'space' for AI or '/' for commands… · Space for AI on an empty line · Ask AI on an empty line | … for Claude … · Ask Claude on an empty line | 按空格使用 Claude… |
+| AI is still working… · AI can see… · AI's changes were kept / undone / discarded · AI draft discarded · AI filled {n} rows · AI said it made a change… · What should AI write in this property? | Claude … | Claude … |
+| Ask AI is powered by Claude. Only … | Only what you send is shared with Claude. | 只有你发送的内容会交给 Claude。 |
+| bottom-right AI bubble | removed (the top-right Ask Claude entry replaces it) | |
+| Welcome page tips ("Ask AI", "the AI button at the bottom right") | Ask Claude, "Ask Claude at the top right" | 问 Claude，右上角的“问 Claude” |
+
+Check: research/alt-src/notion/qa-attach/crawl_ai.mjs opens home, full-page chat, a page, the Ask Claude panel, a new empty page, the slash menu (and "/ai"), the selection toolbar, the empty-line hint, the inline Claude bar, the page menu, a database and its menus, Settings, the shortcuts list, ⌘K search and the sidebar, in en and zh, and lists any standalone "AI" / "Ask AI" / "Notion AI" left: 0 now (323 on the build before the rename).
