@@ -6,6 +6,8 @@ Ask Claude also reads files you give it: click the paperclip or drop files on th
 
 **Use it:** https://claude.ai/artifact/YEiRpvVF5CF2rVZrBeiWrq
 
+![New page, a title, the slash menu and three to-dos in Notion AI Alt](docs/demo.gif)
+
 - `index.html`: the app (single file).
 - `FEATURES.md`: every control of the original, how each is implemented (code / AI / local / not possible), and the test matrix.
 - `i18n/`: English and Chinese strings.
